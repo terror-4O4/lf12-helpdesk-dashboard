@@ -21,29 +21,30 @@ export function zeigeUebersicht(ziel) {
     .sort((a, b) => nachDringlichkeit(a, b, bezugszeit));
   const unbewertet = offen.filter((t) => !t.ki?.prioritaet);
 
+  // Lageleiste: Kennzahlen und Prioritätsverteilung in einem Lagebild
   fuege(ziel,
-    kennzahlen(alle, offen, bezugszeit),
-    prioVerteilung(offen),
-    unbewertet.length ? hinweisUnbewertet(unbewertet) : null,
+    h("section", { class: "lage", "aria-label": "Lagebild" },
+      kennzahlen(alle, offen, bezugszeit),
+      prioVerteilung(offen)),
     h("div", { class: "raster-uebersicht" },
-      h("section", { class: "karte", "aria-labelledby": "t-handlung" },
+      h("section", { class: "karte karte-haupt bereich-queue", "aria-labelledby": "t-handlung" },
         h("div", { class: "karte-kopf" },
-          h("h2", { id: "t-handlung" }, "Handlungsbedarf"),
+          h("h2", { id: "t-handlung" }, "Handlungsbedarf",
+            h("span", { class: "karte-zahl" }, String(handlungsbedarf.length))),
           h("span", { class: "hinweis" }, "Neu und Antwort erhalten, dringendste zuerst")),
         handlungsbedarf.length
           ? ticketTabelle(handlungsbedarf, { kompakt: true, bezugszeit })
-          : h("p", { class: "leer" }, "Nichts offen. 🎉")),
-      h("div", { class: "spalte" },
-        kiImBetrieb(alle),
-        meineTickets(offen, bezugszeit),
-        todos())),
+          : h("p", { class: "leer" }, "Alles erledigt. Gerade wartet kein Ticket auf eine Reaktion.")),
+      kiImBetrieb(alle, unbewertet),
+      meineTickets(offen, bezugszeit),
+      todos()),
   );
 }
 
 // --- Kennzahlen -----------------------------------------------------------
 function kennzahlen(alle, offen, bezugszeit) {
   const kachel = (titel, wert, link, art = "") =>
-    h("a", { class: `kachel ${art}`, href: link },
+    h("a", { class: `kachel ${art}${wert ? "" : " kachel-null"}`, href: link },
       h("span", { class: "kachel-wert" }, String(wert)),
       h("span", { class: "kachel-titel" }, titel));
 
@@ -52,7 +53,7 @@ function kennzahlen(alle, offen, bezugszeit) {
   const sehrHoch = zaehle((t) => t.prioritaet === "sehr_hoch");
   const spam = alle.filter(spamOffen).length;
 
-  return h("div", { class: "kacheln", role: "list" },
+  return h("div", { class: "kacheln" },
     kachel("Neu", zaehle((t) => t.status === "neu"), "#/tickets?status=neu"),
     kachel("Antwort erhalten", zaehle((t) => t.status === "antwort_erhalten"), "#/tickets?status=antwort_erhalten"),
     kachel("In Bearbeitung", zaehle((t) => t.status === "in_bearbeitung"), "#/tickets?status=in_bearbeitung"),
@@ -81,7 +82,7 @@ function prioVerteilung(offen) {
 
 // --- KI im Betrieb ---------------------------------------------------------
 // Live aus den Tickets: Wie oft übernimmt der Support die KI-Vorschläge?
-function kiImBetrieb(alle) {
+function kiImBetrieb(alle, unbewertet = []) {
   const bewertet = alle.filter((t) => t.ki?.prioritaet);
   const ohneSpam = bewertet.filter((t) => !t.ki.spam);
   const korrigiert = ohneSpam.filter((t) => t.prioritaet_quelle === "manuell" && t.prioritaet !== t.ki.prioritaet);
@@ -96,11 +97,21 @@ function kiImBetrieb(alle) {
   const zeile = (titel, wert, extra = null) => h("div", { class: "ki-zeile" },
     h("span", { class: "ki-zeile-titel" }, titel), h("span", { class: "ki-zeile-wert" }, wert), extra);
 
-  return h("section", { class: "karte karte-ki", "aria-labelledby": "t-ki-betrieb" },
+  // "Tickets bewertet" zählt beim Bewerten live mit
+  const bewertetZeile = zeile("Tickets bewertet", `${bewertet.length} von ${alle.length}`,
+    messer(bewertet.length / (alle.length || 1)));
+  const mitzaehlen = (neu) => {
+    const anzahl = bewertet.length + neu;
+    bewertetZeile.querySelector(".ki-zeile-wert").textContent = `${anzahl} von ${alle.length}`;
+    bewertetZeile.querySelector(".messer-wert").style.width = `${Math.round((anzahl / (alle.length || 1)) * 100)}%`;
+  };
+
+  return h("section", { class: "karte karte-ki bereich-ki", "aria-labelledby": "t-ki-betrieb" },
     h("div", { class: "karte-kopf" },
       h("h2", { id: "t-ki-betrieb" }, kiMarke("KI im Betrieb")),
       h("span", { class: "hinweis" }, "live aus den Tickets")),
-    zeile("Tickets bewertet", `${bewertet.length} von ${alle.length}`, messer(bewertet.length / (alle.length || 1))),
+    unbewertet.length ? hinweisUnbewertet(unbewertet, mitzaehlen) : null,
+    bewertetZeile,
     zeile("Priorität übernommen", ohneSpam.length ? `${Math.round(quote * 100)} %` : "–",
       messer(quote, "messer-gruen")),
     h("p", { class: "klein gedimmt ki-fussnote" },
@@ -115,13 +126,14 @@ function kiImBetrieb(alle) {
 }
 
 // --- Noch nicht bewertete Tickets -----------------------------------------
-function hinweisUnbewertet(liste) {
-  const text = h("span", {}, `${liste.length} offene Tickets sind noch nicht von der KI bewertet.`);
-  const knopf = h("button", { class: "knopf knopf-ki" }, "✦ Jetzt bewerten lassen");
+function hinweisUnbewertet(liste, mitzaehlen = () => {}) {
+  const text = h("span", { class: "ki-bewerten-text" },
+    `${liste.length} noch nicht bewertet`);
+  const knopf = h("button", { class: "knopf knopf-ki" }, "✦ Jetzt bewerten");
 
   const balken = stil(h("span", { class: "fortschritt-wert" }), { width: "0%" });
   const fortschritt = h("span", { class: "fortschritt", hidden: true }, balken);
-  const leiste = h("div", { class: "hinweisleiste" }, kiMarke(), text, fortschritt, knopf);
+  const leiste = h("div", { class: "ki-bewerten", role: "status" }, text, knopf, fortschritt);
 
   knopf.addEventListener("click", async () => {
     knopf.disabled = true;
@@ -130,8 +142,8 @@ function hinweisUnbewertet(liste) {
     let fertig = 0;
     let fehler = 0;
     for (const t of liste) {
-      knopf.textContent = `KI bewertet #${t.id} … ${fertig + 1}/${liste.length}`;
-      text.textContent = `${t.titel}`;
+      knopf.textContent = `Bewerte ${fertig + 1} von ${liste.length} …`;
+      text.textContent = `#${t.id} ${t.titel}`;
       try {
         await api.analysieren(t.id);
         ticketErsetzen(await api.ticket(t.id));
@@ -140,6 +152,7 @@ function hinweisUnbewertet(liste) {
         if (fehler === 1) meldung(`#${t.id}: ${e.message}`, "fehler");
       }
       fertig += 1;
+      mitzaehlen(fertig - fehler);
       balken.style.width = `${Math.round((fertig / liste.length) * 100)}%`;
     }
     meldung(`${fertig - fehler} von ${liste.length} Tickets bewertet.`, fehler ? "fehler" : "erfolg");
@@ -152,12 +165,12 @@ function hinweisUnbewertet(liste) {
 // --- Meine Tickets --------------------------------------------------------
 function meineTickets(offen, bezugszeit) {
   const ich = zustand.mitarbeiter;
-  const karte = h("section", { class: "karte", "aria-labelledby": "t-meine" },
+  const karte = h("section", { class: "karte bereich-meine", "aria-labelledby": "t-meine" },
     h("div", { class: "karte-kopf" },
       h("h2", { id: "t-meine" }, ich ? `Meine Tickets (${anzeigeName(ich)})` : "Meine Tickets")));
 
   if (!ich) {
-    karte.append(h("p", { class: "leer" }, "Oben rechts einen Mitarbeiter wählen."));
+    karte.append(h("p", { class: "leer" }, "Oben rechts auswählen, wer du bist. Dann stehen hier deine Tickets."));
     return karte;
   }
 
@@ -175,7 +188,7 @@ function meineTickets(offen, bezugszeit) {
         h("span", { class: "nr" }, ticketNr(t.id)),
         h("span", { class: "titel-kurz" }, t.titel),
         ticketPrioBadge(t)),
-      h("span", { class: "unterzeile" }, `${kundeName(t.kunde)} · ${STATUS[t.status]} · ${alter(t.erstellt_am, bezugszeit)}`)))));
+      h("span", { class: "unterzeile" }, `${kundeName(t.kunde)}, ${STATUS[t.status]}, ${alter(t.erstellt_am, bezugszeit)}`)))));
   return karte;
 }
 
@@ -187,7 +200,7 @@ function todos() {
 
   const liste = h("ul", { class: "todos" });
   const eingabe = h("input", {
-    type: "text", placeholder: "z. B. Rückruf Logistik 14 Uhr", maxlength: 200,
+    type: "text", placeholder: "Neues To-do, z. B. Rückruf Logistik 14 Uhr", maxlength: 200,
     "aria-label": "Neues To-do",
   });
 
@@ -195,7 +208,6 @@ function todos() {
 
   const zeichneListe = () => {
     leeren(liste);
-    if (!eintraege.length) liste.append(h("li", { class: "leer" }, "Keine To-dos."));
     eintraege.forEach((e, i) => {
       const haken = h("input", { type: "checkbox", checked: e.erledigt, "aria-label": "Erledigt" });
       haken.addEventListener("change", () => {
@@ -224,7 +236,7 @@ function todos() {
   });
 
   zeichneListe();
-  return h("section", { class: "karte", "aria-labelledby": "t-todos" },
+  return h("section", { class: "karte bereich-todos", "aria-labelledby": "t-todos" },
     h("div", { class: "karte-kopf" },
       h("h2", { id: "t-todos" }, "Meine To-dos"),
       h("span", { class: "hinweis", title: "Wird nicht ans Backend geschickt" }, "nur in diesem Browser")),

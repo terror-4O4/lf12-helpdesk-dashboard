@@ -3,7 +3,7 @@
 
 import { PRIORITAET, STATUS } from "../config.js";
 import {
-  dauer, h, istOffen, istImSpamfilter, jetzt, nachDringlichkeit, prioRang, sla, slaAmpel,
+  dauer, h, istOffen, istImSpamfilter, jetzt, nachDringlichkeit, prioRang, sla, slaAmpel, slaSchiene,
   spamBadge, statusBadge, ticketNr, ticketPrioBadge, wartezeit, zeit,
 } from "../hilfen.js";
 import { anzeigeName, kundeName, mitarbeiterListe, zustand } from "../zustand.js";
@@ -107,16 +107,15 @@ export function zeigeTickets(ziel, { abfrage }) {
   });
 
   ziel.append(
-    h("section", { class: "karte" },
-      leiste,
-      chips,
+    h("section", { class: "karte karte-haupt ticketliste" },
+      h("div", { class: "liste-steuerung" }, leiste, chips),
       h("div", { class: "liste-info" },
         h("span", {}, `${liste.length} ${liste.length === 1 ? "Ticket" : "Tickets"}`),
         PRIORITAET[filter.prioritaet] ? h("span", { class: "badge" }, `Priorität: ${PRIORITAET[filter.prioritaet]}`) : null,
         aktiveFilter ? h("a", { href: "#/tickets", class: "link" }, "Filter zurücksetzen") : null),
       liste.length
         ? ticketTabelle(liste, { bezugszeit, sortierung: filter.sortierung, richtung: filter.richtung, sortiere })
-        : h("p", { class: "leer" }, "Keine Tickets für diese Filter.")),
+        : h("p", { class: "leer" }, "Keine Tickets für diese Filter. Einen Filter abwählen oder zurücksetzen.")),
   );
 }
 
@@ -159,12 +158,13 @@ export function ticketTabelle(tickets, {
   };
 
   const zelle = {
-    sla: (t) => h("td", { class: "spalte-sla" }, slaAmpel(t, "kurz", bezugszeit)),
+    sla: (t) => h("td", { class: "spalte-sla" }, slaAmpel(t, "kurz", bezugszeit), slaSchiene(t, bezugszeit)),
     nr: (t) => h("td", { class: "nr" }, h("a", { href: `#/ticket/${t.id}` }, ticketNr(t.id))),
     betreff: (t) => h("td", { class: "betreff", title: t.titel },
       h("span", { class: "betreff-titel" },
         h("a", { href: `#/ticket/${t.id}`, class: "betreff-nr" }, ticketNr(t.id)), t.titel, spamBadge(t)),
-      kompakt ? h("span", { class: "betreff-kunde" }, kundeName(t.kunde)) : null),
+      kompakt ? h("span", { class: "betreff-kunde" }, kundeName(t.kunde),
+        t.status === "antwort_erhalten" ? h("span", { class: "status-inline" }, "Antwort erhalten") : null) : null),
     kunde: (t) => h("td", { class: "gedimmt spalte-kunde", title: kundeName(t.kunde) }, kundeName(t.kunde)),
     kategorie: (t) => h("td", {}, t.ki?.kategorie
       ? h("span", { class: "kategorie", title: "Kategorie von der KI" }, t.ki.kategorie, h("span", { class: "ki-zeichen-klein" }, " ✦"))

@@ -197,6 +197,17 @@ export function slaAmpel(t, mitText = false, bezugszeit = jetzt()) {
   );
 }
 
+// Schiene unter der SLA-Ampel: wie viel der Reaktionszeit schon verbraucht ist.
+// Über 100 % bleibt sie voll und wird gestreift.
+export function slaSchiene(t, bezugszeit = jetzt()) {
+  const s = sla(t, bezugszeit);
+  if (s.zustand === "keine") return null;
+  if (s.zustand === "pausiert") return h("span", { class: "schiene schiene-pausiert", "aria-hidden": "true" });
+  const anteil = Math.max(0.04, Math.min(1, s.anteil));
+  return h("span", { class: `schiene schiene-${s.zustand}${s.anteil > 1 ? " ueber" : ""}`, "aria-hidden": "true" },
+    stil(h("span", { class: "schiene-wert" }), { width: `${anteil * 100}%` }));
+}
+
 // Balken für die Ähnlichkeit eines Falls (0 bis 1), Strich = Schwelle der Suche
 export function aehnlichkeitsBalken(wert, schwelle) {
   const prozent = Math.round(wert * 100);

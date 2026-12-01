@@ -43,6 +43,27 @@ function synchronisiereAssistent() {
 
 let zeichnet = false;
 let nochmal = null; // Wunsch zum Neuzeichnen, während gerade gezeichnet wird
+let letzteAnsicht = null; // für die Auftritt-Animation nur beim Wechsel der Ansicht
+
+const wenigBewegung = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// Kennzahlen zählen beim Öffnen der Übersicht kurz hoch
+function zaehleHoch(ziel) {
+  if (wenigBewegung.matches) return;
+  for (const el of ziel.querySelectorAll(".kachel-wert, .ki-zahlen strong")) {
+    const ende = Number(el.textContent);
+    if (!Number.isFinite(ende) || ende <= 0) continue;
+    const start = performance.now();
+    const dauer = 650;
+    const schritt = (zeitpunkt) => {
+      const t = Math.min(1, (zeitpunkt - start) / dauer);
+      el.textContent = String(Math.round(ende * (1 - (1 - t) ** 3)));
+      if (t < 1) requestAnimationFrame(schritt);
+    };
+    el.textContent = "0";
+    requestAnimationFrame(schritt);
+  }
+}
 
 function darfAnsichtAktualisieren() {
   return ["uebersicht", "spam"].includes(leseAdresse().name)
@@ -74,9 +95,15 @@ async function zeichnen({ neuLaden = true, imHintergrund = false } = {}) {
     aktualisiereSpamZaehler();
     if (imHintergrund && (!darfAnsichtAktualisieren() || adresse.name !== leseAdresse().name)) return;
     aktualisiereKopf();
+    const schluessel = `${adresse.name}/${adresse.teile.join("/")}`;
+    const auftritt = !imHintergrund && schluessel !== letzteAnsicht;
+    letzteAnsicht = schluessel;
+    document.body.dataset.ansicht = adresse.name;
+    ziel.classList.toggle("auftritt", auftritt);
     leeren(ziel);
     const titel = await ansicht.zeige(ziel, adresse);
     setzeTitel(titel || ansicht.titel);
+    if (auftritt) zaehleHoch(ziel);
   } catch (fehler) {
     if (imHintergrund) return;
     leeren(ziel);
@@ -124,12 +151,13 @@ async function pruefeKiStatus() {
     const s = await api.status();
     zustand.kiStatus = s;
     const chatname = s.chat_datei || s.ki_modell;
+    fuss.title = chatname || "";
     const beratung = s.beratung_datei || s.beratung_modell;
     if (s.ki_modus === "mock") {
       el.textContent = "KI: Mock";
       el.className = "ki-status ki-mock";
       el.title = "Beispielantworten ohne KI-Server (KI_MOCK=true in der .env)";
-      fuss.textContent = "KI im Mock-Modus";
+      fuss.textContent = "KI im Mock-Modus (Beispielantworten)";
     } else if ((s.ki_erreichbar && (s.embedding_erreichbar === false || s.beratung_erreichbar === false))
         || (!s.ki_erreichbar && s.beratung_erreichbar)) {
       const aus = [!s.ki_erreichbar && "Ticketbewertung", s.embedding_erreichbar === false && "Fallsuche",
@@ -137,14 +165,14 @@ async function pruefeKiStatus() {
       el.textContent = "KI eingeschränkt";
       el.className = "ki-status ki-mock";
       el.title = `Zurzeit nicht erreichbar: ${aus.join(", ")}`;
-      fuss.textContent = chatname ? `Ticketbewertung · ${chatname}` : "";
+      fuss.textContent = chatname ? `KI: ${chatname}` : "";
     } else if (s.ki_erreichbar) {
       el.textContent = "KI online";
       el.className = "ki-status ki-online";
       el.title = [chatname && `Ticketbewertung: ${chatname}`, beratung && `Beratung: ${beratung}`,
         s.embedding_datei && `Fallsuche: ${s.embedding_datei}`]
         .filter(Boolean).join("\n") || "Lokaler llama-server erreichbar";
-      fuss.textContent = chatname ? `Ticketbewertung · ${chatname}` : "llama.cpp";
+      fuss.textContent = chatname ? `KI: ${chatname}` : "KI: llama.cpp";
     } else {
       el.textContent = "KI nicht erreichbar";
       el.className = "ki-status ki-aus";
