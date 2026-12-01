@@ -41,7 +41,7 @@ Beenden mit `Strg + C`.
 | GET | `/api/kunden/{kunde}/doku` | Kundendoku als Markdown |
 | GET | `/api/tickets/{id}/doku` | Passende Abschnitte aus der Doku des Ticketkunden |
 | POST | `/api/kunden/{kunde}/doku/suche` | Antwort auf `{"frage": "..."}` mit Belegtext, Fundstelle und hinterlegten Portal-Links |
-| POST | `/api/tickets/{id}/frage` | Ordnet eine Störungsmeldung oder Rückfrage anhand von Kundenakte, Fallhistorie und lokalem Fachwissen ein. Für Folgefragen kann `verlauf` die letzten sechs Benutzernachrichten desselben Tickets in zeitlicher Reihenfolge enthalten. |
+| POST | `/api/tickets/{id}/frage` | Ordnet eine Störungsmeldung oder Rückfrage anhand von Kundenakte, Fallhistorie und lokalem Fachwissen ein. Gehört das Ticket nicht in den IT-Support (z. B. Rücksendung einer Kaffeemaschine), kommt statt einer Fehlerdiagnose ein Verweis auf die zuständige Stelle (`modus: kein_it_anliegen`). Für Folgefragen kann `verlauf` die letzten sechs Benutzernachrichten desselben Tickets in zeitlicher Reihenfolge enthalten. |
 | POST | `/api/ki/frage` | Beantwortet allgemeine IT-Fragen mit lokalem Fachwissen. Kundenakten und frühere Kundentickets sind nur im Ticketkontext verfügbar. |
 | POST | `/api/tickets/{id}/analyse` | Lässt das Projektmodell Spam, Kategorie und Priorität in einer gemeinsamen Analyse bewerten. Mit `?speichern=false` nur anzeigen |
 | GET | `/api/tickets/{id}/aehnliche` | Nur die Suche: ähnlichste gelöste Tickets mit Ähnlichkeit. `?ohne_schwelle=true&anzahl=10` zeigt auch Fälle unter der Schwelle |

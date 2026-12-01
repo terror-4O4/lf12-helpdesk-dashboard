@@ -420,8 +420,10 @@ class TicketfragenTest(unittest.TestCase):
             ticket = next(t for t in self.tickets if t["id"] == 1027)
             ticket.update({key: fall[key] for key in ("titel", "beschreibung", "kunde")})
 
+            # Die Zuständigkeitsprüfung (IT-Anliegen ja/nein) hat eigene Tests in test_kein_it_anliegen.py.
             with self.subTest(nummer=nummer, modus=modus), patch.object(app, "KI_MOCK", False), patch.object(
                     app, "erzeuge_vorschlag", return_value={"tokens": 0, "ergebnis": {"vorschlaege": []}}), patch.object(
+                    app.gespraech, "zustaendigkeit", return_value=None), patch.object(
                     app, "frage_beratungsmodell", return_value=(json.dumps(plan), 30)) as modell:
                 antwort = self.frage(ticket["id"], fall["frage"])
             modell.assert_called_once()
