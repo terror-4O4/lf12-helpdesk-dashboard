@@ -24,6 +24,7 @@ Auf den Aufbau der lokalen Dienste und der Ausgangsdaten folgten Ticketübersich
 ## Nachweise
 
 - [Prüf- und Demoablauf](test-und-demo.md)
+- [Gegentest mit Tickets vom Team](gegentest.md)
 - [Datenschutz und Projektrisiken](datenschutz-und-risiken.md)
 - [Datenformat und Testdaten](datenformat.md)
 - [Start und lokale Dienste](../backend/README.md)

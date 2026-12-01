@@ -1,0 +1,14 @@
+[
+  {
+    "id": 5001,
+    "verfasser": "Name",
+    "kunde": "bau",
+    "titel": "Kurzer Betreff wie in einer echten Kundenmail",
+    "beschreibung": "Was der Kunde schreibt, in seinen Worten. Wer ist betroffen, was geht nicht, gibt es einen Ausweichweg?",
+    "erwartet": {
+      "prioritaet": "mittel",
+      "spam": false,
+      "kategorie": "Software"
+    }
+  }
+]
