@@ -28,7 +28,7 @@ class ModellbewertungTest(unittest.TestCase):
     def test_dashboard_und_messung_nutzen_projektprompt_kontext_und_rohwerte(self):
         self.assertTrue(self.werbung["regelhinweise"])
         prompt = auswertung.PROMPTS["angepasst"]
-        self.assertEqual(hashlib.sha256(prompt.encode()).hexdigest()[:12], "bed41d8163d7")
+        self.assertEqual(hashlib.sha256(prompt.encode()).hexdigest()[:12], "1af85041353e")
         mit_id = f"/api/tickets/{self.werbung['id']}"
         with patch.object(app, "frage_llama", return_value=(json.dumps(self.roh), 12)) as modell:
             antwort = self.client.post(mit_id + "/analyse").raise_for_status().json()

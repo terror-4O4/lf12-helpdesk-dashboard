@@ -187,7 +187,7 @@ Abgrenzung der Kategorien in den Testdaten:
 | `Benutzerkonto` | Konto gesperrt, Passwort, MFA, neue Benutzer, Rechte |
 | `E-Mail` | Mailfluss, Postfach, Speicherplatz, Fragen zu verdächtigen Mails |
 | `Spam` | Phishing, Werbung, Betrugsversuche ohne echtes IT-Anliegen |
-| `Sonstiges` | Planung, Umzüge, Termine, kaufmännische Fragen |
+| `Sonstiges` | Planung, Umzüge, Termine, kaufmännische Fragen ohne bestimmtes Gerät, Programm oder Dienst |
 
 Fragt ein echter Kunde, ob eine verdächtige Mail echt ist, ist das **kein Spam**, sondern ein IT-Anliegen (`E-Mail`).
 
