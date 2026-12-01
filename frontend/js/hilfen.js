@@ -136,7 +136,7 @@ export function wartezeit(t, bezugszeit = jetzt()) {
 export function sla(t, bezugszeit = jetzt()) {
   if (!istOffen(t) || istImSpamfilter(t)) return { zustand: "keine", anteil: -1, text: "" };
   if (!SLA_LAEUFT_BEI.includes(t.status)) {
-    return { zustand: "pausiert", anteil: -1, text: "SLA pausiert" };
+    return { zustand: "pausiert", anteil: -1, text: "SLA pausiert", kurz: "pausiert" };
   }
   const warten = wartezeit(t, bezugszeit);
   if (!warten) return { zustand: "keine", anteil: -1, text: "" };
@@ -144,12 +144,13 @@ export function sla(t, bezugszeit = jetzt()) {
   const vergangen = warten.minuten;
   const anteil = vergangen / grenze;
   const rest = grenze - vergangen;
-  if (rest === 0) return { zustand: "rot", anteil, text: "Reaktionsfrist erreicht" };
-  if (anteil >= 1) return { zustand: "rot", anteil, text: `${dauer(rest)} überschritten` };
+  if (rest === 0) return { zustand: "rot", anteil, text: "Reaktionsfrist erreicht", kurz: "Frist erreicht" };
+  if (anteil >= 1) return { zustand: "rot", anteil, text: `${dauer(rest)} überschritten`, kurz: `+${dauer(rest)}` };
   return {
     zustand: anteil >= SLA_GELB_AB ? "gelb" : "gruen",
     anteil,
     text: `noch ${dauer(rest)}`,
+    kurz: `noch ${dauer(rest)}`,
   };
 }
 
@@ -173,7 +174,7 @@ export function ticketPrioBadge(t) {
 }
 
 export function prioBadge(prio, quelle) {
-  if (!prio) return h("span", { class: "badge prio-leer", title: "Noch nicht bewertet" }, "offen");
+  if (!prio) return h("span", { class: "badge prio-leer", title: "Noch nicht von der KI bewertet" }, "✦ ausstehend");
   const herkunft = { ki: "Vom lokalen Sprachmodell vorgeschlagene Priorität", mock: "Demo-Bewertung ohne Sprachmodell",
     manuell: "Von Hand gesetzt" };
   return h(
@@ -184,15 +185,44 @@ export function prioBadge(prio, quelle) {
   );
 }
 
+// mitText: false = nur Punkt, true = langer Text, "kurz" = kurzer Text für Tabellen
 export function slaAmpel(t, mitText = false, bezugszeit = jetzt()) {
   const s = sla(t, bezugszeit);
   if (s.zustand === "keine") return h("span", { class: "ampel ampel-keine", "aria-hidden": "true" });
   return h(
     "span",
-    { class: `ampel-wrap`, title: s.text },
+    { class: `ampel-wrap sla-${s.zustand}`, title: s.text },
     h("span", { class: `ampel ampel-${s.zustand}`, role: "img", "aria-label": `SLA: ${s.text}` }),
-    mitText ? h("span", { class: "ampel-text" }, s.text) : null,
+    mitText ? h("span", { class: "ampel-text" }, mitText === "kurz" ? s.kurz : s.text) : null,
   );
+}
+
+// Balken für die Ähnlichkeit eines Falls (0 bis 1), Strich = Schwelle der Suche
+export function aehnlichkeitsBalken(wert, schwelle) {
+  const prozent = Math.round(wert * 100);
+  const ueber = schwelle === undefined || wert >= schwelle;
+  const marke = schwelle !== undefined
+    ? stil(h("span", { class: "aehnlich-schwelle", title: `Schwelle ${Math.round(schwelle * 100)} %` }), { left: `${schwelle * 100}%` })
+    : null;
+  return h("span", { class: "aehnlich", title: `Ähnlichkeit ${prozent} %` },
+    h("span", { class: "aehnlich-spur" },
+      stil(h("span", { class: `aehnlich-wert${ueber ? "" : " unter"}` }), { width: `${prozent}%` }),
+      marke),
+    h("span", { class: "aehnlich-zahl" }, `${prozent} %`));
+}
+
+// Inline-Styles per CSSOM setzen. style-Attribute blockiert die CSP (style-src 'self').
+export function stil(el, werte) {
+  if (el.style) Object.assign(el.style, werte);
+  return el;
+}
+
+// Gestapelter Balken, z. B. offene Tickets nach Priorität: [{ wert, klasse, titel }]
+export function stapelBalken(teile, beschriftung) {
+  const summe = teile.reduce((n, t) => n + t.wert, 0) || 1;
+  return h("div", { class: "stapel", role: "img", "aria-label": beschriftung },
+    teile.filter((t) => t.wert).map((t) =>
+      stil(h("span", { class: `stapel-teil ${t.klasse}`, title: `${t.titel}: ${t.wert}` }), { flexGrow: String(t.wert / summe) })));
 }
 
 // Einheitliche Kennzeichnung für alles, was von der KI stammt

@@ -8,6 +8,7 @@ Das Backend liefert das Dashboard gleich mit aus. Backend starten (siehe [`backe
 
 - **http://127.0.0.1:8000/**: Dashboard
 - **http://127.0.0.1:8000/?jetzt=2026-11-19T11:30**: Dashboard mit fester Demo-Uhrzeit (siehe unten)
+- **http://127.0.0.1:8000/?jetzt=2026-11-19T11:30&mitarbeiter=tim**: zusätzlich ist Tim schon ausgewählt, „Meine Tickets“ ist also in der Demo gleich gefüllt (nur Kleinbuchstaben, andere Werte werden ignoriert)
 
 Zum Entwickeln reicht `KI_MOCK=true` in der `.env`, dann ist kein KI-Server nötig. Änderungen an HTML, CSS oder JS sind nach einem Neuladen im Browser sichtbar.
 
@@ -15,8 +16,8 @@ Zum Entwickeln reicht `KI_MOCK=true` in der `.env`, dann ist kein KI-Server nöt
 
 | Ansicht | Adresse | Inhalt |
 |---|---|---|
-| Übersicht | `#/uebersicht` | Kennzahlen, Handlungsbedarf (Neu und Antwort erhalten, dringendste zuerst), eigene Tickets, persönliche To-dos. Die Übersicht aktualisiert sich alle 30 Sekunden, wenn keine Eingabe aktiv ist. |
-| Tickets | `#/tickets` | Alle Tickets mit Ticketalter, Wartezeit, Suche und Filtern. Filter stehen in der Adresse, z. B. `#/tickets?status=neu&kunde=bau` |
+| Übersicht | `#/uebersicht` | Kennzahlen, Balken „offene Tickets nach Priorität“ (klickbar), Handlungsbedarf (Neu und Antwort erhalten, dringendste zuerst), Karte „✦ KI im Betrieb“, eigene Tickets, persönliche To-dos. Die Übersicht aktualisiert sich alle 30 Sekunden, wenn keine Eingabe aktiv ist. |
+| Tickets | `#/tickets` | Alle Tickets mit Kunde, Kategorie, Ticketalter und Wartezeit. Suche, Auswahlfelder (Status, Kunde, Bearbeiter) und Schnellfilter (nicht zugewiesen, SLA überschritten, sehr hoch und hoch, noch nicht bewertet). Ein Klick auf eine Spaltenüberschrift sortiert, ein zweiter dreht die Richtung um. Filter und Sortierung stehen in der Adresse, z. B. `#/tickets?status=neu&kunde=bau&sortierung=kunde` |
 | Ticket | `#/ticket/1002` | Nachricht, Bearbeitung, Verlauf, KI-Einschätzung, ähnliche Fälle und automatisch gefundene Abschnitte der Kundendoku |
 | Spam / Werbung | `#/spam` | Zeigt offene Spam-Verdachte aus der Ticketbewertung und ihre Begründung. Freigaben des Supports haben Vorrang und können im Ticket aufgehoben werden. |
 | Neues Ticket | Knopf oben rechts | Die optionale KI-Bewertung prüft Spam, Kategorie und Priorität in einem Aufruf. Für Supporttickets folgt die Suche nach ähnlichen Fällen. |
@@ -28,7 +29,24 @@ Der Spam-Zähler zählt offene Vorschläge, über die der Support noch entscheid
 
 - Neutral, Farbe nur für Status, Priorität, SLA-Ampel und KI-Inhalte
 - KI-Vorschläge tragen ein violettes ✦, etwa an einer Modellpriorität oder beim Badge „✦ Spam-Verdacht“. Von Hand gesetzte Prioritäten haben Vorrang. Im Chat zeigt jede Antwort ihre Herkunft, beispielsweise „Prüfschritt vom lokalen Modell“ oder „Aus der Kundendokumentation“.
+- Status farbig: Neu blau, Antwort erhalten türkis, In Bearbeitung grün, Warten und Geparkt grau
+- Die SLA steht als Text neben der Ampel („noch 42 Min.“, „+50 Min.“), damit sie ohne Hover lesbar ist
+- Noch nicht bewertete Tickets zeigen „✦ ausstehend“ statt einer Priorität. „Jetzt bewerten lassen“ zeigt einen Fortschrittsbalken und das Ticket, das gerade bewertet wird
+- Ähnliche Fälle im Ticket erscheinen mit Ähnlichkeitsbalken. Der Strich markiert die Schwelle (`RAG_SCHWELLE` in `js/config.js`, nur Anzeige, gleicher Wert wie in der `.env`). Fälle, die die KI für den Vorschlag verwendet hat, tragen „✦ verwendet“
 - Hell- und Dunkelmodus folgen der Systemeinstellung
+
+### Karte „✦ KI im Betrieb“
+
+Rechnet live aus den geladenen Tickets, ohne eigene Schnittstelle:
+
+| Zeile | Bedeutung |
+|---|---|
+| Tickets bewertet | Tickets mit KI-Priorität im Verhältnis zu allen Tickets |
+| Priorität übernommen | Anteil der KI-Prioritäten (ohne Spam), die der Support nicht von Hand geändert hat. Geänderte Tickets sind darunter verlinkt |
+| Spam erkannt / bestätigt / Fehlalarme | KI-Spamverdacht, davon vom Support bestätigt, davon als „kein Spam“ freigegeben |
+| mit ähnlichem Fall | Tickets, für die die Fallsuche einen gelösten Fall verwendet hat |
+
+Das sind Betriebswerte aus dem Dashboard, keine Messung. Die Trefferquoten aus dem Antrag stehen im Testprotokoll.
 
 ## SLA-Ampel
 
@@ -54,6 +72,7 @@ Einstellungen in [`js/config.js`](js/config.js).
 
 - Eine **Content-Security-Policy** in `index.html` erlaubt nur Dateien und Anfragen an den eigenen Server. Selbst wenn jemand eine externe Adresse einbaut, blockiert der Browser sie.
 - Inhalte aus Tickets werden immer als Text eingefügt, nie als HTML. Eine Mail mit `<script>` richtet im Dashboard nichts an. Deshalb kein `innerHTML` verwenden, sondern die Hilfsfunktion `h()` aus `js/hilfen.js`.
+- Die CSP erlaubt keine `style`-Attribute. Breiten von Balken setzt deshalb `stil()` aus `js/hilfen.js` über `element.style`, das bleibt erlaubt.
 - Zugangsdaten zeigt das Dashboard nie an, die Kundendoku enthält nur Verweise auf den Passwortmanager.
 - Im Browser gespeichert werden nur der gewählte Mitarbeiter und die persönlichen To-dos (`localStorage`), sonst nichts.
 

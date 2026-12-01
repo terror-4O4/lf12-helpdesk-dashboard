@@ -2,9 +2,9 @@
 // rechts was die KI beiträgt (Bewertung, Lösungsvorschlag) und die Kundendoku.
 
 import { api } from "../api.js";
-import { MAX_FRAGE, PRIORITAET, STATUS } from "../config.js";
+import { MAX_FRAGE, PRIORITAET, RAG_SCHWELLE, STATUS } from "../config.js";
 import {
-  alter, dauer, dokuQuellen, formatZeit, fuege, h, istImSpamfilter, jetzt, kiMarke, leeren, markdown, prioBadge, slaAmpel,
+  aehnlichkeitsBalken, alter, dauer, dokuQuellen, formatZeit, fuege, h, istImSpamfilter, jetzt, kiMarke, leeren, markdown, prioBadge, slaAmpel,
   spamBadge, statusBadge, ticketNr, ticketPrioBadge, wartezeit,
 } from "../hilfen.js";
 import {
@@ -269,9 +269,7 @@ function kiFaelle(t) {
 
   const aehnlichkeit = Object.fromEntries((ki.treffer || []).map((x) => [x.id, x.aehnlichkeit]));
   const titel = (id) => zustand.tickets.find((x) => x.id === id)?.titel || "";
-  const verweis = (id) => h("a", { href: `#/ticket/${id}`, title: titel(id) },
-    ticketNr(id),
-    aehnlichkeit[id] !== undefined ? ` (${Math.round(aehnlichkeit[id] * 100)} %)` : "");
+  const verweis = (id) => h("a", { href: `#/ticket/${id}`, title: titel(id) }, ticketNr(id));
 
   if (ki.ursachen?.length) {
     karte.append(h("ol", { class: "ursachen" }, ki.ursachen.map((u) => h("li", {},
@@ -282,10 +280,16 @@ function kiFaelle(t) {
     karte.append(h("div", { class: "md" }, markdown(ki.loesungsvorschlag)));
   }
 
-  const weitere = (ki.treffer || []).filter((x) => !(ki.aehnliche_tickets || []).includes(x.id));
-  if (weitere.length) {
-    karte.append(h("p", { class: "klein gedimmt" }, "Weitere Treffer: ",
-      weitere.map((x, i) => [i ? ", " : "", verweis(x.id)])));
+  // Alle Treffer der Suche mit Ähnlichkeit; die von der KI verwendeten sind markiert
+  if (ki.treffer?.length) {
+    const verwendet = new Set(ki.aehnliche_tickets || []);
+    karte.append(
+      h("h4", { class: "treffer-titel" }, "Gefundene Fälle"),
+      h("ul", { class: "treffer" }, ki.treffer.map((x) => h("li", { class: verwendet.has(x.id) ? "verwendet" : "" },
+        h("span", { class: "treffer-text" }, verweis(x.id), " ", h("span", { class: "gedimmt" }, titel(x.id))),
+        aehnlichkeitsBalken(aehnlichkeit[x.id], RAG_SCHWELLE),
+        h("span", { class: "treffer-marke" }, verwendet.has(x.id) ? "✦ verwendet" : "nicht passend")))),
+      h("p", { class: "klein gedimmt" }, `Strich = Schwelle ${Math.round(RAG_SCHWELLE * 100)} %. Darunter gilt ein Fall nicht als ähnlich.`));
   }
   karte.append(
     h("div", { class: "knopfreihe" }, knopf),

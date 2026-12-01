@@ -9,8 +9,19 @@ export const zustand = {
   tickets: [],
   kunden: [],
   kiStatus: null,
-  mitarbeiter: lokalLesen("mitarbeiter", ""),
+  mitarbeiter: mitarbeiterAusAdresse() ?? lokalLesen("mitarbeiter", ""),
 };
+
+// Für die Demo: /?jetzt=…&mitarbeiter=tim wählt gleich einen Mitarbeiter aus.
+// Nur einfache Kürzel (Kleinbuchstaben), alles andere wird ignoriert.
+export function mitarbeiterAusAdresse() {
+  try {
+    const kuerzel = new URLSearchParams(location.search).get("mitarbeiter");
+    return kuerzel && /^[a-z]{1,20}$/.test(kuerzel) ? kuerzel : null;
+  } catch {
+    return null;
+  }
+}
 
 let ticketVersion = 0;
 

@@ -3,17 +3,35 @@
 
 import { PRIORITAET, STATUS } from "../config.js";
 import {
-  alter, dauer, h, istOffen, istImSpamfilter, jetzt, nachDringlichkeit, prioRang, sla, slaAmpel,
-  spamBadge, statusBadge, ticketNr, ticketPrioBadge, wartezeit,
+  dauer, h, istOffen, istImSpamfilter, jetzt, nachDringlichkeit, prioRang, sla, slaAmpel,
+  spamBadge, statusBadge, ticketNr, ticketPrioBadge, wartezeit, zeit,
 } from "../hilfen.js";
 import { anzeigeName, kundeName, mitarbeiterListe, zustand } from "../zustand.js";
 
-const SORTIERUNGEN = {
-  dringlichkeit: { text: "Dringlichkeit", fn: nachDringlichkeit },
-  neueste: { text: "Neueste zuerst", fn: (a, b) => b.id - a.id },
-  aelteste: { text: "Älteste zuerst", fn: (a, b) => a.id - b.id },
-  prioritaet: { text: "Priorität", fn: (a, b) => prioRang(b) - prioRang(a) || a.id - b.id },
+const STATUS_RANG = { neu: 6, antwort_erhalten: 5, in_bearbeitung: 4, warten_auf_kunde: 3, geparkt: 2, geschlossen: 1 };
+const text = (a, b) => a.localeCompare(b, "de");
+
+// Spalten der Liste: Überschrift, Sortierwert (aufsteigend). "sla" = Dringlichkeit.
+const SPALTEN = {
+  sla: { titel: "SLA", fn: (a, b, z) => nachDringlichkeit(a, b, z) },
+  nr: { titel: "Nr.", fn: (a, b) => a.id - b.id },
+  betreff: { titel: "Nr. und Betreff", fn: (a, b) => a.id - b.id },
+  kunde: { titel: "Kunde", fn: (a, b) => text(kundeName(a.kunde), kundeName(b.kunde)) },
+  kategorie: { titel: "Kategorie", fn: (a, b) => text(a.ki?.kategorie || "~", b.ki?.kategorie || "~") },
+  status: { titel: "Status", fn: (a, b) => STATUS_RANG[b.status] - STATUS_RANG[a.status] },
+  prioritaet: { titel: "Priorität", fn: (a, b) => prioRang(b) - prioRang(a) },
+  bearbeiter: { titel: "Bearbeiter", fn: (a, b) => text(a.zugewiesen_an || "~", b.zugewiesen_an || "~") },
+  alter: { titel: "Ticketalter", fn: (a, b) => zeit(a.erstellt_am) - zeit(b.erstellt_am) },
+  wartezeit: { titel: "Wartezeit", fn: (a, b, z) => (wartezeit(b, z)?.minuten ?? -1) - (wartezeit(a, z)?.minuten ?? -1) },
 };
+
+// Schnellfilter: ein Klick setzt bzw. entfernt einen Filter in der Adresse
+const CHIPS = [
+  { text: "Nicht zugewiesen", name: "bearbeiter", wert: "_ohne", passt: (t) => !t.zugewiesen_an },
+  { text: "SLA überschritten", name: "sla", wert: "rot", passt: (t, z) => sla(t, z).zustand === "rot", art: "chip-rot" },
+  { text: "Sehr hoch und hoch", name: "prioritaet", wert: "dringend", passt: (t) => prioRang(t) >= 3 },
+  { text: "✦ Noch nicht bewertet", name: "prioritaet", wert: "_ohne", passt: (t) => !t.prioritaet, art: "chip-ki" },
+];
 
 export function zeigeTickets(ziel, { abfrage }) {
   const filter = {
@@ -23,22 +41,26 @@ export function zeigeTickets(ziel, { abfrage }) {
     prioritaet: abfrage.get("prioritaet") || "",
     bearbeiter: abfrage.get("bearbeiter") || "",
     sla: abfrage.get("sla") || "",
-    sortierung: SORTIERUNGEN[abfrage.get("sortierung")] ? abfrage.get("sortierung") : "dringlichkeit",
+    sortierung: SPALTEN[abfrage.get("sortierung")] ? abfrage.get("sortierung") : "sla",
+    richtung: abfrage.get("richtung") === "ab" ? "ab" : "auf",
   };
 
   // Filter ändern = Adresse ändern, das zeichnet die Ansicht neu
-  const setze = (name, wert) => {
+  const setze = (werte) => {
     const neu = new URLSearchParams(abfrage);
-    if (wert) neu.set(name, wert);
-    else neu.delete(name);
-    if (name === "status" && wert === "offen") neu.delete("status");
+    for (const [name, wert] of Object.entries(werte)) {
+      if (wert) neu.set(name, wert);
+      else neu.delete(name);
+    }
+    if (neu.get("status") === "offen") neu.delete("status");
+    if (neu.get("sortierung") === "sla" && neu.get("richtung") !== "ab") { neu.delete("sortierung"); neu.delete("richtung"); }
     location.hash = `#/tickets${neu.toString() ? `?${neu}` : ""}`;
   };
 
   const auswahl = (name, beschriftung, optionen) => {
     const el = h("select", { "aria-label": beschriftung },
-      optionen.map(([wert, text]) => h("option", { value: wert, selected: filter[name] === wert }, text)));
-    el.addEventListener("change", () => setze(name, el.value));
+      optionen.map(([wert, beschr]) => h("option", { value: wert, selected: filter[name] === wert }, beschr)));
+    el.addEventListener("change", () => setze({ [name]: el.value }));
     return el;
   };
 
@@ -46,7 +68,7 @@ export function zeigeTickets(ziel, { abfrage }) {
     type: "search", value: filter.suche, placeholder: "Suche in Betreff, Text, Nummer …",
     "aria-label": "Tickets durchsuchen",
   });
-  suche.addEventListener("change", () => setze("suche", suche.value.trim()));
+  suche.addEventListener("change", () => setze({ suche: suche.value.trim() }));
 
   const leiste = h("div", { class: "filterleiste" },
     suche,
@@ -54,72 +76,116 @@ export function zeigeTickets(ziel, { abfrage }) {
       ["offen", "Alle offenen"], ...Object.entries(STATUS), ["alle", "Alle inkl. geschlossen"],
     ]),
     auswahl("kunde", "Kunde", [["", "Alle Kunden"], ...zustand.kunden.map((k) => [k.kunde, k.name]), ["_ohne", "Unbekannter Absender"]]),
-    auswahl("prioritaet", "Priorität", [["", "Alle Prioritäten"], ...Object.entries(PRIORITAET), ["_ohne", "Noch nicht bewertet"]]),
     auswahl("bearbeiter", "Bearbeiter", [
       ["", "Alle Bearbeiter"], ["_ohne", "Nicht zugewiesen"],
       ...mitarbeiterListe().map((m) => [m, anzeigeName(m)]),
     ]),
-    auswahl("sortierung", "Sortierung", Object.entries(SORTIERUNGEN).map(([k, v]) => [k, v.text])),
   );
 
   const bezugszeit = jetzt();
+  // Zahlen an den Chips: wie viele Tickets der aktuellen Liste (ohne diesen Chip) passen
+  const basis = filtern(zustand.tickets, { ...filter, sla: "", prioritaet: "", bearbeiter: "" }, bezugszeit);
+  const chips = h("div", { class: "chips", role: "group", "aria-label": "Schnellfilter" },
+    CHIPS.map((c) => {
+      const aktiv = filter[c.name] === c.wert;
+      return h("button", {
+        class: `chip ${c.art || ""}${aktiv ? " aktiv" : ""}`, "aria-pressed": aktiv ? "true" : "false",
+        onclick: () => setze({ [c.name]: aktiv ? "" : c.wert }),
+      }, c.text, h("span", { class: "chip-zahl" }, String(basis.filter((t) => c.passt(t, bezugszeit)).length)));
+    }));
+
+  const vergleich = SPALTEN[filter.sortierung].fn;
+  const faktor = filter.richtung === "ab" ? -1 : 1;
   const liste = filtern(zustand.tickets, filter, bezugszeit)
-    .sort((a, b) => SORTIERUNGEN[filter.sortierung].fn(a, b, bezugszeit));
+    .sort((a, b) => faktor * vergleich(a, b, bezugszeit) || a.id - b.id);
   const aktiveFilter = ["suche", "kunde", "prioritaet", "bearbeiter", "sla"].some((f) => filter[f])
     || filter.status !== "offen";
+
+  const sortiere = (spalte) => setze({
+    sortierung: spalte,
+    richtung: filter.sortierung === spalte && filter.richtung === "auf" ? "ab" : "auf",
+  });
 
   ziel.append(
     h("section", { class: "karte" },
       leiste,
+      chips,
       h("div", { class: "liste-info" },
         h("span", {}, `${liste.length} ${liste.length === 1 ? "Ticket" : "Tickets"}`),
-        filter.sla === "rot" ? h("span", { class: "badge" }, "nur SLA überschritten") : null,
+        PRIORITAET[filter.prioritaet] ? h("span", { class: "badge" }, `Priorität: ${PRIORITAET[filter.prioritaet]}`) : null,
         aktiveFilter ? h("a", { href: "#/tickets", class: "link" }, "Filter zurücksetzen") : null),
-      liste.length ? ticketTabelle(liste, { bezugszeit }) : h("p", { class: "leer" }, "Keine Tickets für diese Filter.")),
+      liste.length
+        ? ticketTabelle(liste, { bezugszeit, sortierung: filter.sortierung, richtung: filter.richtung, sortiere })
+        : h("p", { class: "leer" }, "Keine Tickets für diese Filter.")),
   );
 }
 
 function filtern(tickets, f, bezugszeit) {
-  const text = f.suche.toLowerCase().replace(/^#/, "");
+  const suchtext = f.suche.toLowerCase().replace(/^#/, "");
   return tickets.filter((t) => {
     if (f.status !== "alle" && f.status !== "geschlossen" && istImSpamfilter(t)) return false;
     if (f.status === "offen" && !istOffen(t)) return false;
     if (f.status !== "offen" && f.status !== "alle" && t.status !== f.status) return false;
     if (f.kunde === "_ohne" ? t.kunde : f.kunde && t.kunde !== f.kunde) return false;
-    if (f.prioritaet === "_ohne" ? t.prioritaet : f.prioritaet && t.prioritaet !== f.prioritaet) return false;
+    if (f.prioritaet === "dringend" ? prioRang(t) < 3
+      : f.prioritaet === "_ohne" ? t.prioritaet : f.prioritaet && t.prioritaet !== f.prioritaet) return false;
     if (f.bearbeiter === "_ohne" ? t.zugewiesen_an : f.bearbeiter && t.zugewiesen_an !== f.bearbeiter) return false;
     if (f.sla && sla(t, bezugszeit).zustand !== f.sla) return false;
-    if (text) {
+    if (suchtext) {
       const inhalt = `${t.id} ${t.titel} ${t.beschreibung} ${kundeName(t.kunde)}`.toLowerCase();
-      if (!inhalt.includes(text)) return false;
+      if (!inhalt.includes(suchtext)) return false;
     }
     return true;
   });
 }
 
 // Tabelle, die auch die Übersicht verwendet. Ganze Zeile ist klickbar.
-export function ticketTabelle(tickets, { kompakt = false, bezugszeit = jetzt() } = {}) {
-  const kopf = ["SLA", "Nr.", "Betreff und Kunde", "Status", "Priorität",
-    kompakt ? null : "Bearbeiter", "Ticketalter", "Wartezeit"]
-    .filter(Boolean);
+// kompakt (Übersicht): Kunde unter dem Betreff, ohne Kategorie, Bearbeiter, Ticketalter.
+// sortiere: Funktion(spalte) macht die Überschriften klickbar.
+export function ticketTabelle(tickets, {
+  kompakt = false, bezugszeit = jetzt(), sortierung = null, richtung = "auf", sortiere = null,
+} = {}) {
+  const spalten = kompakt
+    ? ["sla", "betreff", "status", "prioritaet", "wartezeit"]
+    : ["sla", "betreff", "kunde", "kategorie", "status", "prioritaet", "bearbeiter", "alter", "wartezeit"];
+
+  const kopfzelle = (s) => {
+    const titel = kompakt && s === "betreff" ? "Ticket und Kunde" : SPALTEN[s].titel;
+    if (!sortiere) return h("th", { scope: "col" }, titel);
+    const aktiv = sortierung === s;
+    return h("th", { scope: "col", "aria-sort": aktiv ? (richtung === "auf" ? "ascending" : "descending") : "none" },
+      h("button", { class: `sortierknopf${aktiv ? " aktiv" : ""}`, onclick: () => sortiere(s) },
+        titel, h("span", { class: "pfeil", "aria-hidden": "true" }, aktiv ? (richtung === "auf" ? " ▲" : " ▼") : "")));
+  };
+
+  const zelle = {
+    sla: (t) => h("td", { class: "spalte-sla" }, slaAmpel(t, "kurz", bezugszeit)),
+    nr: (t) => h("td", { class: "nr" }, h("a", { href: `#/ticket/${t.id}` }, ticketNr(t.id))),
+    betreff: (t) => h("td", { class: "betreff", title: t.titel },
+      h("span", { class: "betreff-titel" },
+        h("a", { href: `#/ticket/${t.id}`, class: "betreff-nr" }, ticketNr(t.id)), t.titel, spamBadge(t)),
+      kompakt ? h("span", { class: "betreff-kunde" }, kundeName(t.kunde)) : null),
+    kunde: (t) => h("td", { class: "gedimmt spalte-kunde", title: kundeName(t.kunde) }, kundeName(t.kunde)),
+    kategorie: (t) => h("td", {}, t.ki?.kategorie
+      ? h("span", { class: "kategorie", title: "Kategorie von der KI" }, t.ki.kategorie, h("span", { class: "ki-zeichen-klein" }, " ✦"))
+      : h("span", { class: "gedimmt" }, "–")),
+    status: (t) => h("td", {}, statusBadge(t.status)),
+    prioritaet: (t) => h("td", {}, istImSpamfilter(t) ? "–" : ticketPrioBadge(t)),
+    bearbeiter: (t) => h("td", {}, t.zugewiesen_an ? anzeigeName(t.zugewiesen_an) : h("span", { class: "gedimmt" }, "–")),
+    alter: (t) => h("td", { class: "gedimmt", title: t.erstellt_am },
+      zeit(t.erstellt_am) ? dauer((bezugszeit - zeit(t.erstellt_am)) / 60000) : "–"),
+    wartezeit: (t) => {
+      const warten = wartezeit(t, bezugszeit);
+      return h("td", { class: "gedimmt", title: warten ? `Wartezeit auf ${warten.auf}` : null },
+        warten ? dauer(warten.minuten) : "–");
+    },
+  };
 
   return h("div", { class: "tabelle-huelle" },
-    h("table", { class: "tabelle" },
-      h("thead", {}, h("tr", {}, kopf.map((k) => h("th", { scope: "col" }, k)))),
+    h("table", { class: `tabelle${kompakt ? " tabelle-kompakt" : ""}` },
+      h("thead", {}, h("tr", {}, spalten.map(kopfzelle))),
       h("tbody", {}, tickets.map((t) => {
-        const warten = wartezeit(t, bezugszeit);
-        const zeile = h("tr", { class: istImSpamfilter(t) ? "zeile-spam" : "" },
-          h("td", { class: "spalte-sla" }, slaAmpel(t, false, bezugszeit)),
-          h("td", { class: "nr" }, h("a", { href: `#/ticket/${t.id}` }, ticketNr(t.id))),
-          h("td", { class: "betreff", title: t.titel },
-            h("span", { class: "betreff-titel" }, t.titel, spamBadge(t)),
-            h("span", { class: "betreff-kunde" }, kundeName(t.kunde))),
-          h("td", {}, statusBadge(t.status)),
-          h("td", {}, istImSpamfilter(t) ? "–" : ticketPrioBadge(t)),
-          kompakt ? null : h("td", {}, t.zugewiesen_an ? anzeigeName(t.zugewiesen_an) : h("span", { class: "gedimmt" }, "–")),
-          h("td", { class: "gedimmt", title: t.erstellt_am }, alter(t.erstellt_am, bezugszeit) || "–"),
-          h("td", { class: "gedimmt", title: warten ? `Wartezeit auf ${warten.auf}` : null },
-            warten ? dauer(warten.minuten) : "–"));
+        const zeile = h("tr", { class: istImSpamfilter(t) ? "zeile-spam" : "" }, spalten.map((s) => zelle[s](t)));
         zeile.addEventListener("click", (ev) => {
           if (ev.target.closest("a")) return;
           location.hash = `#/ticket/${t.id}`;
