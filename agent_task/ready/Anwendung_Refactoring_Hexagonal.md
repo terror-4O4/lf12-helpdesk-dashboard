@@ -37,6 +37,8 @@ Freigegeben von Marlon am 01.12.2026. Stichtag für alle Schritte: **06.12.2026*
 
 ## Umsetzung in Schritten, je ein eigener Pull Request
 1. Ports und Adapter im Backend: Schnittstellen `TicketQuelle` und `DokuQuelle`, bestehendes JSON-System als erster Adapter, Event-System. Verhalten nach außen unverändert (gleiche API, gleiche Antworten).
+   - Ergänzung (Ricardo, 01.12.2026): Das Ticketsystem bekommt eine **SQLite-Datenbank** als zweiten Adapter. Umschaltbar per `TICKET_SPEICHER=json|sqlite` in der `.env`, Standard bleibt `json`, bis die Gemma-Messung mit SQLite dasselbe Ergebnis liefert. `sqlite3` aus der Python-Standardbibliothek (keine neue Abhängigkeit), Datenbankdatei in `data/laufzeit/` (nicht im Repo), `data/testdaten/` bleibt JSON und unverändert, Zurücksetzen lädt die Testdaten neu in die Datenbank. Beide Adapter müssen dieselben Antworten der API liefern.
+   - Stand: umgesetzt in Branch `feature/05-ports-adapter-sqlite`, Gemma-Messung steht aus.
 2. Separater Test-Frontend-Server mit JSON-REST-Anbindung an die Haupt-Anwendung, Dashboard übernommen, Live-Update neuer Tickets per Server-Sent-Events. Start beider Server mit einem Befehl (`scripts/start-backend.sh` / `.ps1`), `scripts/macpro/install-backend-dienst.sh` entsprechend anpassen.
 3. Portal zum Anlegen neuer Tickets.
 4. Chatseite mit Seitenleisten für relevante Tickets und Doku.
