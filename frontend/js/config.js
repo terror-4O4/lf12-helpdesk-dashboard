@@ -41,6 +41,14 @@ export const PRIORITAET = {
 // Für die Sortierung: höher = wichtiger
 export const PRIO_RANG = { sehr_hoch: 4, hoch: 3, mittel: 2, niedrig: 1 };
 
+// --- Mitarbeiter ----------------------------------------------------------
+// Feste Liste für Auswahl oben rechts, Bearbeiter-Feld und Filter (Kürzel klein,
+// angezeigt mit großem Anfangsbuchstaben). Kein Login, siehe README.
+export const MITARBEITER = ["marlon", "jennan", "ricardo", "linus"];
+
+// Schwelle der Fallsuche (wie RAG_SCHWELLE in der .env), nur für die Anzeige der Balken
+export const RAG_SCHWELLE = 0.75;
+
 // --- Sonstiges ------------------------------------------------------------
 // Wie oft der KI-Status oben rechts aktualisiert wird
 export const STATUS_ABFRAGE_MS = 30000;

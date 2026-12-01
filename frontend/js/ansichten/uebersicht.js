@@ -5,7 +5,7 @@ import { api } from "../api.js";
 import { PRIORITAET, STATUS } from "../config.js";
 import {
   alter, fuege, h, hatHandlungsbedarf, istOffen, istImSpamfilter, jetzt, kiMarke, leeren, nachDringlichkeit, sla,
-  slaAmpel, spamOffen, ticketNr, ticketPrioBadge,
+  slaAmpel, spamOffen, stapelBalken, stil, ticketNr, ticketPrioBadge,
 } from "../hilfen.js";
 import {
   anzeigeName, kundeName, lokalLesen, lokalSchreiben, meldung, neuZeichnen, ticketErsetzen, zustand,
@@ -23,6 +23,7 @@ export function zeigeUebersicht(ziel) {
 
   fuege(ziel,
     kennzahlen(alle, offen, bezugszeit),
+    prioVerteilung(offen),
     unbewertet.length ? hinweisUnbewertet(unbewertet) : null,
     h("div", { class: "raster-uebersicht" },
       h("section", { class: "karte", "aria-labelledby": "t-handlung" },
@@ -33,6 +34,7 @@ export function zeigeUebersicht(ziel) {
           ? ticketTabelle(handlungsbedarf, { kompakt: true, bezugszeit })
           : h("p", { class: "leer" }, "Nichts offen. 🎉")),
       h("div", { class: "spalte" },
+        kiImBetrieb(alle),
         meineTickets(offen, bezugszeit),
         todos())),
   );
@@ -60,17 +62,76 @@ function kennzahlen(alle, offen, bezugszeit) {
   );
 }
 
+// --- Offene Tickets nach Priorität ------------------------------------------
+function prioVerteilung(offen) {
+  const teile = [
+    ["sehr_hoch", PRIORITAET.sehr_hoch], ["hoch", PRIORITAET.hoch], ["mittel", PRIORITAET.mittel],
+    ["niedrig", PRIORITAET.niedrig], [null, "Noch nicht bewertet"],
+  ].map(([prio, titel]) => ({
+    wert: offen.filter((t) => (t.prioritaet || null) === prio).length,
+    klasse: `stapel-${prio || "leer"}`, titel, prio,
+  }));
+  return h("div", { class: "verteilung" },
+    h("span", { class: "verteilung-titel" }, `${offen.length} offene Tickets nach Priorität`),
+    stapelBalken(teile, teile.map((t) => `${t.titel} ${t.wert}`).join(", ")),
+    h("span", { class: "legende" }, teile.filter((t) => t.wert).map((t) =>
+      h("a", { class: "legende-eintrag", href: `#/tickets?prioritaet=${t.prio || "_ohne"}` },
+        h("span", { class: `legende-punkt ${t.klasse}` }), `${t.titel} ${t.wert}`))));
+}
+
+// --- KI im Betrieb ---------------------------------------------------------
+// Live aus den Tickets: Wie oft übernimmt der Support die KI-Vorschläge?
+function kiImBetrieb(alle) {
+  const bewertet = alle.filter((t) => t.ki?.prioritaet);
+  const ohneSpam = bewertet.filter((t) => !t.ki.spam);
+  const korrigiert = ohneSpam.filter((t) => t.prioritaet_quelle === "manuell" && t.prioritaet !== t.ki.prioritaet);
+  const spamErkannt = bewertet.filter((t) => t.ki.spam === true);
+  const spamBestaetigt = spamErkannt.filter((t) => t.spam_entscheidung === "spam").length;
+  const fehlalarme = spamErkannt.filter((t) => t.spam_entscheidung === "kein_spam").length;
+  const mitFall = alle.filter((t) => t.ki?.aehnliche_tickets?.length).length;
+  const quote = ohneSpam.length ? (ohneSpam.length - korrigiert.length) / ohneSpam.length : 0;
+
+  const messer = (anteil, art = "") => h("span", { class: `messer ${art}` },
+    stil(h("span", { class: "messer-wert" }), { width: `${Math.round(anteil * 100)}%` }));
+  const zeile = (titel, wert, extra = null) => h("div", { class: "ki-zeile" },
+    h("span", { class: "ki-zeile-titel" }, titel), h("span", { class: "ki-zeile-wert" }, wert), extra);
+
+  return h("section", { class: "karte karte-ki", "aria-labelledby": "t-ki-betrieb" },
+    h("div", { class: "karte-kopf" },
+      h("h2", { id: "t-ki-betrieb" }, kiMarke("KI im Betrieb")),
+      h("span", { class: "hinweis" }, "live aus den Tickets")),
+    zeile("Tickets bewertet", `${bewertet.length} von ${alle.length}`, messer(bewertet.length / (alle.length || 1))),
+    zeile("Priorität übernommen", ohneSpam.length ? `${Math.round(quote * 100)} %` : "–",
+      messer(quote, "messer-gruen")),
+    h("p", { class: "klein gedimmt ki-fussnote" },
+      korrigiert.length
+        ? [`Vom Support geändert: `, korrigiert.map((t, i) => [i ? ", " : "", h("a", { href: `#/ticket/${t.id}` }, ticketNr(t.id))])]
+        : "Bisher hat der Support keine KI-Priorität geändert."),
+    h("div", { class: "ki-zahlen" },
+      h("a", { href: "#/spam" }, h("strong", {}, String(spamErkannt.length)), h("span", {}, "Spam erkannt")),
+      h("span", {}, h("strong", {}, String(spamBestaetigt)), h("span", {}, "bestätigt")),
+      h("span", {}, h("strong", { class: fehlalarme ? "text-rot" : "" }, String(fehlalarme)), h("span", {}, "Fehlalarme")),
+      h("span", {}, h("strong", {}, String(mitFall)), h("span", {}, "mit ähnlichem Fall"))));
+}
+
 // --- Noch nicht bewertete Tickets -----------------------------------------
 function hinweisUnbewertet(liste) {
   const text = h("span", {}, `${liste.length} offene Tickets sind noch nicht von der KI bewertet.`);
   const knopf = h("button", { class: "knopf knopf-ki" }, "✦ Jetzt bewerten lassen");
 
+  const balken = stil(h("span", { class: "fortschritt-wert" }), { width: "0%" });
+  const fortschritt = h("span", { class: "fortschritt", hidden: true }, balken);
+  const leiste = h("div", { class: "hinweisleiste" }, kiMarke(), text, fortschritt, knopf);
+
   knopf.addEventListener("click", async () => {
     knopf.disabled = true;
+    fortschritt.hidden = false;
+    leiste.classList.add("laeuft");
     let fertig = 0;
     let fehler = 0;
     for (const t of liste) {
-      knopf.textContent = `KI bewertet … ${fertig + 1}/${liste.length}`;
+      knopf.textContent = `KI bewertet #${t.id} … ${fertig + 1}/${liste.length}`;
+      text.textContent = `${t.titel}`;
       try {
         await api.analysieren(t.id);
         ticketErsetzen(await api.ticket(t.id));
@@ -79,12 +140,13 @@ function hinweisUnbewertet(liste) {
         if (fehler === 1) meldung(`#${t.id}: ${e.message}`, "fehler");
       }
       fertig += 1;
+      balken.style.width = `${Math.round((fertig / liste.length) * 100)}%`;
     }
     meldung(`${fertig - fehler} von ${liste.length} Tickets bewertet.`, fehler ? "fehler" : "erfolg");
     neuZeichnen();
   });
 
-  return h("div", { class: "hinweisleiste" }, kiMarke(), text, knopf);
+  return leiste;
 }
 
 // --- Meine Tickets --------------------------------------------------------

@@ -149,7 +149,7 @@ class SpamEingangTest(unittest.TestCase):
         # Weder die veraltete Ansicht noch ein unvollständiger Freigabeaufruf
         # dürfen eine geschlossene Nachricht ohne Lösungsweg zum Supportfall machen.
         for patchdaten, code in [
-            ({**offen, **freigabe, "zugewiesen_an": "lena"}, 409),
+            ({**offen, **freigabe, "zugewiesen_an": "linus"}, 409),
             ({"erwarteter_status": "neu", "erwartete_spam_entscheidung": "spam", **freigabe, "status": "neu"}, 409),
             ({"erwarteter_status": "geschlossen", **freigabe}, 422),
             (freigabe, 422),

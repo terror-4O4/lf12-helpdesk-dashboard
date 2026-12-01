@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  alter, formatZeit, hatHandlungsbedarf, istDemoZeit, istImSpamfilter, jetzt, markdown, nachDringlichkeit, sla, spamOffen, ticketPrioBadge, wartezeit,
+  aehnlichkeitsBalken, alter, formatZeit, hatHandlungsbedarf, istDemoZeit, istImSpamfilter, jetzt, markdown, nachDringlichkeit, sla, spamOffen, ticketPrioBadge, wartezeit,
 } from "../frontend/js/hilfen.js";
 import { ticketTabelle } from "../frontend/js/ansichten/tickets.js";
 import { zeigeTicket } from "../frontend/js/ansichten/ticket.js";
 import { spamAktionen, zeigeSpam } from "../frontend/js/ansichten/spam.js";
 import { aktualisiereAssistent, initAssistent, oeffneAssistent } from "../frontend/js/ansichten/assistent.js";
 import { api, ApiFehler } from "../frontend/js/api.js";
-import { ladeDaten, ticketErsetzen, zustand } from "../frontend/js/zustand.js";
+import { ladeDaten, mitarbeiterAusAdresse, mitarbeiterListe, ticketErsetzen, zustand } from "../frontend/js/zustand.js";
 
 const jetztImTest = new Date("2026-11-19T11:30:00Z");
 const davor = (minuten) => new Date(jetztImTest.getTime() - minuten * 60000).toISOString();
@@ -208,15 +208,58 @@ test("der Assistent trennt offene Anfragen, Entwürfe und Folgefragen beim Ticke
 
 test("in der Ticketliste stehen Alter und Wartezeit in getrennten Spalten", (t) => {
   testDokument(t);
-  const wrapper = ticketTabelle([ticket({ status: "warten_auf_kunde", seit: 35 })], {
-    kompakt: true, bezugszeit: jetztImTest,
-  });
+  const wrapper = ticketTabelle([ticket({ status: "warten_auf_kunde", seit: 35 })], { bezugszeit: jetztImTest });
   const [thead, tbody] = wrapper.children[0].children;
-  assert.deepEqual(thead.children[0].children.slice(-2).map((el) => el.textContent), ["Ticketalter", "Wartezeit"]);
+  const koepfe = thead.children[0].children.map((el) => el.textContent);
+  assert.deepEqual(koepfe, ["SLA", "Nr. und Betreff", "Kunde", "Kategorie", "Status", "Priorität", "Bearbeiter", "Ticketalter", "Wartezeit"]);
   const [alterZelle, wartezeitZelle] = tbody.children[0].children.slice(-2);
-  assert.equal(alterZelle.textContent, "vor 2 Std.");
+  assert.equal(alterZelle.textContent, "2 Std.");
   assert.equal(wartezeitZelle.textContent, "35 Min.");
   assert.equal(wartezeitZelle.attributes.title, "Wartezeit auf Kunde");
+});
+
+test("der Handlungsbedarf zeigt nur die Wartezeit, die SLA steht als Text in der Zeile", (t) => {
+  testDokument(t);
+  const wrapper = ticketTabelle([ticket({ prioritaet: "hoch", seit: 170 })], { kompakt: true, bezugszeit: jetztImTest });
+  const [thead, tbody] = wrapper.children[0].children;
+  assert.deepEqual(thead.children[0].children.map((el) => el.textContent),
+    ["SLA", "Ticket und Kunde", "Status", "Priorität", "Wartezeit"]);
+  assert.equal(tbody.children[0].children[0].textContent, "+50 Min.");
+});
+
+test("sortierbare Spaltenköpfe melden die gewählte Spalte und zeigen die Richtung", (t) => {
+  testDokument(t);
+  const gewaehlt = [];
+  const wrapper = ticketTabelle([ticket()], {
+    bezugszeit: jetztImTest, sortierung: "kunde", richtung: "ab", sortiere: (s) => gewaehlt.push(s),
+  });
+  const koepfe = wrapper.children[0].children[0].children[0].children;
+  const kunde = koepfe.find((th) => th.textContent.startsWith("Kunde"));
+  assert.equal(kunde.textContent, "Kunde ▼");
+  assert.equal(kunde.attributes["aria-sort"], "descending");
+  koepfe[0].children[0].click();
+  assert.deepEqual(gewaehlt, ["sla"]);
+});
+
+test("SLA-Kurztext, ausstehende Priorität und Ähnlichkeitsbalken sind ohne Hover lesbar", (t) => {
+  testDokument(t);
+  assert.equal(sla(ticket({ prioritaet: "hoch", seit: 30 }), jetztImTest).kurz, "noch 1 Std. 30 Min.");
+  assert.equal(sla(ticket({ prioritaet: "sehr_hoch", seit: 95 }), jetztImTest).kurz, "+1 Std. 5 Min.");
+  assert.equal(sla(ticket({ status: "in_bearbeitung" }), jetztImTest).kurz, "pausiert");
+  assert.equal(ticketPrioBadge({ prioritaet: null }).textContent, "✦ ausstehend");
+  assert.equal(aehnlichkeitsBalken(0.864, 0.75).textContent, "86 %");
+});
+
+test("nur das Projektteam steht als Mitarbeiter zur Auswahl, auch per Adresse", (t) => {
+  assert.deepEqual(mitarbeiterListe(), ["marlon", "jennan", "ricardo", "linus"]);
+  browserGlobal(t, "location", { search: "?jetzt=2026-11-19T11:30&mitarbeiter=marlon" });
+  assert.equal(mitarbeiterAusAdresse(), "marlon");
+  location.search = "?mitarbeiter=tim";
+  assert.equal(mitarbeiterAusAdresse(), null);
+  location.search = "?mitarbeiter=<script>";
+  assert.equal(mitarbeiterAusAdresse(), null);
+  location.search = "";
+  assert.equal(mitarbeiterAusAdresse(), null);
 });
 
 test("Modellverdacht steuert die Spamprüfung, Freigaben und Abschlüsse haben Vorrang", () => {
