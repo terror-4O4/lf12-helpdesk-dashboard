@@ -218,14 +218,6 @@ test("in der Ticketliste stehen Alter und Wartezeit in getrennten Spalten", (t) 
   assert.equal(wartezeitZelle.attributes.title, "Wartezeit auf Kunde");
 });
 
-test("Antworten zur Ticketliste öffnen die passend gefilterte Liste", () => {
-  assert.equal(listenAdresse({ prioritaet: "sehr_hoch" }), "#/tickets?prioritaet=sehr_hoch");
-  assert.equal(listenAdresse({ kunde: "bau", bearbeiter: "_ohne", suche: "VPN" }),
-    "#/tickets?kunde=bau&bearbeiter=_ohne&suche=VPN");
-  assert.equal(listenAdresse({ ansicht: "spam" }), "#/spam");
-  assert.equal(listenAdresse({}), "#/tickets");
-});
-
 test("der Handlungsbedarf zeigt nur die Wartezeit, die SLA steht als Text in der Zeile", (t) => {
   testDokument(t);
   const wrapper = ticketTabelle([ticket({ prioritaet: "hoch", seit: 170 })], { kompakt: true, bezugszeit: jetztImTest });
@@ -443,4 +435,12 @@ test("Freigabe aufheben aktiviert den gespeicherten Modellverdacht wieder", asyn
   }]);
   assert.equal(spamOffen(zustand.tickets[0]), true);
   assert.match(document.getElementById("meldungen").textContent, /nach Spam \/ Werbung verschoben/);
+});
+
+test("Antworten zur Ticketliste öffnen die passend gefilterte Liste", () => {
+  assert.equal(listenAdresse({ prioritaet: "sehr_hoch" }), "#/tickets?prioritaet=sehr_hoch");
+  assert.equal(listenAdresse({ kunde: "bau", bearbeiter: "_ohne", suche: "VPN" }),
+    "#/tickets?kunde=bau&bearbeiter=_ohne&suche=VPN");
+  assert.equal(listenAdresse({ ansicht: "spam" }), "#/spam");
+  assert.equal(listenAdresse({}), "#/tickets");
 });
