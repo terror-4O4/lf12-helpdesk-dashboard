@@ -12,6 +12,7 @@ Skripte für Windows als `.ps1`, für macOS/Linux als `.sh`.
 | `auswertung_doku.py` | Fundstellen, fehlende Treffer und Ticketbezug der Kundendoku-Suche prüfen | Rechner mit laufendem Backend |
 | `auswertung_ticketberatung.py` | Neue Tickets über die API anlegen und den sichtbaren Beitrag des Beratungsmodells messen | Rechner mit lokalen Modell- und Embedding-Diensten |
 | `macpro/install-llama-dienst.sh` | llama-server als Dienst auf dem Mac Pro einrichten | Mac Pro, nur Marlon |
+| `macpro/install-backend-dienst.sh` | Backend und Dashboard als Dienst auf dem Mac Pro einrichten (ohne `--reload`, .env mit Key automatisch) | Mac Pro, nur Marlon |
 
 ## auswertung.py
 
