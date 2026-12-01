@@ -10,6 +10,7 @@ Skripte für Windows als `.ps1`, für macOS/Linux als `.sh`.
 | `auswertung_prioritaet.py` | Gespeicherte Dashboard-Prioritäten für neue Tickets mit vorab vergebenen Sollwerten prüfen | Rechner mit lokalem Chat-Dienst |
 | `auswertung_rag.py` | Ähnliche Tickets mit und ohne Historie prüfen, Suchschwelle bestimmen | Rechner mit lokalem Chat- und Embedding-Dienst oder Mock |
 | `auswertung_doku.py` | Fundstellen, fehlende Treffer und Ticketbezug der Kundendoku-Suche prüfen | Rechner mit laufendem Backend |
+| `auswertung_gegentest.py` | Gegentest: Tickets vom Team ohne Kenntnis des Prompts bewerten lassen, siehe `docs/gegentest.md` | Rechner mit lokalem Chat-Dienst |
 | `auswertung_ticketberatung.py` | Neue Tickets über die API anlegen und den sichtbaren Beitrag des Beratungsmodells messen | Rechner mit lokalen Modell- und Embedding-Diensten |
 | `macpro/install-llama-dienst.sh` | llama-server als Dienst auf dem Mac Pro einrichten | Mac Pro, nur Marlon |
 
