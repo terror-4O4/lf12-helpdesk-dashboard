@@ -27,7 +27,7 @@ from fastapi import HTTPException
 from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from fastapi_offline import FastAPIOffline
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from starlette.types import Scope
 
 from backend import doku, eingang, ereignisse, gespraech, ports, rag, ticketfragen, wiki
@@ -40,7 +40,7 @@ from backend.adapter.sqlite_db import SqliteTicketQuelle
 REPO = Path(__file__).resolve().parent.parent
 DATEN = REPO / "data" / "testdaten"          # Ausgangsdaten, liegen im Repo
 LAUFZEIT = REPO / "data" / "laufzeit"        # Arbeitskopie, NICHT im Repo
-LAUFZEIT_TICKETS = LAUFZEIT / "tickets.json"   # bei TICKET_SPEICHER=sqlite: gleicher Name mit .sqlite
+LAUFZEIT_TICKETS = LAUFZEIT / "tickets.json"   # JSON-Speicher; SQLite nutzt denselben Namen mit .sqlite
 LAUFZEIT_WISSENSBASIS = LAUFZEIT / "wissensbasis.json"
 FRONTEND = REPO / "frontend"
 
@@ -72,9 +72,9 @@ RAG_KUNDENBONUS = float(os.getenv("RAG_KUNDENBONUS", "0.05"))
 # Standard aus: Live-Demo und finales Produkt bleiben auf das lokale Netz beschränkt.
 TAILSCALE_ERLAUBT = os.getenv("TAILSCALE_ERLAUBT", "0") == "1"
 TAILSCALE_NETZ = ipaddress.ip_network("100.64.0.0/10")
-# Wo die Arbeitskopie der Tickets liegt: json (Standard, data/laufzeit/tickets.json)
-# oder sqlite (data/laufzeit/tickets.sqlite). Siehe backend/ports.py und backend/adapter/.
-TICKET_SPEICHER = os.getenv("TICKET_SPEICHER", "json").strip().lower()
+# Wo die Arbeitskopie der Tickets liegt: sqlite (Standard, data/laufzeit/tickets.sqlite)
+# oder json (data/laufzeit/tickets.json). Siehe backend/ports.py und backend/adapter/.
+TICKET_SPEICHER = os.getenv("TICKET_SPEICHER", "").strip().lower() or "sqlite"
 if TICKET_SPEICHER not in ("json", "sqlite"):
     sys.exit(f"ABBRUCH: TICKET_SPEICHER={TICKET_SPEICHER!r} ist unbekannt. Erlaubt: json, sqlite")
 
@@ -466,6 +466,9 @@ def jetzt() -> str:
 
 
 class NeuesTicket(BaseModel):
+    # Leerzeichen am Anfang und Ende zählen nicht: Ein Betreff aus Leerzeichen gilt als leer (422).
+    model_config = ConfigDict(str_strip_whitespace=True)
+
     kunde: str | None = Field(None, examples=["bau"],
                               description="Kürzel aus kunden.json, null = unbekannter Absender")
     titel: str = Field(..., min_length=1, max_length=200, examples=["Drucker im Büro druckt nicht"])

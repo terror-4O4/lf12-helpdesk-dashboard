@@ -244,6 +244,21 @@ class AppMitAdapterTest(unittest.TestCase):
         self.assertEqual(erhalten[1][1], {"ticket_id": neu["id"], "kunde": "bau"})
         self.assertEqual(erhalten[2][1], {"ticket_id": neu["id"], "felder": ["zugewiesen_an"]})
 
+    def test_betreff_aus_leerzeichen_wird_abgelehnt(self):
+        for titel in ("   ", "\t\n"):
+            with self.subTest(titel=titel):
+                antwort = self.client.post("/api/tickets", json={"kunde": "bau", "titel": titel, "beschreibung": "x"})
+                self.assertEqual(antwort.status_code, 422)
+        antwort = self.client.post("/api/tickets", json={"kunde": "bau", "titel": "  Drucker  ", "beschreibung": " x "})
+        self.assertEqual((antwort.json()["titel"], antwort.json()["beschreibung"]), ("Drucker", "x"))
+
+    def test_standardspeicher_ist_sqlite(self):
+        umgebung = {k: v for k, v in os.environ.items() if k != "TICKET_SPEICHER"}
+        lauf = subprocess.run([sys.executable, "-c", "from backend import app; print(app.TICKET_SPEICHER)"],
+                              cwd=REPO, env={**umgebung, "TICKET_SPEICHER": ""}, capture_output=True, text=True,
+                              timeout=60)
+        self.assertIn(lauf.stdout.strip(), {"sqlite"}, lauf.stderr)
+
     def test_fehlende_kundendatei_meldet_500(self):
         with patch.object(app, "DATEN", self.ordner):
             antwort = self.client.get("/api/kunden")

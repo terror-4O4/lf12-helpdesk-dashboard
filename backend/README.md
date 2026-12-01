@@ -59,7 +59,7 @@ Die Fachlogik in `app.py` (KI-Analyse, Fallsuche, Ticketberatung) greift nicht d
 
 | Port | Aufgabe | Adapter heute |
 |---|---|---|
-| `TicketQuelle` | Tickets lesen und speichern, Kunden | `adapter/json_dateien.py` (Standard), `adapter/sqlite_db.py` |
+| `TicketQuelle` | Tickets lesen und speichern, Kunden | `adapter/sqlite_db.py` (Standard), `adapter/json_dateien.py` |
 | `DokuQuelle` | Kundendokumentation | `adapter/markdown_doku.py` |
 
 Ein weiteres Ticketsystem (z. B. Odoo oder Jira) oder eine andere Doku-Quelle (Wiki, Netzlaufwerk) braucht nur einen neuen Adapter. Prompts, Bewertung und Suche bleiben gleich.

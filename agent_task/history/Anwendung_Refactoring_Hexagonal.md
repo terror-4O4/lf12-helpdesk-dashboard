@@ -16,6 +16,12 @@ Das Test-Frontend simuliert ein Ticketsystem für die Testumgebung und soll zuk�
 - Clientseitige Darstellungslogik sollte zukünftig vermieden werden wenn möglich und dazu sollen die Features der Datastar Bibliothek ausgenutzt werden
 - Das Test Backend benötigt anders als die Haupt-Anwendung nicht unbedingt eine Hexagonale Architektur, aber falls manuelle Anpassungen gemacht werden müssen sollte der Code Trotzdem Lesbar sein und ein Event-System zum decouplen von Code verwenden. Wenn für lesbarkeit und manuelle Anpassbarkeit nötig, dann für das Test-Frontend die Model-View-Controller Architektur verwenden
 
+# Abschluss (01.12.2026)
+
+- **Schritt 1 umgesetzt** (#34): Ports `TicketQuelle` und `DokuQuelle`, Adapter für JSON, SQLite und Markdown-Doku, Ereignisbus. KI-Ergebnisse unverändert (T23). SQLite ist seit #35 Standard.
+- **Schritte 2 bis 4** (separater Test-Frontend-Server mit Datastar und Live-Updates, Portal, Chatseite) werden **nicht mehr umgesetzt**, sondern als Ausblick in der Projektdoku beschrieben. Grund: Feature-Freeze am 06.12.2026, Schritt 1 belegt bereits die Austauschbarkeit der Anbindungen.
+- Aufgabe deshalb von `ready` nach `history` verschoben.
+
 # Rahmenbedingungen (verbindlich)
 
 Freigegeben von Marlon am 01.12.2026. Stichtag für alle Schritte: **06.12.2026**. Was bis dahin nicht gemergt ist, kommt als Ausblick in die Projektdoku. Sicherungsstand vor dem Umbau: Tag `v1.0-demo`.
@@ -38,7 +44,7 @@ Freigegeben von Marlon am 01.12.2026. Stichtag für alle Schritte: **06.12.2026*
 ## Umsetzung in Schritten, je ein eigener Pull Request
 1. Ports und Adapter im Backend: Schnittstellen `TicketQuelle` und `DokuQuelle`, bestehendes JSON-System als erster Adapter, Event-System. Verhalten nach außen unverändert (gleiche API, gleiche Antworten).
    - Ergänzung (Ricardo, 01.12.2026): Das Ticketsystem bekommt eine **SQLite-Datenbank** als zweiten Adapter. Umschaltbar per `TICKET_SPEICHER=json|sqlite` in der `.env`, Standard bleibt `json`, bis die Gemma-Messung mit SQLite dasselbe Ergebnis liefert. `sqlite3` aus der Python-Standardbibliothek (keine neue Abhängigkeit), Datenbankdatei in `data/laufzeit/` (nicht im Repo), `data/testdaten/` bleibt JSON und unverändert, Zurücksetzen lädt die Testdaten neu in die Datenbank. Beide Adapter müssen dieselben Antworten der API liefern.
-   - Stand: umgesetzt in Branch `feature/05-ports-adapter-sqlite`, Gemma-Messung steht aus.
+   - Stand: umgesetzt in #34 (gemergt 01.12.2026), Gemma-Messung T23 identisch zu vorher.
 2. Separater Test-Frontend-Server mit JSON-REST-Anbindung an die Haupt-Anwendung, Dashboard übernommen, Live-Update neuer Tickets per Server-Sent-Events. Start beider Server mit einem Befehl (`scripts/start-backend.sh` / `.ps1`), `scripts/macpro/install-backend-dienst.sh` entsprechend anpassen.
 3. Portal zum Anlegen neuer Tickets.
 4. Chatseite mit Seitenleisten für relevante Tickets und Doku.

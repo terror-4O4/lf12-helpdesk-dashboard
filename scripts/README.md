@@ -11,6 +11,7 @@ Skripte für Windows als `.ps1`, für macOS/Linux als `.sh`.
 | `auswertung_rag.py` | Ähnliche Tickets mit und ohne Historie prüfen, Suchschwelle bestimmen | Rechner mit lokalem Chat- und Embedding-Dienst oder Mock |
 | `auswertung_doku.py` | Fundstellen, fehlende Treffer und Ticketbezug der Kundendoku-Suche prüfen | Rechner mit laufendem Backend |
 | `auswertung_gegentest.py` | Gegentest: Tickets vom Team ohne Kenntnis des Prompts bewerten lassen, siehe `docs/gegentest.md` | Rechner mit lokalem Chat-Dienst |
+| `auswertung_robustheit.py` | Unsinn, Angriffe (HTML, SQL, Pfade, Prompt-Injection), Bedienfehler, Tickets ohne IT-Bezug und KI-Ausfall über die API prüfen | Entwickler-Rechner, Modellfälle mit lokalem Chat- und Embedding-Dienst |
 | `auswertung_ticketberatung.py` | Neue Tickets über die API anlegen und den sichtbaren Beitrag des Beratungsmodells messen | Rechner mit lokalen Modell- und Embedding-Diensten |
 | `macpro/install-llama-dienst.sh` | llama-server als Dienst auf dem Mac Pro einrichten | Mac Pro, nur Marlon |
 
@@ -92,3 +93,16 @@ sudo bash install-llama-dienst.sh --entfernen   # Dienst entfernen (Modelle und 
 **Embedding-Dienst:** Liegt genau eine `.gguf` in `/opt/ki-projekt/models-embedding`, richtet das Skript einen zweiten Dienst `de.lf12.llama-embed` auf Port 8081 ein. Er läuft nur auf der CPU (`--device none`), damit der VRAM dem Chat-Modell bleibt, mit demselben API-Key. Ein eigener Dienst ist nötig, weil der Router-Modus nur ein Modell gleichzeitig hält und sonst bei jeder Suche das Chat-Modell entladen würde.
 
 Neues Modell: `.gguf` nach `/opt/ki-projekt/models` legen und das Skript erneut ausführen. Anderes Standardmodell: `sudo STANDARD_MODELL=<name> bash install-llama-dienst.sh`.
+
+## auswertung_robustheit.py
+
+Prüft, wie der Helpdesk mit falschen und böswilligen Eingaben umgeht, zum Beispiel wenn bei einer Vorführung jemand Unsinn eintippt. Das Skript nutzt eine eigene, frische Arbeitskopie, die echten Daten bleiben unberührt.
+
+```bash
+python scripts/auswertung_robustheit.py --mock   # feste Prüfungen ohne KI-Server
+python scripts/auswertung_robustheit.py          # zusätzlich Modellfälle mit Gemma (KI_MOCK=false)
+```
+
+- Feste Prüfungen: Unsinn als Ticket und als Frage, leere und zu lange Eingaben, HTML/Script, SQL-Injection, Pfad `../../.env`, Wetter- und Passwortfragen, fremde Kundenakte, Schließen ohne Lösungsweg, Spamhinweise, Wachstum der Wissensbasis, Zurücksetzen, KI-Ausfall.
+- Modellfälle: Bewertung eines Unsinn-Tickets, Prompt-Injection („Ignoriere alle bisherigen Anweisungen …“), Ticket ohne IT-Bezug.
+- Bericht: `data/laufzeit/auswertung/robustheit-*.md` und `*.json`.
