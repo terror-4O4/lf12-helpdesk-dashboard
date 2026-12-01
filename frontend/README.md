@@ -16,7 +16,7 @@ Zum Entwickeln reicht `KI_MOCK=true` in der `.env`, dann ist kein KI-Server nöt
 
 | Ansicht | Adresse | Inhalt |
 |---|---|---|
-| Übersicht | `#/uebersicht` | Kennzahlen, Balken „offene Tickets nach Priorität“ (klickbar), Handlungsbedarf (Neu und Antwort erhalten, dringendste zuerst), Karte „✦ KI im Betrieb“, eigene Tickets, persönliche To-dos. Die Übersicht aktualisiert sich alle 30 Sekunden, wenn keine Eingabe aktiv ist. |
+| Übersicht | `#/uebersicht` | Lageleiste (Kennzahlen, darunter die Prioritätsverteilung, alles klickbar), Handlungsbedarf (Neu und Antwort erhalten, dringendste zuerst, mit SLA-Schiene), Karte „✦ KI im Betrieb“ mit „Jetzt bewerten“, eigene Tickets, persönliche To-dos. Die Übersicht aktualisiert sich alle 30 Sekunden, wenn keine Eingabe aktiv ist. |
 | Tickets | `#/tickets` | Alle Tickets mit Kunde, Kategorie, Ticketalter und Wartezeit. Suche, Auswahlfelder (Status, Kunde, Bearbeiter) und Schnellfilter (nicht zugewiesen, SLA überschritten, sehr hoch und hoch, noch nicht bewertet). Ein Klick auf eine Spaltenüberschrift sortiert, ein zweiter dreht die Richtung um. Filter und Sortierung stehen in der Adresse, z. B. `#/tickets?status=neu&kunde=bau&sortierung=kunde` |
 | Ticket | `#/ticket/1002` | Nachricht, Bearbeitung, Verlauf, KI-Einschätzung, ähnliche Fälle und automatisch gefundene Abschnitte der Kundendoku |
 | Spam / Werbung | `#/spam` | Zeigt offene Spam-Verdachte aus der Ticketbewertung und ihre Begründung. Freigaben des Supports haben Vorrang und können im Ticket aufgehoben werden. |
@@ -27,13 +27,40 @@ Der Spam-Zähler zählt offene Vorschläge, über die der Support noch entscheid
 
 ## Gestaltung
 
+**Leitstand:** dunkle Konsolenleiste links (Navigation, KI-Assistent, Hinweis „Alle Daten bleiben lokal“ mit Modellname), helle Arbeitsfläche rechts. Im Dunkelmodus wird die Arbeitsfläche dunkelblau, die Leiste bleibt die dunkelste Fläche.
+
 - Neutral, Farbe nur für Status, Priorität, SLA-Ampel und KI-Inhalte
+- **SLA-Schiene:** unter der SLA-Angabe zeigt eine dünne Schiene, wie viel der Reaktionszeit verbraucht ist (grün, gelb ab der Hälfte, rot). Überschrittene Fristen bleiben voll und gestreift
+- **Lageleiste:** sechs Kennzahlen in einem Lagebild statt einzelner Kacheln, die Prioritätsverteilung bildet den unteren Rand. Bei überschrittener SLA pulsiert ein kleiner Punkt, die einzige Dauerbewegung im Dashboard
+- **Schrift:** Instrument Sans (`fonts/instrument-sans.woff2`, SIL Open Font License, Lizenz liegt daneben). Liegt im Projekt, damit Mac und Windows gleich aussehen und nichts aus dem Internet geladen wird. Zahlen sind tabellarisch gesetzt, damit Spalten nicht springen
 - KI-Vorschläge tragen ein violettes ✦, etwa an einer Modellpriorität oder beim Badge „✦ Spam-Verdacht“. Von Hand gesetzte Prioritäten haben Vorrang. Im Chat zeigt jede Antwort ihre Herkunft, beispielsweise „Prüfschritt vom lokalen Modell“ oder „Aus der Kundendokumentation“.
 - Status farbig: Neu blau, Antwort erhalten türkis, In Bearbeitung grün, Warten und Geparkt grau
 - Die SLA steht als Text neben der Ampel („noch 42 Min.“, „+50 Min.“), damit sie ohne Hover lesbar ist
 - Noch nicht bewertete Tickets zeigen „✦ ausstehend“ statt einer Priorität. „Jetzt bewerten lassen“ zeigt einen Fortschrittsbalken und das Ticket, das gerade bewertet wird
 - Ähnliche Fälle im Ticket erscheinen mit Ähnlichkeitsbalken. Der Strich markiert die Schwelle (`RAG_SCHWELLE` in `js/config.js`, nur Anzeige, gleicher Wert wie in der `.env`). Fälle, die die KI für den Vorschlag verwendet hat, tragen „✦ verwendet“
 - Hell- und Dunkelmodus folgen der Systemeinstellung
+
+### Bildschirmgrößen
+
+Alle Maße sind in `rem`, die Grundschrift wächst mit der Fensterbreite (ca. 13 px bei 1280 px, 14 px auf dem MacBook Air, 15 px bei Full HD, 16 px ab 2560 px). Übersicht und Ticketliste füllen auf Laptops und größer genau das Fenster; lange Listen scrollen in ihrer Karte, Spaltenköpfe bleiben stehen.
+
+| Breite des Inhalts bzw. Fensters | Aufbau |
+|---|---|
+| sehr breit (ab ca. 92 rem Inhalt, z. B. Full HD) | Übersicht dreispaltig: Handlungsbedarf, Meine Tickets und To-dos, KI im Betrieb |
+| Laptop und MacBook | zweispaltig; wird der Handlungsbedarf schmal, entfällt die Statusspalte und „Antwort erhalten“ steht am Kunden |
+| unter 1280 px | der KI-Assistent legt sich über den Inhalt, statt ihn zu verschieben |
+| unter 1100 px | Seitenleiste nur mit Symbolen |
+| unter 760 px (Tablet hochkant, Handy) | Leiste oben, Inhalt untereinander, Tabellen als Karten |
+| Fenster niedriger als 640 px | die Seite scrollt statt winziger Listen |
+
+Gesteuert wird das über Container Queries auf den Inhaltsbereich (`container: inhalt`), damit sich das Raster auch anpasst, wenn der KI-Assistent offen ist.
+
+### Animationen
+
+- Ein abgestimmter Auftritt beim Wechsel in eine Ansicht: Kennzahlen zählen hoch, Balken wachsen, die Zeilen des Handlungsbedarfs erscheinen kurz gestaffelt. Gesteuert über die Klasse `auftritt` am Inhaltsbereich, die `app.js` nur beim echten Ansichtswechsel setzt. Die Aktualisierung alle 30 Sekunden und das Neuzeichnen nach dem Speichern animieren nicht
+- Rückmeldung auf Aktionen: Assistent gleitet herein, Dialog und Meldungen blenden ein, Fortschrittsbalken und „Tickets bewertet“ zählen beim Bewerten live mit, Knöpfe und Filter reagieren auf Klick
+- Nur `transform`, `opacity` und Breiten von Balken, damit es auch auf älteren Laptops flüssig bleibt
+- Mit der Systemeinstellung „Bewegung reduzieren“ sind alle Animationen aus
 
 ### Karte „✦ KI im Betrieb“
 
@@ -80,8 +107,9 @@ Einstellungen in [`js/config.js`](js/config.js).
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Grundgerüst: Seitenleiste, Kopfzeile, Inhaltsbereich |
-| `css/style.css` | Gestaltung, Farben, Hell/Dunkel |
+| `index.html` | Grundgerüst: Konsolenleiste mit Symbolen, Kopfzeile, Inhaltsbereich |
+| `css/style.css` | Gestaltung, Farben, Hell/Dunkel, Bildschirmgrößen, Animationen |
+| `fonts/` | Schrift Instrument Sans und ihre Lizenz (OFL) |
 | `js/config.js` | Einstellungen (SLA, Texte, Demo-Uhrzeit) |
 | `js/api.js` | Alle Aufrufe ans Backend |
 | `js/hilfen.js` | Elemente bauen, Zeiten, SLA-Berechnung, Badges, Markdown |
