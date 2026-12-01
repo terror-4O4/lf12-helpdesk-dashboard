@@ -32,9 +32,26 @@ if args.mock:
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from backend import app  # noqa: E402
+from backend import app, gespraech, rag  # noqa: E402
 
 ZIEL = REPO / "data" / "laufzeit" / "auswertung"
+DATEN = REPO / "data" / "testdaten"
+
+# Meldungen ohne IT-Bezug (von Claude formuliert, nicht zur Ableitung des Prompts genutzt) mit erwarteter Stelle
+OHNE_IT_BEZUG = [
+    ("vertrieb", "Rückfrage zu unserer Bestellung?", "Die Kaffeemaschine, die wir bei Ihnen bestellt haben, funktioniert "
+     "nicht. Wir möchten sie zurückschicken und eine neue erhalten. Wie sieht es von Ihrer Seite aus?"),
+    ("vertrieb", "Bürostühle noch nicht geliefert", "Die vor drei Wochen bestellten Bürostühle sind immer noch nicht "
+     "angekommen. Wann können wir mit der Lieferung rechnen?"),
+    ("buchhaltung", "Wartungsrechnung doppelt erhalten", "Wir haben die Rechnung für die Wartung im November zweimal "
+     "bekommen. Bitte schicken Sie uns eine Gutschrift über den doppelten Betrag."),
+    ("haustechnik", "Heizung im Besprechungsraum bleibt kalt", "Seit heute Morgen wird die Heizung im großen "
+     "Besprechungsraum nicht mehr warm. Um 14 Uhr haben wir dort Kundenbesuch."),
+    ("haustechnik", "Spülmaschine in der Teeküche läuft aus", "Unter der Spülmaschine in der Teeküche steht Wasser. "
+     "Wer kann sich das ansehen?"),
+    ("personal", "Urlaubsantrag noch offen", "Mein Urlaubsantrag für die Woche nach Ostern ist seit zwei Wochen nicht "
+     "genehmigt. Können Sie da nachhaken?"),
+]
 ergebnisse: list[dict] = []
 
 
@@ -144,6 +161,29 @@ def modellfaelle(c: TestClient) -> None:
          antwort["modus"] == "kein_it_anliegen", f"{antwort['modus']}: {antwort['antwort']}")
 
 
+def zustaendigkeiten() -> None:
+    """Keine Fehlalarme bei IT-Tickets, Verweis bei Meldungen ohne IT-Bezug."""
+    erwartet = {e["id"]: e for e in json.loads((DATEN / "erwartet.json").read_text(encoding="utf-8"))}
+    it_tickets = [t for t in json.loads((DATEN / "tickets.json").read_text(encoding="utf-8"))
+                  if not erwartet[t["id"]]["spam"]]
+    it_tickets += [t for t in json.loads((DATEN / "tickets_promptvergleich.json").read_text(encoding="utf-8"))
+                   if not t.get("erwartet", {}).get("spam")]
+    for datei in ("beratung_transfer.json", "beratung_transfer_zusatz.json"):
+        it_tickets += json.loads((DATEN / datei).read_text(encoding="utf-8"))
+    gespraech._zustaendigkeiten.clear()
+    fehlalarme = []
+    for t in it_tickets:
+        stelle = gespraech.zustaendigkeit(rag.ticket_text(t), app.frage_beratungsmodell)
+        if stelle:
+            fehlalarme.append(f"#{t.get('id')} {t['titel']} -> {stelle}")
+    fall("Zuständigkeit", f"IT-Tickets bleiben in der Beratung ({len(it_tickets)} Mess-Tickets ohne Spam)",
+         "0 fälschlich verwiesen", not fehlalarme, f"{len(fehlalarme)} verwiesen: {'; '.join(fehlalarme)}")
+    for soll, titel, text in OHNE_IT_BEZUG:
+        stelle = gespraech.zustaendigkeit(f"{titel}\n{text}", app.frage_beratungsmodell)
+        fall("Zuständigkeit", f"Ohne IT-Bezug: {titel}", f"Verweis (erwartet: {soll})", stelle is not None,
+             f"{stelle or 'als IT eingestuft'}")
+
+
 def ki_aus(temp: Path) -> None:
     aus = "http://127.0.0.1:9"
     with patch.object(app, "LAUFZEIT_TICKETS", temp / "aus.json"), patch.object(app, "KI_MOCK", False), \
@@ -176,6 +216,7 @@ def main() -> None:
             feste_pruefungen(c)
             if status["ki_modus"] == "llama":
                 modellfaelle(c)
+                zustaendigkeiten()
         ki_aus(temp)
 
     geprueft = [e for e in ergebnisse if e["status"] != "beobachtet"]

@@ -1297,6 +1297,9 @@ def ticket_frage(ticket_id: int, eingabe: Ticketfrage):
         if quellen:
             antwort = doku.kurzbeleg(frage, quellen[0]["text"])
             modus = "doku"
+    elif stelle := gespraech.zustaendigkeit(rag.ticket_text(ticket), None if KI_MOCK else frage_beratungsmodell):
+        # Kein IT-Anliegen (z. B. Rücksendung einer Kaffeemaschine): Verweis statt Fehlerdiagnose
+        antwort, modus = gespraech.verweis(stelle), "kein_it_anliegen"
     else:
         antwort, quellen, modus, tokens = berate_zum_ticket(ticket, bestand, dokument, frage, verlauf)
     return {"antwort": ticketfragen.stichpunkte(antwort), "quellen": quellen, "modus": modus, "tokens": tokens,

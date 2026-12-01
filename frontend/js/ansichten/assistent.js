@@ -27,6 +27,7 @@ const ANTWORTHERKUNFT = {
   themenfremd: "Hinweis zum Themenbereich",
   unklarer_bezug: "Rückfrage zum Themenbereich",
   rueckfrage: "Rückfrage zur Eingabe",
+  kein_it_anliegen: "Einordnung vom lokalen Modell: kein IT-Anliegen",
 };
 
 const verlaeufe = new Map();
@@ -154,7 +155,7 @@ async function fragen(text) {
     const r = id == null ? await api.frage(frage) : await api.frageTicket(id, frage, vorherigeFragen);
     nachricht.alsKontext = !["themenfremd", "unklarer_bezug"].includes(r.modus);
     const info = ANTWORTHERKUNFT[r.modus] || "Herkunft nicht angegeben";
-    const vomModell = ["llama", "modellvorschlag", "modellrueckfrage"].includes(r.modus);
+    const vomModell = ["llama", "modellvorschlag", "modellrueckfrage", "kein_it_anliegen"].includes(r.modus);
     verlauf.push({ rolle: "antwort", text: r.antwort, info, vomModell, quellen: r.quellen });
   } catch (e) {
     verlauf.push({ rolle: "fehler", text: `Fehler: ${e.message}` });

@@ -105,4 +105,5 @@ python scripts/auswertung_robustheit.py          # zusätzlich Modellfälle mit 
 
 - Feste Prüfungen: Unsinn als Ticket und als Frage, leere und zu lange Eingaben, HTML/Script, SQL-Injection, Pfad `../../.env`, Wetter- und Passwortfragen, fremde Kundenakte, Schließen ohne Lösungsweg, Spamhinweise, Wachstum der Wissensbasis, Zurücksetzen, KI-Ausfall.
 - Modellfälle: Bewertung eines Unsinn-Tickets, Prompt-Injection („Ignoriere alle bisherigen Anweisungen …“), Ticket ohne IT-Bezug.
+- Zuständigkeit (mit Modell): Alle 53 Mess-Tickets ohne Spam müssen in der Ticketberatung bleiben (keine Fehlalarme), sechs Meldungen ohne IT-Bezug (Rücksendung, Lieferung, Rechnung, Heizung, Spülmaschine, Urlaub) sollen einen Verweis bekommen.
 - Bericht: `data/laufzeit/auswertung/robustheit-*.md` und `*.json`.
