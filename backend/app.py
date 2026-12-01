@@ -549,7 +549,7 @@ class TicketAenderung(BaseModel):
     status: Status | None = None
     prioritaet: Prioritaet | None = None
     zugewiesen_an: str | None = Field(None, max_length=30, pattern=r"^[a-z0-9_]+$",
-                                      examples=["lena"])
+                                      examples=["marlon"])
     ursache: str | None = Field(None, max_length=1000)
     loesungsweg: str | None = Field(None, max_length=4000)
     spam_entscheidung: SpamEntscheidung | None = Field(

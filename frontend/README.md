@@ -8,7 +8,7 @@ Das Backend liefert das Dashboard gleich mit aus. Backend starten (siehe [`backe
 
 - **http://127.0.0.1:8000/**: Dashboard
 - **http://127.0.0.1:8000/?jetzt=2026-11-19T11:30**: Dashboard mit fester Demo-Uhrzeit (siehe unten)
-- **http://127.0.0.1:8000/?jetzt=2026-11-19T11:30&mitarbeiter=tim**: zusätzlich ist Tim schon ausgewählt, „Meine Tickets“ ist also in der Demo gleich gefüllt (nur Kleinbuchstaben, andere Werte werden ignoriert)
+- **http://127.0.0.1:8000/?jetzt=2026-11-19T11:30&mitarbeiter=marlon**: zusätzlich ist Marlon schon ausgewählt, „Meine Tickets“ ist also in der Demo gleich gefüllt. Erlaubt sind nur die Kürzel aus `MITARBEITER` in `js/config.js` (marlon, jennan, ricardo, linus)
 
 Zum Entwickeln reicht `KI_MOCK=true` in der `.env`, dann ist kein KI-Server nötig. Änderungen an HTML, CSS oder JS sind nach einem Neuladen im Browser sichtbar.
 

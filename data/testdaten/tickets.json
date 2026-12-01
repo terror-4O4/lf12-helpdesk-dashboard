@@ -7,7 +7,7 @@
     "status": "geschlossen",
     "prioritaet": "hoch",
     "prioritaet_quelle": "ki",
-    "zugewiesen_an": "lena",
+    "zugewiesen_an": "ricardo",
     "erstellt_am": "2026-11-12T07:58:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-12T07:58:00" },
@@ -33,7 +33,7 @@
     "status": "warten_auf_kunde",
     "prioritaet": "sehr_hoch",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "tim",
+    "zugewiesen_an": "marlon",
     "erstellt_am": "2026-11-18T14:20:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-18T14:20:00" },
@@ -83,7 +83,7 @@
     "status": "geschlossen",
     "prioritaet": "hoch",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "lena",
+    "zugewiesen_an": "linus",
     "erstellt_am": "2026-11-04T09:12:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-04T09:12:00" },
@@ -103,7 +103,7 @@
     "status": "geschlossen",
     "prioritaet": "sehr_hoch",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "tim",
+    "zugewiesen_an": "jennan",
     "erstellt_am": "2026-11-05T07:41:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-05T07:41:00" },
@@ -123,7 +123,7 @@
     "status": "in_bearbeitung",
     "prioritaet": "niedrig",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "lena",
+    "zugewiesen_an": "ricardo",
     "erstellt_am": "2026-11-13T11:30:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-13T11:30:00" },
@@ -250,7 +250,7 @@
     "status": "geschlossen",
     "prioritaet": "hoch",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "tim",
+    "zugewiesen_an": "marlon",
     "erstellt_am": "2026-11-06T07:52:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-06T07:52:00" },
@@ -270,7 +270,7 @@
     "status": "geschlossen",
     "prioritaet": "sehr_hoch",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "lena",
+    "zugewiesen_an": "linus",
     "erstellt_am": "2026-11-10T10:07:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-10T10:07:00" },
@@ -290,7 +290,7 @@
     "status": "in_bearbeitung",
     "prioritaet": "mittel",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "tim",
+    "zugewiesen_an": "jennan",
     "erstellt_am": "2026-11-17T13:22:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-17T13:22:00" },
@@ -309,7 +309,7 @@
     "status": "geschlossen",
     "prioritaet": "sehr_hoch",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "lena",
+    "zugewiesen_an": "ricardo",
     "erstellt_am": "2026-11-03T08:01:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-03T08:01:00" },
@@ -347,7 +347,7 @@
     "status": "geparkt",
     "prioritaet": "mittel",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "tim",
+    "zugewiesen_an": "marlon",
     "erstellt_am": "2026-11-12T15:10:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-12T15:10:00" },
@@ -367,7 +367,7 @@
     "status": "geschlossen",
     "prioritaet": "mittel",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "lena",
+    "zugewiesen_an": "linus",
     "erstellt_am": "2026-11-07T10:15:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-07T10:15:00" },
@@ -387,7 +387,7 @@
     "status": "geschlossen",
     "prioritaet": "sehr_hoch",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "tim",
+    "zugewiesen_an": "jennan",
     "erstellt_am": "2026-11-11T08:10:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-11T08:10:00" },
@@ -461,7 +461,7 @@
     "status": "antwort_erhalten",
     "prioritaet": "mittel",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "tim",
+    "zugewiesen_an": "marlon",
     "erstellt_am": "2026-11-18T10:05:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-18T10:05:00" },
@@ -536,7 +536,7 @@
     "status": "geschlossen",
     "prioritaet": "hoch",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "lena",
+    "zugewiesen_an": "ricardo",
     "erstellt_am": "2026-11-09T08:20:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-09T08:20:00" },
@@ -556,7 +556,7 @@
     "status": "geschlossen",
     "prioritaet": "hoch",
     "prioritaet_quelle": "manuell",
-    "zugewiesen_an": "tim",
+    "zugewiesen_an": "jennan",
     "erstellt_am": "2026-11-14T08:10:00",
     "statushistorie": [
       { "status": "neu", "seit": "2026-11-14T08:10:00" },

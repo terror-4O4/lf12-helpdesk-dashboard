@@ -9,7 +9,7 @@ import { zeigeTicket } from "../frontend/js/ansichten/ticket.js";
 import { spamAktionen, zeigeSpam } from "../frontend/js/ansichten/spam.js";
 import { aktualisiereAssistent, initAssistent, oeffneAssistent } from "../frontend/js/ansichten/assistent.js";
 import { api, ApiFehler } from "../frontend/js/api.js";
-import { ladeDaten, mitarbeiterAusAdresse, ticketErsetzen, zustand } from "../frontend/js/zustand.js";
+import { ladeDaten, mitarbeiterAusAdresse, mitarbeiterListe, ticketErsetzen, zustand } from "../frontend/js/zustand.js";
 
 const jetztImTest = new Date("2026-11-19T11:30:00Z");
 const davor = (minuten) => new Date(jetztImTest.getTime() - minuten * 60000).toISOString();
@@ -250,9 +250,12 @@ test("SLA-Kurztext, ausstehende Priorität und Ähnlichkeitsbalken sind ohne Hov
   assert.equal(aehnlichkeitsBalken(0.864, 0.75).textContent, "86 %");
 });
 
-test("der Mitarbeiter lässt sich für die Demo per Adresse vorwählen", (t) => {
-  browserGlobal(t, "location", { search: "?jetzt=2026-11-19T11:30&mitarbeiter=tim" });
-  assert.equal(mitarbeiterAusAdresse(), "tim");
+test("nur das Projektteam steht als Mitarbeiter zur Auswahl, auch per Adresse", (t) => {
+  assert.deepEqual(mitarbeiterListe(), ["marlon", "jennan", "ricardo", "linus"]);
+  browserGlobal(t, "location", { search: "?jetzt=2026-11-19T11:30&mitarbeiter=marlon" });
+  assert.equal(mitarbeiterAusAdresse(), "marlon");
+  location.search = "?mitarbeiter=tim";
+  assert.equal(mitarbeiterAusAdresse(), null);
   location.search = "?mitarbeiter=<script>";
   assert.equal(mitarbeiterAusAdresse(), null);
   location.search = "";

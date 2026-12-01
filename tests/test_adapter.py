@@ -176,7 +176,7 @@ def api_ablauf(client: TestClient) -> list:
                                                      "beschreibung": "Seit heute."}))
     adr = f"/api/tickets/{ablauf[-1].json()['id']}"
     ablauf += [
-        client.patch(adr, json={"prioritaet": "hoch", "zugewiesen_an": "lena"}),
+        client.patch(adr, json={"prioritaet": "hoch", "zugewiesen_an": "linus"}),
         client.patch(adr, json={"status": "geschlossen"}),
         client.patch(adr, json={"status": "geschlossen", "loesungsweg": "Kabel getauscht"}),
         client.post(adr + "/analyse"),
@@ -232,7 +232,7 @@ class AppMitAdapterTest(unittest.TestCase):
         self.client.post("/api/testdaten/zuruecksetzen")
         neu = self.client.post("/api/tickets", json={"kunde": "bau", "titel": "a", "beschreibung": "b"}).json()
         abgelehnt = self.client.patch(f"/api/tickets/{neu['id']}", json={"status": "geschlossen"})
-        self.client.patch(f"/api/tickets/{neu['id']}", json={"zugewiesen_an": "lena"})
+        self.client.patch(f"/api/tickets/{neu['id']}", json={"zugewiesen_an": "linus"})
         self.client.post(f"/api/tickets/{neu['id']}/analyse")
         self.client.post(f"/api/tickets/{neu['id']}/analyse?speichern=false")
 

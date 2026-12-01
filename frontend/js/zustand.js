@@ -3,24 +3,29 @@
 // auf, wenn sich etwas geändert hat.
 
 import { api } from "./api.js";
+import { MITARBEITER } from "./config.js";
 import { h } from "./hilfen.js";
 
 export const zustand = {
   tickets: [],
   kunden: [],
   kiStatus: null,
-  mitarbeiter: mitarbeiterAusAdresse() ?? lokalLesen("mitarbeiter", ""),
+  mitarbeiter: mitarbeiterAusAdresse() ?? bekannt(lokalLesen("mitarbeiter", "")),
 };
 
-// Für die Demo: /?jetzt=…&mitarbeiter=tim wählt gleich einen Mitarbeiter aus.
-// Nur einfache Kürzel (Kleinbuchstaben), alles andere wird ignoriert.
+// Für die Demo: /?jetzt=…&mitarbeiter=marlon wählt gleich einen Mitarbeiter aus.
+// Nur Kürzel aus MITARBEITER, alles andere wird ignoriert.
 export function mitarbeiterAusAdresse() {
   try {
-    const kuerzel = new URLSearchParams(location.search).get("mitarbeiter");
-    return kuerzel && /^[a-z]{1,20}$/.test(kuerzel) ? kuerzel : null;
+    return bekannt(new URLSearchParams(location.search).get("mitarbeiter")) || null;
   } catch {
     return null;
   }
+}
+
+// Alte Auswahl aus dem Browser (z. B. "tim") gilt nicht mehr
+function bekannt(kuerzel) {
+  return MITARBEITER.includes(kuerzel) ? kuerzel : "";
 }
 
 let ticketVersion = 0;
@@ -46,11 +51,9 @@ export function kundeName(kuerzel) {
   return zustand.kunden.find((k) => k.kunde === kuerzel)?.name || kuerzel;
 }
 
-// Solange es kein eigenes Mitarbeiter-Format gibt: Kürzel aus den Tickets
+// Feste Liste aus config.js (Team des Projekts)
 export function mitarbeiterListe() {
-  const namen = new Set(zustand.tickets.map((t) => t.zugewiesen_an).filter(Boolean));
-  if (zustand.mitarbeiter) namen.add(zustand.mitarbeiter);
-  return [...namen].sort();
+  return [...MITARBEITER];
 }
 
 export function mitarbeiterSetzen(kuerzel) {
