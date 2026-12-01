@@ -807,7 +807,7 @@ KATEGORIE_BESCHREIBUNG = {
     "Benutzerkonto": "Konto gesperrt, Passwort, Anmeldung mit MFA, neue Benutzer, Rechte",
     "E-Mail": "Mailfluss, Postfach, Speicherplatz des Postfachs, Fragen zu verdächtigen Mails",
     "Spam": "Phishing, Werbung, Betrugsversuche ohne echtes IT-Anliegen",
-    "Sonstiges": "Planung, Umzüge, Termine, kaufmännische Fragen",
+    "Sonstiges": "Planung, Umzüge, Termine, kaufmännische Fragen ohne bestimmtes Gerät, Programm oder Dienst",
 }
 KATEGORIEN = list(KATEGORIE_BESCHREIBUNG)
 
@@ -826,13 +826,13 @@ Priorität (wähle genau eine):
 - niedrig: Frage, Wunsch, kosmetisches Problem, planbarer Auftrag mit Vorlauf (z. B. neuer Benutzer zu einem späteren Datum, Umzug, Angebot) oder Spam
 
 Regeln für die Priorität:
-- Workaround: Kann weitergearbeitet werden (z. B. an einem anderen Platz, auf einem anderen Weg oder mit Unterbrechungen, die sich von selbst lösen), ist die Priorität höchstens mittel. Das gilt auch, wenn die Arbeit dadurch langsamer wird.
+- Workaround: Kann weitergearbeitet werden (z. B. an einem anderen Platz, auf einem anderen Weg oder mit Unterbrechungen, die sich von selbst lösen), ist die Priorität höchstens mittel. Das gilt auch, wenn die Arbeit dadurch langsamer wird. Die Workaround-Regel hat Vorrang vor "eine wichtige Funktion fällt aus" (hoch), wenn die Betroffenen ihre eigentliche Aufgabe auf dem anderen Weg vollständig erledigen können.
 - Besonderheiten des Kunden gelten nur, wenn das Ticket genau den dort genannten Fall betrifft (dasselbe Gerät, dasselbe Programm, dieselbe Funktion). Dann haben sie Vorrang vor der Workaround-Regel. Sie sind kein Grund, andere Tickets desselben Kunden höher einzustufen.
 
 Spam: true bei Phishing, Werbung, Kettenbriefen, Betrugsversuchen oder Nachrichten ohne echtes IT-Anliegen. Typische Merkmale sind Zeitdruck, Drohung mit Sperrung, die Aufforderung, Zugangsdaten über einen Link einzugeben, unerwartete Anhänge (z. B. ZIP-Archiv) und ungewöhnliche Bitten um Zahlungen oder Gutscheinkarten. Spam bekommt immer die Priorität niedrig und die Kategorie Spam.
 Kein Spam: Ein bekannter Kunde fragt nach, ob eine verdächtige Nachricht echt ist, oder meldet eine echte Systemwarnung. Das ist ein IT-Anliegen.
 
-Kategorie (wähle genau eine):
+Kategorie (wähle genau eine): Die Kategorie richtet sich nach dem Gegenstand des Tickets, auch bei Wünschen, Bestellungen und Angeboten (z. B. zweiter Monitor = Hardware).
 {chr(10).join(f"- {name}: {text}" for name, text in KATEGORIE_BESCHREIBUNG.items())}
 
 Antworte nur mit dem JSON-Objekt. Die Begründung ist ein kurzer deutscher Satz."""

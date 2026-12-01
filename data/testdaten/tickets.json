@@ -552,7 +552,7 @@
     "id": 1029,
     "kunde": "autohaus",
     "titel": "Notebook geht nicht mehr an",
-    "beschreibung": "Das Notebook der Serviceberaterin lässt sich nicht mehr einschalten, auch nicht am Netzteil. Die Ladeleuchte bleibt aus.",
+    "beschreibung": "Das Notebook unserer Mitarbeiterin in der Buchhaltung lässt sich nicht mehr einschalten, auch nicht am Netzteil. Die Ladeleuchte bleibt aus. Sie kann gerade nicht arbeiten.",
     "status": "geschlossen",
     "prioritaet": "hoch",
     "prioritaet_quelle": "manuell",
