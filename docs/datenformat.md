@@ -199,9 +199,9 @@ In die Wissensbasis kommt jedes Ticket mit Status `geschlossen` und Lösungsweg,
 
 ## Testdaten und Arbeitskopie
 
-Beim ersten Laden erstellt das Backend aus `data/testdaten/tickets.json` und `data/testdaten/uebungstickets.json` die Arbeitskopie `data/laufzeit/tickets.json`. Dort speichert es auch neue Meldungen und KI-Analysen. Git ignoriert das Verzeichnis `data/laufzeit/`.
+Beim ersten Laden erstellt das Backend aus `data/testdaten/tickets.json` und `data/testdaten/uebungstickets.json` die Arbeitskopie in `data/laufzeit/`. Dort speichert es auch neue Meldungen und KI-Analysen. Git ignoriert das Verzeichnis `data/laufzeit/`.
 
-Mit `TICKET_SPEICHER=sqlite` in der `.env` liegt die Arbeitskopie stattdessen in der SQLite-Datenbank `data/laufzeit/tickets.sqlite` (Tabelle `tickets`: `id`, `position`, `kunde`, `status` und das vollständige Ticket als JSON in `daten`). Die Felder eines Tickets sind in beiden Fällen dieselben. Die Testdaten in `data/testdaten/` bleiben JSON. Beim Wechsel des Speichers beginnt die Arbeitskopie neu aus den Testdaten.
+Standard ist seit dem 01.12.2026 die SQLite-Datenbank `data/laufzeit/tickets.sqlite` (`TICKET_SPEICHER=sqlite`), mit `TICKET_SPEICHER=json` die Datei `data/laufzeit/tickets.json`. In der Datenbank liegt die Arbeitskopie (Tabelle `tickets`: `id`, `position`, `kunde`, `status` und das vollständige Ticket als JSON in `daten`). Die Felder eines Tickets sind in beiden Fällen dieselben. Die Testdaten in `data/testdaten/` bleiben JSON. Beim Wechsel des Speichers beginnt die Arbeitskopie neu aus den Testdaten.
 
 `POST /api/testdaten/ergaenzen` ergänzt fehlende Übungsfälle in der Arbeitskopie. Das Feld `uebungsvorlage` merkt sich die Nummer der Vorlage, falls die lokale Ticketnummer bereits vergeben ist. So bleiben wiederholte Importe und spätere Bearbeitungen demselben Fall zugeordnet.
 
