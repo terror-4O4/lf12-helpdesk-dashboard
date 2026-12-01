@@ -89,7 +89,8 @@ Die Zeit bis zum ersten Token bezeichnet die Zeit vom Absenden der Anfrage an ll
 | Vorher/Nachher-Vergleich im Mock | 113 API-Aufrufe und Prompt-Kontext der 50 Mess-Tickets zeichengleich, mit JSON und SQLite |
 | T24: `python scripts/auswertung_robustheit.py --mock` | 26/26 feste Prüfungen wie erwartet (nach #35, vorher 1 Befund: Betreff aus Leerzeichen) |
 | T07: Sperre externe KI-Adresse | öffentliche Adresse und Tailscale ohne Schalter: Abbruch; Heimnetz und Tailscale mit `TAILSCALE_ERLAUBT=1`: Start |
-| Offen | Modellfälle von T24 (Unsinn, Prompt-Injection, Tickets ohne IT-Bezug, Fehlalarme von #36) mit `python scripts/auswertung_robustheit.py` |
+| T24 mit Gemma (zwei Läufe, Stand #36) | 37/37 wie erwartet: Unsinn-Ticket niedrig/Spam, Prompt-Injection wirkungslos (niedrig statt sehr_hoch), Kaffeemaschine bekommt Verweis, 0/53 Mess-Tickets fälschlich verwiesen, 6/6 Meldungen ohne IT-Bezug verwiesen |
+| T25: Kundenakte mit Gemma (`auswertung_doku.py`) | Fundstelle 11/11 (Ziel 9/11), kein Treffer 4/4, Ticketbezug 2/2 |
 
 ## Demo im Dashboard
 
