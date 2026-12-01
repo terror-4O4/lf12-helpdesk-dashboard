@@ -81,6 +81,16 @@ Der Promptvergleich hält Modell, Testtickets und Hardware konstant. Ein einfach
 
 Die Zeit bis zum ersten Token bezeichnet die Zeit vom Absenden der Anfrage an llama.cpp bis zum ersten empfangenen Ereignis mit erzeugtem Inhalt. Gibt der Server Denktext im Stream aus, zählt auch dieser. Die vollständige Antwortzeit reicht bis zum Ende der Antwort. Die Auswertung erfasst außerdem die Ausgabegeschwindigkeit in Tokens pro Sekunde. Aufwärmzeit und Messläufe getrennt dokumentieren.
 
+## Umbau und Robustheit (01.12.2026)
+
+| Prüfung | Ergebnis |
+|---|---|
+| T23: Gemma-Messung nach Umbau Schritt 1 (#34) | 89/90 Referenztickets, Prüftickets 43/60 (einfach) und 59/60 (v3, Priorität 20/20), RAG 6/6 und 6/6: identisch zu vorher |
+| Vorher/Nachher-Vergleich im Mock | 113 API-Aufrufe und Prompt-Kontext der 50 Mess-Tickets zeichengleich, mit JSON und SQLite |
+| T24: `python scripts/auswertung_robustheit.py --mock` | 26/26 feste Prüfungen wie erwartet (nach #35, vorher 1 Befund: Betreff aus Leerzeichen) |
+| T07: Sperre externe KI-Adresse | öffentliche Adresse und Tailscale ohne Schalter: Abbruch; Heimnetz und Tailscale mit `TAILSCALE_ERLAUBT=1`: Start |
+| Offen | Modellfälle von T24 (Unsinn, Prompt-Injection, Tickets ohne IT-Bezug, Fehlalarme von #36) mit `python scripts/auswertung_robustheit.py` |
+
 ## Demo im Dashboard
 
 Für die Vorführung eine eigene Arbeitskopie der fiktiven Tickets nutzen. [Dashboard mit fixer Demo-Zeit](http://127.0.0.1:8000/?jetzt=2026-11-19T11:30) öffnen. Ein Reset über `POST /api/testdaten/zuruecksetzen` ersetzt die Ticket-Arbeitskopie durch den Testdatenstand und ist für eine isolierte Demo vorgesehen.
