@@ -138,6 +138,14 @@ case "$LLAMA_HOST" in
     *) fehler "$LLAMA_HOST ist keine private Adresse. Der Dienst darf nur im lokalen Netz lauschen." ;;
 esac
 
+# Adresse, auf der beide Dienste lauschen. Standard: nur die LAN-IP.
+# LLAMA_BIND=0.0.0.0 lauscht zusätzlich auf Tailscale (Zugriff dort per ACL auf 8080/8081 begrenzt).
+LLAMA_BIND="${LLAMA_BIND:-$LLAMA_HOST}"
+case "$LLAMA_BIND" in
+    "$LLAMA_HOST"|0.0.0.0) ;;
+    *) fehler "LLAMA_BIND darf nur $LLAMA_HOST oder 0.0.0.0 sein." ;;
+esac
+
 # Läuft noch ein von Hand gestarteter llama-server? Der belegt den Port.
 if launchctl print "system/$LABEL" >/dev/null 2>&1; then
     info "Dienst ist bereits eingerichtet, wird aktualisiert"
@@ -226,7 +234,7 @@ cat > "$PLIST" <<EOF
         <string>--models-max</string>
         <string>1</string>
         <string>--host</string>
-        <string>$LLAMA_HOST</string>
+        <string>$LLAMA_BIND</string>
         <string>--port</string>
         <string>$PORT</string>
         <string>--api-key-file</string>
@@ -360,7 +368,7 @@ richte_embedding_ein() {
         <string>-ub</string>
         <string>2048</string>
         <string>--host</string>
-        <string>$LLAMA_HOST</string>
+        <string>$LLAMA_BIND</string>
         <string>--port</string>
         <string>$EMBED_PORT</string>
         <string>--api-key-file</string>
