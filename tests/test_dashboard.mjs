@@ -7,7 +7,7 @@ import {
 import { ticketTabelle } from "../frontend/js/ansichten/tickets.js";
 import { zeigeTicket } from "../frontend/js/ansichten/ticket.js";
 import { spamAktionen, zeigeSpam } from "../frontend/js/ansichten/spam.js";
-import { aktualisiereAssistent, initAssistent, oeffneAssistent } from "../frontend/js/ansichten/assistent.js";
+import { aktualisiereAssistent, initAssistent, listenAdresse, oeffneAssistent } from "../frontend/js/ansichten/assistent.js";
 import { api, ApiFehler } from "../frontend/js/api.js";
 import { ladeDaten, mitarbeiterAusAdresse, mitarbeiterListe, ticketErsetzen, zustand } from "../frontend/js/zustand.js";
 
@@ -216,6 +216,14 @@ test("in der Ticketliste stehen Alter und Wartezeit in getrennten Spalten", (t) 
   assert.equal(alterZelle.textContent, "2 Std.");
   assert.equal(wartezeitZelle.textContent, "35 Min.");
   assert.equal(wartezeitZelle.attributes.title, "Wartezeit auf Kunde");
+});
+
+test("Antworten zur Ticketliste öffnen die passend gefilterte Liste", () => {
+  assert.equal(listenAdresse({ prioritaet: "sehr_hoch" }), "#/tickets?prioritaet=sehr_hoch");
+  assert.equal(listenAdresse({ kunde: "bau", bearbeiter: "_ohne", suche: "VPN" }),
+    "#/tickets?kunde=bau&bearbeiter=_ohne&suche=VPN");
+  assert.equal(listenAdresse({ ansicht: "spam" }), "#/spam");
+  assert.equal(listenAdresse({}), "#/tickets");
 });
 
 test("der Handlungsbedarf zeigt nur die Wartezeit, die SLA steht als Text in der Zeile", (t) => {

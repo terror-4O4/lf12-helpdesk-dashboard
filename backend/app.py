@@ -30,7 +30,7 @@ from fastapi_offline import FastAPIOffline
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.types import Scope
 
-from backend import doku, eingang, ereignisse, gespraech, ports, rag, ticketfragen, wiki
+from backend import doku, eingang, ereignisse, gespraech, ports, rag, ticketfragen, ticketliste, wiki
 from backend.adapter.json_dateien import JsonTicketQuelle
 from backend.adapter.markdown_doku import MarkdownDokuQuelle
 from backend.adapter.sqlite_db import SqliteTicketQuelle
@@ -814,13 +814,23 @@ def wikipedia_frage(eingabe: Frage):
             "dauer_ms": round((time.perf_counter() - start) * 1000)}
 
 
+def listenantwort(frage: str, start: float, kunde_im_kontext: str | None = None) -> dict:
+    """Fragen zur Ticketliste zählt die Anwendung selbst, ohne Sprachmodell (siehe ticketliste.py)."""
+    ergebnis = ticketliste.antwort(frage, lade_tickets(), lade_kunden(), kunde_im_kontext)
+    ergebnis["dauer_ms"] = round((time.perf_counter() - start) * 1000)
+    return ergebnis
+
+
 @app.post("/api/ki/frage", tags=["KI"])
 def ki_frage(eingabe: Frage):
-    """Beantwortet allgemeine IT-Fragen mit den lokal verfügbaren Fachinformationen."""
+    """Beantwortet allgemeine IT-Fragen mit den lokal verfügbaren Fachinformationen.
+    Fragen zur Ticketliste („Wie viele Tickets sind sehr hoch?“) zählt die Anwendung selbst."""
     start = time.perf_counter()
     frage = eingabe.frage.strip()
     if not frage:
         raise HTTPException(422, "Bitte eine Frage eingeben")
+    if ticketliste.ist_listenfrage(frage):
+        return listenantwort(frage, start)
 
     bezug = gespraech.themenbezug(frage, modell=None if KI_MOCK else frage_beratungsmodell)
     if bezug in {"unklar", "fachfremd"}:
@@ -850,7 +860,8 @@ def allgemeine_it_antwort(frage: str, start: float):
         modus = "mock"
     else:
         antwort, tokens = frage_beratungsmodell([
-            {"role": "system", "content": SYSTEMPROMPT_FRAGE + " Du hast in dieser Ansicht keinen Zugriff auf Kundendaten oder Live-Systeme."},
+            {"role": "system", "content": SYSTEMPROMPT_FRAGE + " Du hast in dieser Ansicht keinen Zugriff auf Kundendaten, "
+             "die Ticketliste oder Live-Systeme. Fehlen dir diese Daten, sag das in einem Satz statt zu raten."},
             {"role": "user", "content": frage},
         ], max_tokens=420)
         modus = "llama"
@@ -1253,6 +1264,8 @@ def ticket_frage(ticket_id: int, eingabe: Ticketfrage):
                            "oder frag nach einem konkreten Prüfschritt.",
                 "quellen": [], "modus": "rueckfrage", "tokens": None,
                 "dauer_ms": round((time.perf_counter() - start) * 1000)}
+    if ticketliste.ist_listenfrage(frage):
+        return listenantwort(frage, start, ticket.get("kunde"))
     verlauf = eingabe.verlauf or ([eingabe.vorherige_frage] if eingabe.vorherige_frage else [])
     verlauf = [v for v in verlauf if not gespraech.offensichtlich_fremd(v)]
     bezug = gespraech.themenbezug(frage, rag.ticket_text(ticket), verlauf,
