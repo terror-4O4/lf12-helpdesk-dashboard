@@ -15,3 +15,37 @@ Das Test-Frontend simuliert ein Ticketsystem für die Testumgebung und soll zuk�
   - Eine LLM übliche Chatseite, damit interne mitarbeiter direkt Fragen über Tickets und interne Dokumentation stellen können, diese Seite ist vom Workflow angepasst und besitzt Seitenleisten ansicht für Tickets und Interne Dokumentation die für den Prompt relevant sind
 - Clientseitige Darstellungslogik sollte zukünftig vermieden werden wenn möglich und dazu sollen die Features der Datastar Bibliothek ausgenutzt werden
 - Das Test Backend benötigt anders als die Haupt-Anwendung nicht unbedingt eine Hexagonale Architektur, aber falls manuelle Anpassungen gemacht werden müssen sollte der Code Trotzdem Lesbar sein und ein Event-System zum decouplen von Code verwenden. Wenn für lesbarkeit und manuelle Anpassbarkeit nötig, dann für das Test-Frontend die Model-View-Controller Architektur verwenden
+
+# Rahmenbedingungen (verbindlich)
+
+Freigegeben von Marlon am 01.12.2026. Stichtag für alle Schritte: **06.12.2026**. Was bis dahin nicht gemergt ist, kommt als Ausblick in die Projektdoku. Sicherungsstand vor dem Umbau: Tag `v1.0-demo`.
+
+## Nicht verändern
+- Systemprompts in `backend/` (Analyse-Prompt mit dem Hash aus `tests/test_klassifikation.py`, Beratungs- und RAG-Prompts)
+- `data/testdaten/` inklusive `tickets.json` und `erwartet.json`
+- Fachliche Logik von Ticketanalyse, RAG-Suche (Schwelle, Kundenbonus) und Ticketberatung. Sie wird nur hinter die neuen Schnittstellen verschoben, nicht umgeschrieben
+- Kennzeichnung aller KI-Ergebnisse mit ✦
+- Sperre, dass `LLAMA_URL` und `EMBED_URL` nur lokal oder im privaten Netz liegen dürfen (`pruefe_lokale_adresse`, `TAILSCALE_ERLAUBT`)
+- Die Auswertungsskripte in `scripts/` müssen weiter funktionieren und denselben Modellaufruf wie das Dashboard nutzen
+
+## Alles lokal
+- Keine externen Adressen zur Laufzeit, kein CDN
+- Datastar wird als Datei im Repo mitgeliefert (z. B. `frontend/vendor/`), Version und Lizenz in der README nennen
+- `datastar-py` und die Template-Engine mit fester Version in `requirements.txt`
+- Content-Security-Policy bleibt auf den eigenen Server beschränkt. Jede Lockerung (zum Beispiel `unsafe-eval`) muss in der PR-Beschreibung begründet werden
+- Der Test-Frontend-Server lauscht standardmäßig nur auf `127.0.0.1`
+
+## Umsetzung in Schritten, je ein eigener Pull Request
+1. Ports und Adapter im Backend: Schnittstellen `TicketQuelle` und `DokuQuelle`, bestehendes JSON-System als erster Adapter, Event-System. Verhalten nach außen unverändert (gleiche API, gleiche Antworten).
+2. Separater Test-Frontend-Server mit JSON-REST-Anbindung an die Haupt-Anwendung, Dashboard übernommen, Live-Update neuer Tickets per Server-Sent-Events. Start beider Server mit einem Befehl (`scripts/start-backend.sh` / `.ps1`), `scripts/macpro/install-backend-dienst.sh` entsprechend anpassen.
+3. Portal zum Anlegen neuer Tickets.
+4. Chatseite mit Seitenleisten für relevante Tickets und Doku.
+
+Jeder Schritt muss für sich lauffähig und vorführbar sein. Schritt 4 ist am ehesten verzichtbar.
+
+## Abnahme je Pull Request
+- Alle bestehenden Python- und JS-Tests bleiben grün, neue Funktionen bekommen eigene Tests
+- `python scripts/auswertung.py -m gemma-4-26B-A4B-it-Q4_0` liefert dasselbe Ergebnis wie vor dem Umbau (misst Marlon auf dem Mac Pro)
+- `python scripts/auswertung_rag.py` liefert auf den Abnahme-Daten weiterhin 12/12
+- Ablauf der Live-Demo aus `docs/test-und-demo.md` funktioniert weiter
+- PR-Beschreibung erklärt in einfachen Worten, was geändert wurde und wie man es testet
