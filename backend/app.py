@@ -30,15 +30,17 @@ from fastapi_offline import FastAPIOffline
 from pydantic import BaseModel, Field
 from starlette.types import Scope
 
-from backend import doku, eingang, gespraech, rag, ticketfragen, wiki
-from backend.speicher import schreibe_atomar
+from backend import doku, eingang, ereignisse, gespraech, ports, rag, ticketfragen, wiki
+from backend.adapter.json_dateien import JsonTicketQuelle
+from backend.adapter.markdown_doku import MarkdownDokuQuelle
+from backend.adapter.sqlite_db import SqliteTicketQuelle
 
 # --- Pfade und Konfiguration ---------------------------------------------
 
 REPO = Path(__file__).resolve().parent.parent
 DATEN = REPO / "data" / "testdaten"          # Ausgangsdaten, liegen im Repo
 LAUFZEIT = REPO / "data" / "laufzeit"        # Arbeitskopie, NICHT im Repo
-LAUFZEIT_TICKETS = LAUFZEIT / "tickets.json"
+LAUFZEIT_TICKETS = LAUFZEIT / "tickets.json"   # bei TICKET_SPEICHER=sqlite: gleicher Name mit .sqlite
 LAUFZEIT_WISSENSBASIS = LAUFZEIT / "wissensbasis.json"
 FRONTEND = REPO / "frontend"
 
@@ -70,6 +72,11 @@ RAG_KUNDENBONUS = float(os.getenv("RAG_KUNDENBONUS", "0.05"))
 # Standard aus: Live-Demo und finales Produkt bleiben auf das lokale Netz beschränkt.
 TAILSCALE_ERLAUBT = os.getenv("TAILSCALE_ERLAUBT", "0") == "1"
 TAILSCALE_NETZ = ipaddress.ip_network("100.64.0.0/10")
+# Wo die Arbeitskopie der Tickets liegt: json (Standard, data/laufzeit/tickets.json)
+# oder sqlite (data/laufzeit/tickets.sqlite). Siehe backend/ports.py und backend/adapter/.
+TICKET_SPEICHER = os.getenv("TICKET_SPEICHER", "json").strip().lower()
+if TICKET_SPEICHER not in ("json", "sqlite"):
+    sys.exit(f"ABBRUCH: TICKET_SPEICHER={TICKET_SPEICHER!r} ist unbekannt. Erlaubt: json, sqlite")
 
 
 def pruefe_lokale_adresse(url: str) -> None:
@@ -115,6 +122,44 @@ app = FastAPIOffline(
 )
 
 
+# --- Ports: Ticketsystem und Dokumentation ------------------------------
+# Die Fachlogik spricht nur über diese beiden Funktionen mit dem Speicher.
+# Welcher Adapter dahinter steckt, legt TICKET_SPEICHER fest (backend/adapter/).
+
+def ticket_quelle() -> ports.TicketQuelle:
+    """Adapter für Tickets und Kunden. Pfade werden bei jedem Aufruf gelesen,
+    damit Tests und Auswertungsskripte eine eigene Arbeitskopie nutzen können."""
+    kunden_datei = DATEN / "kunden.json"
+    if TICKET_SPEICHER == "sqlite":
+        return SqliteTicketQuelle(LAUFZEIT_TICKETS.with_suffix(".sqlite"), kunden_datei)
+    return JsonTicketQuelle(LAUFZEIT_TICKETS, kunden_datei)
+
+
+def doku_quelle() -> ports.DokuQuelle:
+    """Adapter für die Kundendokumentation."""
+    return MarkdownDokuQuelle(DATEN / "doku")
+
+
+@contextmanager
+def datenquelle():
+    """Übersetzt Fehler eines Adapters in eine verständliche HTTP-Antwort (500)."""
+    try:
+        yield
+    except ports.DatenFehler as fehler:
+        if fehler.grund == "fehlt":
+            try:
+                ordner = fehler.pfad.parent.relative_to(REPO)
+            except ValueError:
+                ordner = fehler.pfad.parent
+            raise HTTPException(500, f"{fehler.pfad.name} fehlt in {ordner}/") from None
+        raise HTTPException(500, f"{fehler.pfad.name} {fehler.grund}") from None
+
+
+# Ereignisse (backend/ereignisse.py): werden nach dem Speichern gemeldet
+ereignisbus = ereignisse.Ereignisbus()
+ereignisbus.abonnieren("*", ereignisse.protokollieren)
+
+
 # --- Daten lesen und schreiben -------------------------------------------
 
 # Die synchronen Routen laufen in Threads eines Uvicorn-Workers.
@@ -135,8 +180,10 @@ def lade_json(pfad: Path) -> list:
 def lade_tickets() -> list:
     """Prüft neue und bereits gespeicherte Tickets vor der ersten Anzeige."""
     with TICKET_LOCK:
-        neu = not LAUFZEIT_TICKETS.exists()
-        liste = lade_json(DATEN / "tickets.json" if neu else LAUFZEIT_TICKETS)
+        quelle = ticket_quelle()
+        with datenquelle():
+            neu = not quelle.hat_arbeitskopie()
+            liste = lade_json(DATEN / "tickets.json") if neu else quelle.lesen()
         if neu:
             ergaenze_uebungstickets(liste)
         geaendert = neu
@@ -162,7 +209,8 @@ def lade_tickets() -> list:
 
 
 def speichere_tickets(liste: list) -> None:
-    schreibe_atomar(LAUFZEIT_TICKETS, json.dumps(liste, ensure_ascii=False, indent=2) + "\n")
+    with datenquelle():
+        ticket_quelle().schreiben(liste)
 
 
 @contextmanager
@@ -175,7 +223,8 @@ def ticket_aktualisierung():
 
 
 def lade_kunden() -> list:
-    return lade_json(DATEN / "kunden.json")
+    with datenquelle():
+        return ticket_quelle().kunden()
 
 
 def finde_ticket(liste: list, ticket_id: int) -> dict:
@@ -217,11 +266,11 @@ def doku_abschnitt(kunde: str | None, ueberschrift: str) -> str:
     """Gibt einen Abschnitt (## Überschrift) aus der Kundendoku zurück, sonst ''."""
     if not kunde:
         return ""
-    pfad = DATEN / "doku" / f"{kunde}.md"
-    if not pfad.exists():
+    dokument = doku_quelle().dokument(kunde)
+    if dokument is None:
         return ""
     abschnitt, drin = [], False
-    for zeile in pfad.read_text(encoding="utf-8").splitlines():
+    for zeile in dokument.markdown.splitlines():
         if zeile.startswith("## "):
             drin = zeile[3:].strip() == ueberschrift
             continue
@@ -488,6 +537,7 @@ def ticket_anlegen(eingabe: NeuesTicket):
     with ticket_aktualisierung() as liste:
         t = erstelle_ticket(eingabe, max((x["id"] for x in liste), default=1000) + 1, jetzt())
         liste.append(t)
+    ereignisbus.melden(ereignisse.TICKET_ANGELEGT, ticket_id=t["id"], kunde=t["kunde"])
     return t
 
 
@@ -562,6 +612,7 @@ def ticket_aendern(ticket_id: int, aenderung: TicketAenderung):
                 and not t.get("loesungsweg") and t.get("spam_entscheidung") != "spam"):
             raise HTTPException(422, "Ein geschlossenes Supportticket braucht einen Lösungsweg. Bitte einen Lösungsweg eintragen oder das Ticket wieder öffnen.")
 
+    ereignisbus.melden(ereignisse.TICKET_GEAENDERT, ticket_id=ticket_id, felder=sorted(felder - vorbedingungen))
     return t
 
 
@@ -573,6 +624,8 @@ def testdaten_ergaenzen():
         neu = ergaenze_uebungstickets(liste)
         if neu:
             speichere_tickets(liste)
+    if neu:
+        ereignisbus.melden(ereignisse.TESTDATEN_ERGAENZT, ticket_ids=neu)
     return {"hinzugefuegt": neu}
 
 
@@ -585,6 +638,7 @@ def testdaten_zuruecksetzen():
         ergaenze_uebungstickets(testtickets)
         speichere_tickets(testtickets)
         tickets_generation += 1
+    ereignisbus.melden(ereignisse.TESTDATEN_ZURUECKGESETZT, tickets=len(testtickets))
     return {"zurueckgesetzt": True, "tickets": len(testtickets)}
 
 
@@ -596,22 +650,28 @@ def kunden():
     return lade_kunden()
 
 
-def kundendoku_pfad(kunde: str) -> Path:
-    # Nur Kürzel aus kunden.json zulassen, damit niemand über den Pfad
-    # an andere Dateien kommt (z. B. "../../.env").
+def pruefe_kunde(kunde: str) -> None:
+    # Nur Kürzel aus kunden.json zulassen, damit niemand über den Namen
+    # an andere Dateien kommt (z. B. "../../.env"). Der Adapter prüft zusätzlich.
     if kunde not in {k["kunde"] for k in lade_kunden()}:
         raise HTTPException(404, f"Kunde '{kunde}' nicht gefunden")
-    return DATEN / "doku" / f"{kunde}.md"
+
+
+def kundenakte(kunde: str) -> list[doku.Abschnitt]:
+    """Alle Abschnitte der Kundendoku, leer wenn es keine Doku gibt."""
+    pruefe_kunde(kunde)
+    dokument = doku_quelle().dokument(kunde)
+    return doku.abschnitte_aus_text(dokument.markdown, dokument.name) if dokument else []
 
 
 @app.get("/api/kunden/{kunde}/doku", tags=["Kunden"])
 def kundendoku(kunde: str):
     """Kundendoku als Markdown-Text."""
-    try:
-        markdown = kundendoku_pfad(kunde).read_text(encoding="utf-8")
-    except FileNotFoundError:
+    pruefe_kunde(kunde)
+    dokument = doku_quelle().dokument(kunde)
+    if dokument is None:
         raise HTTPException(404, f"Keine Doku für '{kunde}' vorhanden")
-    return {"kunde": kunde, "markdown": markdown}
+    return {"kunde": kunde, "markdown": dokument.markdown}
 
 
 @app.get("/api/tickets/{ticket_id}/doku", tags=["Kunden"])
@@ -621,7 +681,7 @@ def ticket_doku(ticket_id: int):
     kunde = t["kunde"]
     if not kunde:
         return {"kunde": None, "quellen": []}
-    dokument = doku.abschnitte(kundendoku_pfad(kunde))
+    dokument = kundenakte(kunde)
     text = rag.ticket_text(t)
     treffer = (doku.passwortverweise(dokument, text) if doku.ist_zugangsfrage(text)
                else doku.suche(dokument, text, titel=t["titel"]))
@@ -708,12 +768,12 @@ def kundendoku_suche(kunde: str, eingabe: Frage):
     frage = eingabe.frage.strip()
     if not frage:
         raise HTTPException(422, "Bitte eine Frage eingeben")
-    pfad = kundendoku_pfad(kunde)
+    pruefe_kunde(kunde)
     kunden = lade_kunden()
     quellen = []
     antwort, modus, tokens = doku.KEINE_QUELLE, "suche", None
     if not doku.fremder_kunde(frage, kunde, kunden):
-        dokument = doku.abschnitte(pfad)
+        dokument = kundenakte(kunde)
         if doku.ist_zugangsfrage(frage):
             antwort = doku.PASSWORT_HINWEIS
             quellen = [abschnitt.als_quelle() for abschnitt in doku.passwortverweise(dokument, frage)]
@@ -921,6 +981,9 @@ def ticket_analyse(ticket_id: int, speichern: bool = True):
             if t.get("prioritaet_quelle") != "manuell":
                 t["prioritaet"] = ergebnis["prioritaet"]
                 t["prioritaet_quelle"] = "ki"
+        ereignisbus.melden(ereignisse.KI_BEWERTUNG_GESPEICHERT, ticket_id=ticket_id,
+                           prioritaet=ergebnis["prioritaet"], spam=ergebnis["spam"],
+                           kategorie=ergebnis["kategorie"])
 
     return {
         "ticket_id": ticket_id,
@@ -1208,7 +1271,7 @@ def ticket_frage(ticket_id: int, eingabe: Ticketfrage):
                 or ticketfragen.fragt_nach_historie(letzte)):
             frage = letzte
     kunde = ticket.get("kunde")
-    dokument = doku.abschnitte(kundendoku_pfad(kunde)) if kunde else []
+    dokument = kundenakte(kunde) if kunde else []
     modus, tokens = "ticket", None
     quellen = []
 
@@ -1272,6 +1335,8 @@ def loesungsvorschlag(ticket_id: int, speichern: bool = True):
                 if ergebnis["passender_fall"] else f"{KEIN_FALL} {ergebnis['hinweis']}".strip()
             )
             t["ki"] = ki
+        ereignisbus.melden(ereignisse.LOESUNGSVORSCHLAG_GESPEICHERT, ticket_id=ticket_id,
+                           passender_fall=ergebnis["passender_fall"])
 
     return {"ticket_id": ticket_id, "gespeichert": speichern, **v}
 

@@ -51,7 +51,20 @@ Beenden mit `Strg + C`.
 | POST | `/api/testdaten/zuruecksetzen` | Verwirft alle Änderungen und lädt die Testtickets neu |
 | POST | `/api/testdaten/ergaenzen` | Ergänzt fehlende Übungstickets und liefert die neu angelegten Ticketnummern |
 
-Das Backend arbeitet mit einer Arbeitskopie der Tickets in `data/laufzeit/` (nicht im Repo). Details in [`docs/datenformat.md`](../docs/datenformat.md#testdaten-und-arbeitskopie).
+Das Backend arbeitet mit einer Arbeitskopie der Tickets in `data/laufzeit/` (nicht im Repo), wahlweise als JSON-Datei oder SQLite-Datenbank (`TICKET_SPEICHER` in der `.env`). Details in [`docs/datenformat.md`](../docs/datenformat.md#testdaten-und-arbeitskopie).
+
+## Aufbau: Ports und Adapter
+
+Die Fachlogik in `app.py` (KI-Analyse, Fallsuche, Ticketberatung) greift nicht direkt auf Dateien zu, sondern nur über zwei Schnittstellen (Ports) aus `ports.py`:
+
+| Port | Aufgabe | Adapter heute |
+|---|---|---|
+| `TicketQuelle` | Tickets lesen und speichern, Kunden | `adapter/json_dateien.py` (Standard), `adapter/sqlite_db.py` |
+| `DokuQuelle` | Kundendokumentation | `adapter/markdown_doku.py` |
+
+Ein weiteres Ticketsystem (z. B. Odoo oder Jira) oder eine andere Doku-Quelle (Wiki, Netzlaufwerk) braucht nur einen neuen Adapter. Prompts, Bewertung und Suche bleiben gleich.
+
+`ereignisse.py` meldet nach jedem Speichern, was passiert ist (`ticket_angelegt`, `ticket_geaendert`, `ki_bewertung_gespeichert`, `loesungsvorschlag_gespeichert`, `testdaten_zurueckgesetzt`, `testdaten_ergaenzt`). Heute erscheinen die Meldungen im Terminal des Backends. Im nächsten Umbauschritt kann das Test-Frontend darüber neue Tickets live anzeigen.
 
 Spam, Kategorie, Priorität und Begründung kommen im Modellbetrieb aus einer Antwort von llama.cpp. Die Auswertung verwendet dafür dieselbe Analysefunktion wie das Dashboard. Die Spam-Warteschlange folgt dem Modellverdacht oder der ausdrücklichen Mitarbeiterentscheidung. Regelhinweise stehen separat am Ticket. Eine erneute Bewertung erhält die manuell gesetzte Priorität und die Spam-Entscheidung.
 

@@ -56,12 +56,19 @@ class Abschnitt:
 
 
 def abschnitte(pfad: Path) -> list[Abschnitt]:
-    """Liest jeden Abschnitt zusammen mit seiner nachvollziehbaren Fundstelle."""
+    """Liest jeden Abschnitt einer Markdown-Datei zusammen mit seiner Fundstelle."""
     try:
         markdown = pfad.read_text(encoding="utf-8")
     except FileNotFoundError:
         return []
+    return abschnitte_aus_text(markdown, pfad.name)
 
+
+def abschnitte_aus_text(markdown: str, name: str) -> list[Abschnitt]:
+    """Zerlegt eine Doku (z. B. aus einer DokuQuelle) in Abschnitte.
+
+    name erscheint in der Fundstelle: doku/<name>#<anker>
+    """
     marken = list(_UEBERSCHRIFT.finditer(markdown))
     ziele = {}
     ergebnis = []
@@ -78,7 +85,7 @@ def abschnitte(pfad: Path) -> list[Abschnitt]:
         ziele[anker] = vorkommen
         if vorkommen > 1:
             anker = f"{anker}-{vorkommen - 1}"
-        ergebnis.append(Abschnitt(titel, f"doku/{pfad.name}#{anker}", text))
+        ergebnis.append(Abschnitt(titel, f"doku/{name}#{anker}", text))
     return ergebnis
 
 

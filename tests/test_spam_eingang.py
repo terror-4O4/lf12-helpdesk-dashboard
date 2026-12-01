@@ -1,6 +1,5 @@
 """Eingangsprüfung, Altstände und Entscheidungen des Supports über die HTTP-API."""
 
-import json
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -108,7 +107,7 @@ class SpamEingangTest(unittest.TestCase):
                        "spam": True, "kategorie": "Spam", "prioritaet": "niedrig", "begruendung": "Alte Wertung",
                        "loesungsvorschlag": "Gespeicherter Hinweis", "aehnliche_tickets": [1002]})
         historie = alt["statushistorie"]
-        self.pfad.write_text(json.dumps([alt]), encoding="utf-8")
+        app.ticket_quelle().schreiben([alt])  # gilt für JSON- und SQLite-Adapter
         neu = self.client.get("/api/tickets/1021").json()
         self.assertFalse(neu["regelhinweise"])
         self.assertIsNone(neu["ki"]["kategorie"])
@@ -118,7 +117,7 @@ class SpamEingangTest(unittest.TestCase):
         self.assertEqual(neu["statushistorie"], historie)
         self.assertEqual(neu["ki"]["aehnliche_tickets"], [1002])
         self.assertEqual(neu["ki"]["loesungsvorschlag"], "Gespeicherter Hinweis")
-        self.assertEqual(json.loads(self.pfad.read_text(encoding="utf-8")), [neu])
+        self.assertEqual(app.ticket_quelle().lesen(), [neu])
 
     def test_manuelle_entscheidung_bleibt_auch_fuer_wissensbasis_verbindlich(self):
         adresse = "/api/tickets/1010"
