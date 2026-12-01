@@ -42,6 +42,40 @@ Browser (Dashboard)  ──►  FastAPI  ──►  llama-server (Chat und Klass
 
 ## Einrichtung
 
+### Schnellstart mit Skript (empfohlen)
+
+Das Einrichtungsskript erledigt alles in einem Durchgang: Python prüfen, Umgebung `.venv` anlegen, Pakete installieren, `.env` mit den Werten für den Mac Pro anlegen und den API-Key gegen beide KI-Server prüfen. Von Hand bleibt nur, **einmal den API-Key einzufügen**. Den bekommt ihr von Marlon persönlich.
+
+Vorher nötig: **Python 3.11 oder neuer** (siehe [Voraussetzungen](#voraussetzungen)) und für den Zugriff auf den Mac Pro **Tailscale** mit angenommener Freigabe.
+
+**Windows** (PowerShell, eine Zeile, Git ist nicht nötig):
+
+```powershell
+cd $HOME\Documents; Invoke-WebRequest https://github.com/terror-4O4/lf12-helpdesk-dashboard/archive/refs/heads/main.zip -OutFile lf12.zip; Expand-Archive lf12.zip -DestinationPath . -Force; Remove-Item lf12.zip; cd lf12-helpdesk-dashboard-main; powershell -ExecutionPolicy Bypass -File .\scripts\einrichten.ps1 -Starten
+```
+
+**macOS / Linux:**
+
+```bash
+git clone https://github.com/terror-4O4/lf12-helpdesk-dashboard.git && cd lf12-helpdesk-dashboard && ./scripts/einrichten.sh --starten
+```
+
+Danach [das Dashboard](http://127.0.0.1:8000/?jetzt=2026-11-19T11:30) öffnen und bei Ticket **#1022** auf „Ähnliche Fälle suchen“ klicken. Erscheint **#1001**, ist alles richtig eingerichtet.
+
+| Aufgabe | Windows | macOS / Linux |
+|---|---|---|
+| Backend später starten | `.\scripts\start-backend.ps1` | `./scripts/start-backend.sh` |
+| Nur den API-Key tauschen | `.\scripts\einrichten.ps1 -NeuerKey` | `./scripts/einrichten.sh --neuer-key` |
+| Im Heimnetz des Mac Pro | `.\scripts\einrichten.ps1 -Modus lan` | `./scripts/einrichten.sh --modus lan` |
+| Ohne KI-Server (Beispielantworten) | `.\scripts\einrichten.ps1 -Modus mock` | `./scripts/einrichten.sh --modus mock` |
+| Nur die Verbindung prüfen | `.venv\Scripts\python.exe scripts\pruefe_ki.py` | `.venv/bin/python scripts/pruefe_ki.py` |
+
+Das Skript kann beliebig oft laufen. Eine vorhandene `.env` bleibt erhalten, der Key wird nie angezeigt und landet nur in der `.env` (steht in `.gitignore`). Blockiert Windows das Skript, wird es wie oben mit `powershell -ExecutionPolicy Bypass -File ...` gestartet. Das gilt nur für diesen einen Aufruf und ändert nichts am System.
+
+> ⚠️ Die Prüfung ist wichtig: „KI online“ im Dashboard prüft nur, ob der Server erreichbar ist, nicht ob der Key stimmt. Ein falscher Key fiel bisher erst bei „Ähnliche Fälle suchen“ auf.
+
+Die folgenden Abschnitte beschreiben dieselben Schritte von Hand.
+
 ### Voraussetzungen
 
 - [Git](https://git-scm.com/downloads)
