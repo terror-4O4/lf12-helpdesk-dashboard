@@ -17,7 +17,7 @@ Zum Entwickeln reicht `KI_MOCK=true` in der `.env`, dann ist kein KI-Server nöt
 | Ansicht | Adresse | Inhalt |
 |---|---|---|
 | Übersicht | `#/uebersicht` | Lageleiste (Kennzahlen, darunter die Prioritätsverteilung, alles klickbar), Handlungsbedarf (Neu und Antwort erhalten, dringendste zuerst, mit SLA-Schiene), Karte „✦ KI im Betrieb“ mit „Jetzt bewerten“, eigene Tickets, persönliche To-dos. Die Übersicht aktualisiert sich alle 30 Sekunden, wenn keine Eingabe aktiv ist. |
-| Tickets | `#/tickets` | Alle Tickets mit Kunde, Kategorie, Ticketalter und Wartezeit. Suche, Auswahlfelder (Status, Kunde, Bearbeiter) und Schnellfilter (nicht zugewiesen, SLA überschritten, sehr hoch und hoch, noch nicht bewertet). Ein Klick auf eine Spaltenüberschrift sortiert, ein zweiter dreht die Richtung um. Filter und Sortierung stehen in der Adresse, z. B. `#/tickets?status=neu&kunde=bau&sortierung=kunde` |
+| Tickets | `#/tickets` | Alle Tickets mit Kunde, Kategorie, Ticketalter und Wartezeit. Suche, Auswahlfelder (Status, Kunde, Bearbeiter) und Schnellfilter (nicht zugewiesen, SLA überschritten, sehr hoch und hoch, noch nicht bewertet). Ein Klick auf eine Spaltenüberschrift sortiert, ein zweiter dreht die Richtung um. Filter und Sortierung stehen in der Adresse, z. B. `#/tickets?status=neu&kunde=bau&sortierung=kunde`. Rechts über der Liste schaltet **Liste / Board** die Darstellung um (siehe unten) |
 | Ticket | `#/ticket/1002` | Nachricht, Bearbeitung, Verlauf, KI-Einschätzung, ähnliche Fälle und automatisch gefundene Abschnitte der Kundendoku |
 | Spam / Werbung | `#/spam` | Zeigt offene Spam-Verdachte aus der Ticketbewertung und ihre Begründung. Freigaben des Supports haben Vorrang und können im Ticket aufgehoben werden. |
 | Neues Ticket | Knopf oben rechts | Die optionale KI-Bewertung prüft Spam, Kategorie und Priorität in einem Aufruf. Für Supporttickets folgt die Suche nach ähnlichen Fällen. |
@@ -75,6 +75,19 @@ Rechnet live aus den geladenen Tickets, ohne eigene Schnittstelle:
 
 Das sind Betriebswerte aus dem Dashboard, keine Messung. Die Trefferquoten aus dem Antrag stehen im Testprotokoll.
 
+## Board (Kanban) im Reiter Tickets
+
+Dieselbe Liste wie die Tabelle, nur als Karten in Spalten nach Status. Suche, Auswahlfelder und Schnellfilter gelten für beide Ansichten.
+
+- **Umschalten:** Knopf **Liste / Board** rechts über der Liste. Die Wahl steht in der Adresse (`#/tickets?ansicht=board`) und wird im Browser gemerkt, ein Klick auf „Tickets“ in der Leiste öffnet also die zuletzt gewählte Ansicht
+- **Spalten:** Neu, Antwort erhalten, In Bearbeitung, Warten auf Kunde, Geparkt. Links steht, wo der Support handeln muss, denn dort läuft die SLA. Leere Spalten bleiben stehen, damit das Bild gleich bleibt. Bei „Alle inkl. geschlossen“ kommt „Geschlossen“ dazu, bei einem einzelnen Status gibt es nur diese Spalte
+- **Karte:** Nummer, Priorität (bzw. Spam-Verdacht), Betreff, Kunde und Kategorie ✦, SLA mit Schiene, Bearbeiter. Ein Klick öffnet das Ticket
+- **Reihenfolge in der Spalte:** wie in der Liste, also standardmäßig die dringendsten zuerst
+- **Nur Ansicht:** Den Status ändert man weiterhin im Ticket. Ziehen und Ablegen ist bewusst nicht eingebaut, weil ein Ticket nur mit Lösungsweg geschlossen werden darf und sich beim Statuswechsel die SLA ändert (Ausblick)
+- Wird der Platz knapp, scrollt das Board waagerecht und rastet an den Spalten ein; jede Spalte scrollt für sich
+
+In der **Tabelle** bekommt der Betreff mindestens 13 rem Breite. Auf schmaleren Flächen (unter ca. 74 rem, z. B. MacBook Air mit offenem Assistenten) entfällt die Spalte Ticketalter, die Wartezeit bleibt.
+
 ## SLA-Ampel
 
 Einstellungen in [`js/config.js`](js/config.js).
@@ -101,7 +114,7 @@ Einstellungen in [`js/config.js`](js/config.js).
 - Inhalte aus Tickets werden immer als Text eingefügt, nie als HTML. Eine Mail mit `<script>` richtet im Dashboard nichts an. Deshalb kein `innerHTML` verwenden, sondern die Hilfsfunktion `h()` aus `js/hilfen.js`.
 - Die CSP erlaubt keine `style`-Attribute. Breiten von Balken setzt deshalb `stil()` aus `js/hilfen.js` über `element.style`, das bleibt erlaubt.
 - Zugangsdaten zeigt das Dashboard nie an, die Kundendoku enthält nur Verweise auf den Passwortmanager.
-- Im Browser gespeichert werden nur der gewählte Mitarbeiter und die persönlichen To-dos (`localStorage`), sonst nichts.
+- Im Browser gespeichert werden nur der gewählte Mitarbeiter, die persönlichen To-dos und die zuletzt gewählte Ticketansicht (Liste oder Board) (`localStorage`), sonst nichts.
 
 ## Dateien
 

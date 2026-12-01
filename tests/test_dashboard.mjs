@@ -4,7 +4,7 @@ import test from "node:test";
 import {
   aehnlichkeitsBalken, alter, formatZeit, hatHandlungsbedarf, istDemoZeit, istImSpamfilter, jetzt, markdown, nachDringlichkeit, sla, spamOffen, ticketPrioBadge, wartezeit,
 } from "../frontend/js/hilfen.js";
-import { ticketTabelle } from "../frontend/js/ansichten/tickets.js";
+import { ticketBoard, ticketTabelle } from "../frontend/js/ansichten/tickets.js";
 import { zeigeTicket } from "../frontend/js/ansichten/ticket.js";
 import { spamAktionen, zeigeSpam } from "../frontend/js/ansichten/spam.js";
 import { aktualisiereAssistent, initAssistent, oeffneAssistent } from "../frontend/js/ansichten/assistent.js";
@@ -216,6 +216,25 @@ test("in der Ticketliste stehen Alter und Wartezeit in getrennten Spalten", (t) 
   assert.equal(alterZelle.textContent, "2 Std.");
   assert.equal(wartezeitZelle.textContent, "35 Min.");
   assert.equal(wartezeitZelle.attributes.title, "Wartezeit auf Kunde");
+});
+
+test("das Board ordnet Tickets nach Status, zeigt leere Spalten und verlinkt jede Karte", (t) => {
+  testDokument(t);
+  const offen = [ticket({ id: 1 }), ticket({ id: 2, status: "in_bearbeitung" }), ticket({ id: 3 })];
+  const spalten = ticketBoard(offen, { bezugszeit: jetztImTest }).children;
+  const kopf = (spalte) => spalte.children[0].children.map((el) => el.textContent);
+  assert.deepEqual(spalten.map((s) => kopf(s)[0]),
+    ["Neu", "Antwort erhalten", "In Bearbeitung", "Warten auf Kunde", "Geparkt"]);
+  assert.deepEqual(spalten.map((s) => kopf(s)[1]), ["2", "0", "1", "0", "0"]);
+  const karten = spalten[0].children[1].children;
+  assert.deepEqual(karten.map((k) => k.attributes.href), ["#/ticket/1", "#/ticket/3"]);
+  assert.match(karten[0].textContent, /#1.*Beispielticket.*nicht zugewiesen/);
+  assert.equal(spalten[1].children[1].textContent, "Keine Tickets");
+
+  const geschlossen = [ticket({ id: 4, status: "geschlossen" })];
+  assert.equal(ticketBoard(geschlossen, { status: "alle", bezugszeit: jetztImTest }).children.length, 6);
+  const nurGeschlossen = ticketBoard(geschlossen, { status: "geschlossen", bezugszeit: jetztImTest }).children;
+  assert.deepEqual(nurGeschlossen.map((s) => kopf(s)[0]), ["Geschlossen"]);
 });
 
 test("der Handlungsbedarf zeigt nur die Wartezeit, die SLA steht als Text in der Zeile", (t) => {

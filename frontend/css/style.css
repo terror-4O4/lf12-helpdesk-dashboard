@@ -571,6 +571,79 @@ body[data-ansicht="tickets"] .inhalt { display: flex; flex-direction: column; }
 .chip-ki:not(.aktiv) { color: var(--ki); border-color: var(--ki-rand); }
 .liste-info { display: flex; align-items: center; gap: 0.75rem; color: var(--text-2); font-size: 0.875rem; margin: 0.625rem 0 0.25rem; }
 
+/* Ticketliste: Betreff bekommt mehr Platz, das Ticketalter weicht auf schmaleren Flächen
+   (die Wartezeit bleibt, sie ist für die Bearbeitung wichtiger) */
+.ticketliste .tabelle .betreff { min-width: 13rem; }
+@container liste (max-width: 74rem) {
+  .ticketliste .kopf-alter, .ticketliste .spalte-alter { display: none; }
+}
+
+/* Umschalter Liste / Board */
+.ansicht-umschalter {
+  margin-left: auto; display: inline-flex; padding: 0.15rem; gap: 0.15rem;
+  border: 1px solid var(--rand-stark); border-radius: 2rem; background: var(--flaeche);
+}
+.ansicht-umschalter button {
+  all: unset; cursor: pointer; padding: 0.2rem 0.8rem; border-radius: 2rem; font-size: 0.8125rem;
+  color: var(--text-2); transition: background var(--schnell), color var(--schnell);
+}
+.ansicht-umschalter button:hover { color: var(--text); }
+.ansicht-umschalter button.aktiv { background: var(--text); color: var(--flaeche); font-weight: 500; }
+.ansicht-umschalter button:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+
+/* --- Board (Kanban) -------------------------------------------------------------
+   Spalten nebeneinander, jede Spalte scrollt für sich. Wird es zu schmal,
+   scrollt das Board waagerecht und rastet an den Spalten ein. */
+.board {
+  flex: 1 1 0; min-height: 14rem; display: grid; gap: 0.75rem;
+  grid-auto-flow: column; grid-auto-columns: minmax(12.5rem, 1fr);
+  overflow-x: auto; scroll-snap-type: x proximity;
+  margin: 0.25rem -1.25rem -1.125rem; padding: 0.25rem 1.25rem 1.125rem;
+}
+.board-spalte {
+  display: flex; flex-direction: column; min-height: 0; scroll-snap-align: start;
+  background: var(--flaeche-2); border: 1px solid var(--rand); border-radius: var(--radius);
+  border-top: 3px solid var(--rand-stark);
+}
+.board-status-neu { border-top-color: var(--blau); }
+.board-status-antwort_erhalten { border-top-color: var(--tuerkis); }
+.board-status-in_bearbeitung { border-top-color: var(--gruen-text); }
+.board-status-warten_auf_kunde, .board-status-geparkt, .board-status-geschlossen { border-top-color: var(--grau); }
+.board-kopf {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  margin: 0; padding: 0.625rem 0.75rem 0.5rem; font-size: 0.875rem; font-weight: 500;
+}
+.board-karten { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 0.5rem; padding: 0 0.5rem 0.625rem; }
+.board-leer { color: var(--text-3); font-size: 0.8125rem; text-align: center; margin: 0.75rem 0; }
+.board-karte {
+  display: grid; gap: 0.3rem; padding: 0.625rem 0.75rem; min-width: 0; overflow: hidden;
+  background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--radius-klein);
+  color: var(--text); text-decoration: none; box-shadow: var(--schatten-1);
+  transition: border-color var(--schnell), transform var(--schnell);
+}
+.board-karte:hover { border-color: var(--akzent); }
+.board-karte:hover .board-titel { color: var(--akzent); }
+.board-karte:active { transform: scale(0.99); }
+.board-karte:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.board-karte-kopf { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-width: 0; }
+.board-karte-kopf .badge { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.board-karte-kopf .betreff-nr { margin: 0; font-size: 0.8125rem; }
+.board-titel {
+  font-weight: 500; line-height: 1.3; transition: color var(--schnell);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.board-kunde { font-size: 0.8125rem; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-kunde .kategorie { font-size: inherit; }
+.board-fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.5rem; margin-top: 0.15rem; font-size: 0.8125rem; }
+.board-sla { display: grid; gap: 0.1rem; white-space: nowrap; }
+.board-sla .schiene { width: 5rem; margin-top: 0.15rem; }
+.board-bearbeiter { white-space: nowrap; margin-left: auto; }
+.board-karte.zeile-spam .board-titel { color: var(--text-2); font-weight: 400; }
+@media (max-height: 640px), (max-width: 760px) {
+  .board { flex: none; grid-auto-columns: minmax(15rem, 80%); }
+  .board-karten { overflow: visible; }
+}
+
 /* --- Kurze Listen -------------------------------------------------------------- */
 .liste-kurz { list-style: none; margin: 0 -0.5rem; padding: 0; display: grid; align-content: start; gap: 0.125rem; }
 .liste-kurz li { padding: 0.5rem; border-radius: var(--radius-klein); min-width: 0; transition: background var(--schnell); }
