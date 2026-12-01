@@ -64,6 +64,10 @@ RAG_SCHWELLE = float(os.getenv("RAG_SCHWELLE", "0.55"))
 RAG_SCHWELLE_MOCK = 0.40
 # Bonus für Fälle beim selben Kunden (laut Antrag "bevorzugt beim selben Kunden")
 RAG_KUNDENBONUS = float(os.getenv("RAG_KUNDENBONUS", "0.05"))
+# Tailscale-Adressen (100.64.0.0/10) nur, wenn ausdrücklich erlaubt (Testphase, Team-Laptops).
+# Standard aus: Live-Demo und finales Produkt bleiben auf das lokale Netz beschränkt.
+TAILSCALE_ERLAUBT = os.getenv("TAILSCALE_ERLAUBT", "0") == "1"
+TAILSCALE_NETZ = ipaddress.ip_network("100.64.0.0/10")
 
 
 def pruefe_lokale_adresse(url: str) -> None:
@@ -73,6 +77,7 @@ def pruefe_lokale_adresse(url: str) -> None:
     Netze (10.x, 172.16-31.x, 192.168.x). Damit können Ticketdaten das
     lokale Netz nie verlassen, auch nicht durch einen Fehler in der .env.
     Hostnamen werden aufgelöst, und ALLE zugehörigen Adressen müssen lokal sein.
+    Tailscale-Adressen (100.64.0.0/10) nur mit TAILSCALE_ERLAUBT=1 (Testphase).
     """
     teile = urlparse(url)
     if teile.scheme not in ("http", "https") or not teile.hostname:
@@ -85,7 +90,8 @@ def pruefe_lokale_adresse(url: str) -> None:
 
     for adresse in adressen:
         ip = ipaddress.ip_address(adresse.split("%")[0])
-        if not (ip.is_loopback or ip.is_private) or ip.is_link_local:
+        erlaubt = ip.is_loopback or ip.is_private or (TAILSCALE_ERLAUBT and ip.version == 4 and ip in TAILSCALE_NETZ)
+        if not erlaubt or ip.is_link_local:
             sys.exit(
                 f"ABBRUCH: LLAMA_URL zeigt auf {adresse} ({teile.hostname}). "
                 "Erlaubt sind nur lokale Adressen. Ticketdaten dürfen das "
