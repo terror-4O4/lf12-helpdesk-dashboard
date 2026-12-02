@@ -42,7 +42,7 @@ Beenden mit `Strg + C`.
 | GET | `/api/tickets/{id}/doku` | Passende Abschnitte aus der Doku des Ticketkunden |
 | POST | `/api/kunden/{kunde}/doku/suche` | Antwort auf `{"frage": "..."}` mit Belegtext, Fundstelle und hinterlegten Portal-Links |
 | POST | `/api/tickets/{id}/frage` | Ordnet eine Störungsmeldung oder Rückfrage anhand von Kundenakte, Fallhistorie und lokalem Fachwissen ein. Gehört das Ticket nicht in den IT-Support (z. B. Rücksendung einer Kaffeemaschine), kommt statt einer Fehlerdiagnose ein Verweis auf die zuständige Stelle (`modus: kein_it_anliegen`). Für Folgefragen kann `verlauf` die letzten sechs Benutzernachrichten desselben Tickets in zeitlicher Reihenfolge enthalten. |
-| POST | `/api/ki/frage` | Beantwortet allgemeine IT-Fragen mit lokalem Fachwissen. Kundenakten und frühere Kundentickets sind nur im Ticketkontext verfügbar. |
+| POST | `/api/ki/frage` | Beantwortet allgemeine IT-Fragen mit lokalem Fachwissen. Kundenakten und frühere Kundentickets sind nur im Ticketkontext verfügbar. Fragen zur Ticketliste (siehe unten) zählt die Anwendung selbst. |
 | POST | `/api/tickets/{id}/analyse` | Lässt das Projektmodell Spam, Kategorie und Priorität in einer gemeinsamen Analyse bewerten. Mit `?speichern=false` nur anzeigen |
 | GET | `/api/tickets/{id}/aehnliche` | Nur die Suche: ähnlichste gelöste Tickets mit Ähnlichkeit. `?ohne_schwelle=true&anzahl=10` zeigt auch Fälle unter der Schwelle |
 | POST | `/api/tickets/{id}/loesungsvorschlag` | Suche plus KI: bis zu 3 Ursachen mit Lösungsweg und Verweis auf die Tickets, oder „kein passender Fall“. `?speichern=false` = nur anzeigen |
@@ -127,3 +127,13 @@ Beim Start prüft das Backend `LLAMA_URL`, `EMBED_URL` und die optionale `BERATU
 Zeigt eine der Adressen auf etwas anderes, z. B. einen KI-Dienst im Internet, **startet das Backend nicht** und meldet `ABBRUCH: ...`. Das gilt auch bei `KI_MOCK=true`. Außerdem ignoriert das Backend Proxy-Einstellungen des Systems und spricht den llama-server immer direkt an.
 
 Diese Sperre darf nur nach Absprache mit Marlon geändert werden.
+
+## Fragen zur Ticketliste
+
+„Wie viele Tickets haben Priorität sehr hoch?“ oder „Welche Tickets sind nicht zugewiesen?“ beantwortet **nicht das Sprachmodell**, sondern `backend/ticketliste.py` direkt aus dem Ticketspeicher. Zählen kann ein Sprachmodell nicht zuverlässig, außerdem bekommt es im allgemeinen Modus keine Ticketdaten. Die Antwort ist deshalb exakt und braucht keinen KI-Aufruf (`modus: ticketliste`, `tokens: null`).
+
+- **Erkannt** wird eine Frage, die „Tickets“ (Mehrzahl) und ein Wort wie „wie viele“, „welche“, „zeig“, „gibt es“ enthält. Fragen nach ähnlichen gelösten Tickets gehen weiter an die Fallsuche, Fragen nach Messwerten („wie viel GB frei“) weiter an die Beratung.
+- **Filter** wie in der Ticketliste des Dashboards: Status (Standard: offen; „geschlossen“, „insgesamt“, „warten“ usw.), Priorität („sehr hoch“, „hoch“, „dringend“ = sehr hoch und hoch, „nicht bewertet“), Kunde (Kürzel oder erstes Wort des Namens, im Ticket auch „dieser Kunde“), Bearbeiter (Name oder „nicht zugewiesen“), Stichwort nach „zu/zum/wegen“ (z. B. „Tickets zu VPN“), Spam
+- **SLA:** rechnet das Dashboard mit der eingestellten Uhrzeit (Demo-Zeit). Die Antwort zählt deshalb nicht, sondern verweist auf den Filter „SLA überschritten“.
+- Die Antwort enthält zusätzlich `anzahl` und `filter` (Werte wie in der Adresse der Ticketliste). Das Dashboard macht daraus den Knopf „In der Ticketliste öffnen“.
+- Gilt für `/api/ki/frage` und `/api/tickets/{id}/frage` und wird vor der Themeneinordnung geprüft. Die gemessenen Prompts (Analyse v3, Ticketberatung) bleiben unverändert, keine Testfrage aus `data/testdaten` enthält „Tickets“.

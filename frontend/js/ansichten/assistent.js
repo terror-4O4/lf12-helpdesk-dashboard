@@ -5,10 +5,39 @@ import { api } from "../api.js";
 import { MAX_FRAGE } from "../config.js";
 import { dokuQuellen, h, kiMarke, markdown, ticketNr } from "../hilfen.js";
 
-const VORSCHLAEGE = [
-  "Outlook startet nicht. Was kann ich prüfen?",
-  "Wie leere ich die Druckwarteschlange auf einem Windows-Server?",
-  "Woran erkenne ich eine Phishing-Mail?",
+// Beispielfragen zum Anklicken, nach Thema gruppiert. Nur Fragen, die mit den
+// lokalen Daten eine sinnvolle Antwort bekommen (auch im Demo-Modus geprüft).
+const BEISPIELE_ALLGEMEIN = [
+  { thema: "Ticketliste (gezählt ohne KI)", fragen: [
+    "Wie viele Tickets haben Priorität sehr hoch?",
+    "Welche Tickets sind nicht zugewiesen?",
+    "Gibt es Tickets zu VPN?",
+  ] },
+  { thema: "Prüfschritte und Wissen", fragen: [
+    "Outlook startet nicht. Was kann ich prüfen?",
+    "VPN verbindet nicht. Was prüfe ich zuerst?",
+    "Wie leere ich die Druckwarteschlange auf einem Windows-Server?",
+    "Woran erkenne ich eine Phishing-Mail?",
+    "Was ist DNS?",
+  ] },
+  { thema: "Datenschutz", fragen: ["Wo finde ich Zugangsdaten?"] },
+];
+const BEISPIELE_TICKET = [
+  { thema: "Zu diesem Ticket", fragen: ["Was ist der nächste Schritt?", "Gibt es einen ähnlichen gelösten Fall?"] },
+  { thema: "Kundendokumentation", fragen: [
+    "Welches Gateway hat der Kunde?",
+    "Welche Drucker sind beim Kunden dokumentiert?",
+    "Wo finde ich die Zugangsdaten?",
+  ] },
+  { thema: "Ticketliste (gezählt ohne KI)", fragen: ["Wie viele offene Tickets hat dieser Kunde?"] },
+];
+
+// Was der Assistent kann und was nicht, kurz für neue Nutzer
+const FAEHIGKEITEN = [
+  ["Ticketliste", "zählt und listet Tickets nach Priorität, Status, Kunde, Bearbeiter oder Stichwort. Das rechnet die Anwendung, nicht die KI."],
+  ["IT-Fragen", "Begriffe und erste Prüfschritte aus dem lokalen Fachwissen, sonst antwortet das lokale Modell."],
+  ["Im Ticket", "nächster Schritt, ähnliche gelöste Fälle desselben Kunden, Angaben aus der Kundendoku mit Quelle."],
+  ["Nicht möglich", "Zugangsdaten anzeigen, Live-Werte von Kundensystemen abrufen, Tickets ändern."],
 ];
 
 const ANTWORTHERKUNFT = {
@@ -28,12 +57,14 @@ const ANTWORTHERKUNFT = {
   unklarer_bezug: "Rückfrage zum Themenbereich",
   rueckfrage: "Rückfrage zur Eingabe",
   kein_it_anliegen: "Einordnung vom lokalen Modell: kein IT-Anliegen",
+  ticketliste: "Gezählt aus der Ticketliste, ohne KI",
 };
 
 const verlaeufe = new Map();
 const entwuerfe = new Map();
 let kontext = null; // Ticket oder null
 const wartend = new Set();
+let beispieleOffen = false; // Beispiele auch nach dem ersten Austausch wieder einblenden
 
 let panel, liste, eingabe, kontextZeile, senden;
 
@@ -63,7 +94,12 @@ export function initAssistent() {
   panel.append(
     h("div", { class: "assistent-kopf" },
       h("h2", {}, kiMarke("KI-Assistent")),
-      h("button", { class: "knopf-klein", "aria-label": "KI-Assistent schließen", onclick: schliessen }, "×")),
+      h("div", { class: "assistent-kopf-knoepfe" },
+        h("button", {
+          class: "knopf-klein knopf-beispiele", type: "button", title: "Beispielfragen und was der Assistent kann",
+          onclick: () => { beispieleOffen = !beispieleOffen; zeichne(); },
+        }, "Was kann ich fragen?"),
+        h("button", { class: "knopf-klein", "aria-label": "KI-Assistent schließen", onclick: schliessen }, "×"))),
     kontextZeile, liste, formular,
     h("p", { class: "klein gedimmt assistent-fuss" },
       "Antworten der KI können falsch sein. Die Anfrage geht nur an den lokalen KI-Server."));
@@ -110,20 +146,17 @@ function zeichne() {
   kontextZeile.textContent = kontext ? `${ticketNr(id)} ${kontext.titel}` : "Allgemeine IT-Hilfe";
 
   liste.replaceChildren();
-  if (!verlauf.length) {
-    liste.append(h("div", { class: "chat-leer" },
-      h("div", { class: "vorschlaege" },
-        (kontext ? ["Was ist der nächste Schritt?", "Gibt es einen ähnlichen gelösten Fall?"] : VORSCHLAEGE)
-          .map((v) => h("button", { class: "knopf-chip", type: "button", onclick: () => fragen(v) }, v)))));
-  }
   for (const n of verlauf) {
     liste.append(h("div", { class: `blase blase-${n.rolle}${n.vomModell ? " blase-modell" : ""}` },
       n.rolle === "antwort" ? h("div", { class: "md" }, markdown(n.text)) : h("p", {}, n.text),
+      n.filter ? h("a", { class: "knopf-chip listenlink", href: listenAdresse(n.filter) },
+        n.filter.ansicht === "spam" ? "Spam-Prüfung öffnen" : "In der Ticketliste öffnen") : null,
       n.quellen?.length ? h("details", { class: "chat-quellen" },
         h("summary", {}, n.quellen.length === 1 ? "1 Quelle" : `${n.quellen.length} Quellen`),
         dokuQuellen(n.quellen, n.text)) : null,
       n.info ? h("span", { class: "blase-info" }, n.vomModell ? kiMarke(n.info) : n.info) : null));
   }
+  if (!verlauf.length || beispieleOffen) liste.append(beispiele());
   if (wartend.has(id)) {
     liste.append(h("div", { class: "blase blase-wartet" }, h("span", { class: "punkte" }, "Antwort wird vorbereitet"), h("span", { class: "sekunden" })));
   }
@@ -131,10 +164,31 @@ function zeichne() {
   if (letzte) liste.scrollTop += letzte.getBoundingClientRect().top - liste.getBoundingClientRect().top - 8;
 }
 
+// Beispielfragen nach Thema, darüber kurz, was der Assistent kann
+function beispiele() {
+  const gruppen = kontext ? BEISPIELE_TICKET : BEISPIELE_ALLGEMEIN;
+  return h("div", { class: "chat-leer beispiele" },
+    h("details", { class: "faehigkeiten", open: beispieleOffen },
+      h("summary", {}, "Was kann der Assistent?"),
+      h("dl", {}, FAEHIGKEITEN.flatMap(([titel, text]) => [h("dt", {}, titel), h("dd", {}, text)]))),
+    gruppen.map((g) => h("div", { class: "beispiel-gruppe" },
+      h("p", { class: "beispiel-thema" }, g.thema),
+      h("div", { class: "vorschlaege" },
+        g.fragen.map((v) => h("button", { class: "knopf-chip", type: "button", onclick: () => fragen(v) }, v))))));
+}
+
+// Filter der Antwort zur Ticketliste als Adresse im Dashboard
+export function listenAdresse(filter) {
+  if (filter.ansicht === "spam") return "#/spam";
+  const abfrage = new URLSearchParams(Object.entries(filter).filter(([, wert]) => wert));
+  return `#/tickets${abfrage.toString() ? `?${abfrage}` : ""}`;
+}
+
 async function fragen(text) {
   const frage = text.trim();
   const id = kontext?.id;
   if (!frage || wartend.has(id)) return;
+  beispieleOffen = false;
   if (!verlaeufe.has(id)) verlaeufe.set(id, []);
   const verlauf = verlaeufe.get(id);
   const vorherigeFragen = verlauf.filter(n => n.rolle === "ich" && n.alsKontext).slice(-6).map(n => n.text);
@@ -156,7 +210,7 @@ async function fragen(text) {
     nachricht.alsKontext = !["themenfremd", "unklarer_bezug"].includes(r.modus);
     const info = ANTWORTHERKUNFT[r.modus] || "Herkunft nicht angegeben";
     const vomModell = ["llama", "modellvorschlag", "modellrueckfrage", "kein_it_anliegen"].includes(r.modus);
-    verlauf.push({ rolle: "antwort", text: r.antwort, info, vomModell, quellen: r.quellen });
+    verlauf.push({ rolle: "antwort", text: r.antwort, info, vomModell, quellen: r.quellen, filter: r.filter });
   } catch (e) {
     verlauf.push({ rolle: "fehler", text: `Fehler: ${e.message}` });
   } finally {

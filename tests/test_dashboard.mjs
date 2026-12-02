@@ -7,7 +7,7 @@ import {
 import { ticketBoard, ticketTabelle } from "../frontend/js/ansichten/tickets.js";
 import { zeigeTicket } from "../frontend/js/ansichten/ticket.js";
 import { spamAktionen, zeigeSpam } from "../frontend/js/ansichten/spam.js";
-import { aktualisiereAssistent, initAssistent, oeffneAssistent } from "../frontend/js/ansichten/assistent.js";
+import { aktualisiereAssistent, initAssistent, listenAdresse, oeffneAssistent } from "../frontend/js/ansichten/assistent.js";
 import { api, ApiFehler } from "../frontend/js/api.js";
 import { ladeDaten, mitarbeiterAusAdresse, mitarbeiterListe, ticketErsetzen, zustand } from "../frontend/js/zustand.js";
 
@@ -454,4 +454,12 @@ test("Freigabe aufheben aktiviert den gespeicherten Modellverdacht wieder", asyn
   }]);
   assert.equal(spamOffen(zustand.tickets[0]), true);
   assert.match(document.getElementById("meldungen").textContent, /nach Spam \/ Werbung verschoben/);
+});
+
+test("Antworten zur Ticketliste öffnen die passend gefilterte Liste", () => {
+  assert.equal(listenAdresse({ prioritaet: "sehr_hoch" }), "#/tickets?prioritaet=sehr_hoch");
+  assert.equal(listenAdresse({ kunde: "bau", bearbeiter: "_ohne", suche: "VPN" }),
+    "#/tickets?kunde=bau&bearbeiter=_ohne&suche=VPN");
+  assert.equal(listenAdresse({ ansicht: "spam" }), "#/spam");
+  assert.equal(listenAdresse({}), "#/tickets");
 });

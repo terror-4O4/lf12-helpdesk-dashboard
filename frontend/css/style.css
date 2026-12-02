@@ -858,6 +858,17 @@ details[open] > summary::before { transform: rotate(45deg); }
 .chat { flex: 1; overflow: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
 .chat-leer { color: var(--text-2); }
 .vorschlaege { display: grid; gap: 0.4rem; }
+.beispiele { display: grid; gap: 0.875rem; }
+.beispiel-gruppe { display: grid; gap: 0.4rem; }
+.beispiel-thema { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text-3); }
+.faehigkeiten { font-size: 0.8125rem; border: 1px solid var(--rand); border-radius: var(--radius); padding: 0.5rem 0.75rem; background: var(--flaeche-2); }
+.faehigkeiten summary { cursor: pointer; color: var(--text-2); font-weight: 500; }
+.faehigkeiten dl { margin: 0.5rem 0 0.125rem; display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.75rem; }
+.faehigkeiten dt { font-weight: 600; color: var(--text); }
+.faehigkeiten dd { margin: 0; color: var(--text-2); }
+.assistent-kopf-knoepfe { display: flex; align-items: center; gap: 0.375rem; }
+.knopf-beispiele { font-size: 0.8125rem; color: var(--ki); }
+.listenlink { display: inline-block; margin-top: 0.5rem; text-decoration: none; font-size: 0.8125rem; }
 .blase { max-width: 92%; padding: 0.625rem 0.875rem; border-radius: 0.875rem; overflow-wrap: anywhere; line-height: 1.55; animation: einblenden var(--mittel) var(--weich); }
 .blase p { margin: 0; white-space: pre-wrap; }
 .blase-ich { align-self: flex-end; background: var(--akzent); color: var(--akzent-text); border-bottom-right-radius: 0.25rem; }
