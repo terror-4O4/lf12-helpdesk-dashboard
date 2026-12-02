@@ -1,14 +1,19 @@
 // Ticketliste mit Filtern. Filter stehen in der Adresse (#/tickets?status=neu),
 // damit die Kacheln der Übersicht direkt gefilterte Listen öffnen können.
+// Zwei Ansichten derselben Liste: Tabelle oder Board (Kanban, Spalten nach Status).
+// Das Board zeigt nur an, den Status ändert man weiter im Ticket.
 
 import { PRIORITAET, STATUS } from "../config.js";
 import {
   dauer, h, istOffen, istImSpamfilter, jetzt, nachDringlichkeit, prioRang, sla, slaAmpel, slaSchiene,
   spamBadge, statusBadge, ticketNr, ticketPrioBadge, wartezeit, zeit,
 } from "../hilfen.js";
-import { anzeigeName, kundeName, mitarbeiterListe, zustand } from "../zustand.js";
+import { anzeigeName, kundeName, lokalLesen, lokalSchreiben, mitarbeiterListe, zustand } from "../zustand.js";
 
 const STATUS_RANG = { neu: 6, antwort_erhalten: 5, in_bearbeitung: 4, warten_auf_kunde: 3, geparkt: 2, geschlossen: 1 };
+// Spalten des Boards: links steht, wo der Support handeln muss (dort läuft die SLA)
+const BOARD_SPALTEN = Object.keys(STATUS_RANG);
+const ANSICHTEN = { liste: "Liste", board: "Board" };
 const text = (a, b) => a.localeCompare(b, "de");
 
 // Spalten der Liste: Überschrift, Sortierwert (aufsteigend). "sla" = Dringlichkeit.
@@ -43,6 +48,9 @@ export function zeigeTickets(ziel, { abfrage }) {
     sla: abfrage.get("sla") || "",
     sortierung: SPALTEN[abfrage.get("sortierung")] ? abfrage.get("sortierung") : "sla",
     richtung: abfrage.get("richtung") === "ab" ? "ab" : "auf",
+    // Ohne Angabe in der Adresse gilt die zuletzt gewählte Ansicht
+    ansicht: ANSICHTEN[abfrage.get("ansicht")] ? abfrage.get("ansicht")
+      : (ANSICHTEN[lokalLesen("ticketansicht", "liste")] ? lokalLesen("ticketansicht", "liste") : "liste"),
   };
 
   // Filter ändern = Adresse ändern, das zeichnet die Ansicht neu
@@ -106,17 +114,63 @@ export function zeigeTickets(ziel, { abfrage }) {
     richtung: filter.sortierung === spalte && filter.richtung === "auf" ? "ab" : "auf",
   });
 
+  const umschalter = h("div", { class: "ansicht-umschalter", role: "group", "aria-label": "Ansicht" },
+    Object.entries(ANSICHTEN).map(([wert, beschriftung]) => h("button", {
+      type: "button", class: filter.ansicht === wert ? "aktiv" : "", "aria-pressed": filter.ansicht === wert ? "true" : "false",
+      title: wert === "board" ? "Tickets als Karten in Spalten nach Status" : "Tickets als Tabelle",
+      onclick: () => {
+        lokalSchreiben("ticketansicht", wert);
+        setze({ ansicht: wert });
+      },
+    }, beschriftung)));
+
+  const board = filter.ansicht === "board";
   ziel.append(
-    h("section", { class: "karte karte-haupt ticketliste" },
+    h("section", { class: `karte karte-haupt ticketliste${board ? " ist-board" : ""}` },
       h("div", { class: "liste-steuerung" }, leiste, chips),
       h("div", { class: "liste-info" },
         h("span", {}, `${liste.length} ${liste.length === 1 ? "Ticket" : "Tickets"}`),
         PRIORITAET[filter.prioritaet] ? h("span", { class: "badge" }, `Priorität: ${PRIORITAET[filter.prioritaet]}`) : null,
-        aktiveFilter ? h("a", { href: "#/tickets", class: "link" }, "Filter zurücksetzen") : null),
-      liste.length
-        ? ticketTabelle(liste, { bezugszeit, sortierung: filter.sortierung, richtung: filter.richtung, sortiere })
-        : h("p", { class: "leer" }, "Keine Tickets für diese Filter. Einen Filter abwählen oder zurücksetzen.")),
+        aktiveFilter ? h("a", { href: "#/tickets", class: "link" }, "Filter zurücksetzen") : null,
+        umschalter),
+      !liste.length
+        ? h("p", { class: "leer" }, "Keine Tickets für diese Filter. Einen Filter abwählen oder zurücksetzen.")
+        : board
+          ? ticketBoard(liste, { status: filter.status, bezugszeit })
+          : ticketTabelle(liste, { bezugszeit, sortierung: filter.sortierung, richtung: filter.richtung, sortiere })),
   );
+}
+
+// Board (Kanban): eine Spalte je Status, in jeder Spalte die Reihenfolge der Liste.
+// Bei "Alle offenen" stehen alle offenen Status da, auch leere, damit das Bild gleich bleibt.
+export function ticketBoard(tickets, { status = "offen", bezugszeit = jetzt() } = {}) {
+  const spalten = status === "alle" ? BOARD_SPALTEN
+    : status === "offen" ? BOARD_SPALTEN.filter((s) => s !== "geschlossen")
+      : BOARD_SPALTEN.filter((s) => s === status);
+  return h("div", { class: "board" },
+    spalten.map((s) => {
+      const karten = tickets.filter((t) => t.status === s);
+      return h("section", { class: `board-spalte board-status-${s}`, "aria-label": `${STATUS[s]}, ${karten.length} Tickets` },
+        h("h3", { class: "board-kopf" }, statusBadge(s), h("span", { class: "chip-zahl" }, String(karten.length))),
+        h("div", { class: "board-karten" },
+          karten.length ? karten.map((t) => boardKarte(t, bezugszeit)) : h("p", { class: "board-leer" }, "Keine Tickets")));
+    }));
+}
+
+function boardKarte(t, bezugszeit) {
+  const spam = istImSpamfilter(t);
+  return h("a", { href: `#/ticket/${t.id}`, class: `board-karte${spam ? " zeile-spam" : ""}`, title: t.titel },
+    h("span", { class: "board-karte-kopf" },
+      h("span", { class: "betreff-nr" }, ticketNr(t.id)),
+      spam ? spamBadge(t) : ticketPrioBadge(t)),
+    h("span", { class: "board-titel" }, t.titel),
+    h("span", { class: "board-kunde" }, kundeName(t.kunde),
+      t.ki?.kategorie ? h("span", { class: "kategorie", title: "Kategorie von der KI" },
+        ` · ${t.ki.kategorie}`, h("span", { class: "ki-zeichen-klein" }, " ✦")) : null),
+    h("span", { class: "board-fuss" },
+      h("span", { class: "board-sla" }, slaAmpel(t, "kurz", bezugszeit), slaSchiene(t, bezugszeit)),
+      h("span", { class: t.zugewiesen_an ? "board-bearbeiter" : "board-bearbeiter gedimmt" },
+        t.zugewiesen_an ? anzeigeName(t.zugewiesen_an) : "nicht zugewiesen")));
 }
 
 function filtern(tickets, f, bezugszeit) {
@@ -150,9 +204,9 @@ export function ticketTabelle(tickets, {
 
   const kopfzelle = (s) => {
     const titel = kompakt && s === "betreff" ? "Ticket und Kunde" : SPALTEN[s].titel;
-    if (!sortiere) return h("th", { scope: "col" }, titel);
+    if (!sortiere) return h("th", { scope: "col", class: `kopf-${s}` }, titel);
     const aktiv = sortierung === s;
-    return h("th", { scope: "col", "aria-sort": aktiv ? (richtung === "auf" ? "ascending" : "descending") : "none" },
+    return h("th", { scope: "col", class: `kopf-${s}`, "aria-sort": aktiv ? (richtung === "auf" ? "ascending" : "descending") : "none" },
       h("button", { class: `sortierknopf${aktiv ? " aktiv" : ""}`, onclick: () => sortiere(s) },
         titel, h("span", { class: "pfeil", "aria-hidden": "true" }, aktiv ? (richtung === "auf" ? " ▲" : " ▼") : "")));
   };
@@ -172,7 +226,7 @@ export function ticketTabelle(tickets, {
     status: (t) => h("td", {}, statusBadge(t.status)),
     prioritaet: (t) => h("td", {}, istImSpamfilter(t) ? "–" : ticketPrioBadge(t)),
     bearbeiter: (t) => h("td", {}, t.zugewiesen_an ? anzeigeName(t.zugewiesen_an) : h("span", { class: "gedimmt" }, "–")),
-    alter: (t) => h("td", { class: "gedimmt", title: t.erstellt_am },
+    alter: (t) => h("td", { class: "gedimmt spalte-alter", title: t.erstellt_am },
       zeit(t.erstellt_am) ? dauer((bezugszeit - zeit(t.erstellt_am)) / 60000) : "–"),
     wartezeit: (t) => {
       const warten = wartezeit(t, bezugszeit);
