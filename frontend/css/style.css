@@ -613,18 +613,63 @@ body[data-ansicht="tickets"] .inhalt { display: flex; flex-direction: column; }
   display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
   margin: 0; padding: 0.625rem 0.75rem 0.5rem; font-size: 0.875rem; font-weight: 500;
 }
-.board-karten { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 0.5rem; padding: 0 0.5rem 0.625rem; }
+/* grid-auto-rows: max-content verhindert, dass viele Karten zusammengequetscht werden
+   (Karten mit overflow: hidden dürften sonst auf 0 schrumpfen). Die Spalte scrollt. */
+.board-karten {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; align-content: start;
+  grid-auto-rows: max-content; gap: 0.5rem; padding: 0.375rem 0.5rem 0.875rem;
+  scrollbar-width: thin; scrollbar-color: var(--rand-stark) transparent;
+}
 .board-leer { color: var(--text-3); font-size: 0.8125rem; text-align: center; margin: 0.75rem 0; }
+
+/* Karte mit Hover-Effekt: hebt sich, kippt zur Maus (Werte --rx/--ry/--mx/--my aus
+   tickets.js), Lichtkegel unter der Maus und umlaufendes Licht am Rand in der
+   Farbe der Priorität. Die anderen Karten treten zurück. */
+@property --winkel { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 .board-karte {
+  --glow: var(--akzent); --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg; --hoch: 0px; --sk: 1;
+  position: relative; isolation: isolate;
   display: grid; gap: 0.3rem; padding: 0.625rem 0.75rem; min-width: 0; overflow: hidden;
   background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--radius-klein);
   color: var(--text); text-decoration: none; box-shadow: var(--schatten-1);
-  transition: border-color var(--schnell), transform var(--schnell);
+  transform: perspective(48rem) translateY(var(--hoch)) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--sk));
+  transition: transform var(--mittel) var(--weich), border-color var(--schnell),
+    box-shadow var(--mittel) var(--weich), opacity var(--mittel), filter var(--mittel);
 }
-.board-karte:hover { border-color: var(--akzent); }
-.board-karte:hover .board-titel { color: var(--akzent); }
-.board-karte:active { transform: scale(0.99); }
+.board-prio-sehr_hoch { --glow: var(--rot); }
+.board-prio-hoch { --glow: var(--orange); }
+.board-prio-niedrig { --glow: var(--tuerkis); }
+.board-prio-leer, .board-prio-spam { --glow: var(--ki); }
+.board-karte > * { position: relative; z-index: 1; }
+/* Lichtkegel, folgt der Maus */
+.board-karte::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(16rem circle at var(--mx) var(--my), color-mix(in srgb, var(--glow) 24%, transparent), transparent 62%);
+  opacity: 0; transition: opacity var(--mittel);
+}
+/* Umlaufendes Licht am Rand: Verlauf, per Maske nur als 1,5 px breiter Ring sichtbar */
+.board-karte::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; padding: 1.5px;
+  background: conic-gradient(from var(--winkel), transparent 0 52%, color-mix(in srgb, var(--glow) 50%, transparent) 68%,
+    var(--glow) 80%, #fff 83%, var(--glow) 86%, transparent 98%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity var(--mittel);
+}
+.board-karte:hover, .board-karte:focus-visible {
+  --hoch: -4px; --sk: 1.02; z-index: 3;
+  border-color: color-mix(in srgb, var(--glow) 55%, var(--rand));
+  box-shadow: 0 20px 36px -18px color-mix(in srgb, var(--glow) 75%, transparent),
+    0 0 22px -6px color-mix(in srgb, var(--glow) 45%, transparent);
+}
+.board-karte:hover::after, .board-karte:focus-visible::after { opacity: 1; }
+.board-karte:hover::before, .board-karte:focus-visible::before { opacity: 1; animation: rand-licht 2.4s linear infinite; }
+@keyframes rand-licht { to { --winkel: 360deg; } }
+.board-karte:hover .betreff-nr { color: var(--glow); }
+.board-karte:active { --sk: 0.98; --hoch: -1px; transition-duration: 90ms; }
 .board-karte:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.board:has(.board-karte:hover) .board-karte:not(:hover) { opacity: 0.55; filter: saturate(0.5); }
 .board-karte-kopf { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-width: 0; }
 .board-karte-kopf .badge { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .board-karte-kopf .betreff-nr { margin: 0; font-size: 0.8125rem; }
@@ -936,8 +981,84 @@ details[open] > summary::before { transform: rotate(45deg); }
 .inhalt.auftritt .bereich-queue tbody tr:nth-child(7) { animation-delay: 320ms; }
 .inhalt.auftritt .bereich-queue tbody tr:nth-child(n + 8) { animation-delay: 350ms; }
 
+/* --- Signal bei neuen Tickets (signal.js) -----------------------------------------
+   Randleuchten wie bei Siri: farbiger Verlauf läuft einmal um den Bildschirm,
+   innen ein weicher Schein. Danach blendet es aus. */
+.rand-licht { position: fixed; inset: 0; z-index: 1000; pointer-events: none; opacity: 0; }
+.rand-licht-linie, .rand-licht-schein > span {
+  position: absolute; inset: 0;
+  background: conic-gradient(from var(--winkel), #ff5fa2, #b06bff, #4d8bff, #2fd8c8, #ffd166, #ff7a59, #ff5fa2);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.rand-licht-linie { padding: 3px; }
+.rand-licht-schein { position: absolute; inset: 0; filter: blur(26px); }
+.rand-licht-schein > span { padding: 22px; }
+.rand-licht.aktiv { opacity: 1; animation: rand-auftritt 2.6s var(--weich) forwards; }
+.rand-licht.aktiv .rand-licht-linie, .rand-licht.aktiv .rand-licht-schein > span { animation: rand-licht 2.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.rand-licht.aktiv .rand-licht-schein { animation: rand-atmen 2.6s ease-in-out; }
+@keyframes rand-auftritt { 0% { opacity: 0; } 12% { opacity: 1; } 62% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes rand-atmen {
+  0% { transform: scale(1.06); }
+  30% { transform: scale(0.995); }
+  55% { transform: scale(1.01); }
+  100% { transform: scale(1); }
+}
+
+/* Neue Tickets fliegen ein und pulsieren kurz */
+.board-karte.ist-neu { animation: neu-rein 700ms var(--weich) both, neu-puls 1.6s ease-out 700ms 2; }
+@keyframes neu-rein { from { opacity: 0; transform: translateY(-1rem) scale(0.94); filter: blur(6px); } }
+@keyframes neu-puls {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ki) 70%, transparent), var(--schatten-1); }
+  to { box-shadow: 0 0 0 0.75rem transparent, var(--schatten-1); }
+}
+tr.ist-neu > td { animation: neu-zeile 3s ease-out both; }
+@keyframes neu-zeile {
+  0% { background: color-mix(in srgb, var(--ki) 30%, transparent); }
+  100% { background: transparent; }
+}
+.meldung-neu::before {
+  content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; flex: none;
+  background: conic-gradient(#ff5fa2, #b06bff, #4d8bff, #2fd8c8, #ffd166, #ff5fa2);
+  box-shadow: 0 0 0.6rem #b06bff;
+}
+
+/* Glocke in der Kopfzeile mit Einstellungen */
+.signal { position: relative; }
+.signal-knopf {
+  list-style: none; cursor: pointer; display: grid; place-items: center;
+  width: 2.25rem; height: 2.25rem; border-radius: 50%; color: var(--text-2);
+  border: 1px solid var(--rand-stark); background: var(--flaeche);
+  transition: background var(--schnell), color var(--schnell), border-color var(--schnell);
+}
+.signal-knopf::-webkit-details-marker { display: none; }
+details.signal > summary.signal-knopf::before { content: none; }
+.signal-knopf svg { width: 1.15rem; height: 1.15rem; transform-origin: 50% 15%; }
+.signal-knopf:hover { color: var(--text); border-color: var(--text-3); }
+.signal-knopf:hover svg, .signal[open] .signal-knopf svg { animation: glocke-wackeln 600ms var(--weich); }
+@keyframes glocke-wackeln {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(14deg); } 40% { transform: rotate(-11deg); }
+  60% { transform: rotate(7deg); } 80% { transform: rotate(-3deg); }
+}
+.signal-knopf:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.signal-feld {
+  position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 50; width: 17.5rem;
+  display: grid; gap: 0.625rem; padding: 0.875rem;
+  background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--radius); box-shadow: var(--schatten-3);
+  animation: einblenden 200ms var(--weich);
+}
+.signal-titel { margin: 0; font-weight: 600; font-size: 0.875rem; }
+.signal-zeile { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+.signal-ton { display: grid; gap: 0.3rem; }
+.signal-ton select { width: 100%; }
+.signal-hinweis { margin: 0; font-size: 0.75rem; color: var(--text-3); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  /* Randleuchten dann ohne Bewegung: kurz stehendes Licht, signal.js blendet es wieder aus */
+  .rand-licht.aktiv { opacity: 0.85; }
 }
 
 /* --- Bildschirmgrößen ----------------------------------------------------------- */

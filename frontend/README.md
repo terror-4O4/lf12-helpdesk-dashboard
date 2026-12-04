@@ -57,7 +57,7 @@ Gesteuert wird das über Container Queries auf den Inhaltsbereich (`container: i
 
 ### Animationen
 
-- Ein abgestimmter Auftritt beim Wechsel in eine Ansicht: Kennzahlen zählen hoch, Balken wachsen, die Zeilen des Handlungsbedarfs erscheinen kurz gestaffelt. Gesteuert über die Klasse `auftritt` am Inhaltsbereich, die `app.js` nur beim echten Ansichtswechsel setzt. Die Aktualisierung alle 30 Sekunden und das Neuzeichnen nach dem Speichern animieren nicht
+- Ein abgestimmter Auftritt beim Wechsel in eine Ansicht: Kennzahlen zählen hoch, Balken wachsen, die Zeilen des Handlungsbedarfs erscheinen kurz gestaffelt. Gesteuert über die Klasse `auftritt` am Inhaltsbereich, die `app.js` nur beim echten Ansichtswechsel setzt. Die Aktualisierung im Hintergrund und das Neuzeichnen nach dem Speichern animieren nicht
 - Rückmeldung auf Aktionen: Assistent gleitet herein, Dialog und Meldungen blenden ein, Fortschrittsbalken und „Tickets bewertet“ zählen beim Bewerten live mit, Knöpfe und Filter reagieren auf Klick
 - Nur `transform`, `opacity` und Breiten von Balken, damit es auch auf älteren Laptops flüssig bleibt
 - Mit der Systemeinstellung „Bewegung reduzieren“ sind alle Animationen aus
@@ -84,9 +84,22 @@ Dieselbe Liste wie die Tabelle, nur als Karten in Spalten nach Status. Suche, Au
 - **Karte:** Nummer, Priorität (bzw. Spam-Verdacht), Betreff, Kunde und Kategorie ✦, SLA mit Schiene, Bearbeiter. Ein Klick öffnet das Ticket
 - **Reihenfolge in der Spalte:** wie in der Liste, also standardmäßig die dringendsten zuerst
 - **Nur Ansicht:** Den Status ändert man weiterhin im Ticket. Ziehen und Ablegen ist bewusst nicht eingebaut, weil ein Ticket nur mit Lösungsweg geschlossen werden darf und sich beim Statuswechsel die SLA ändert (Ausblick)
-- Wird der Platz knapp, scrollt das Board waagerecht und rastet an den Spalten ein; jede Spalte scrollt für sich
+- Wird der Platz knapp, scrollt das Board waagerecht und rastet an den Spalten ein; jede Spalte scrollt für sich, die Karten behalten ihre volle Höhe
+- **Hover:** Die Karte hebt sich und kippt leicht zur Maus, ein Lichtkegel folgt der Maus, am Rand läuft ein Licht in der Farbe der Priorität um (sehr hoch rot, hoch orange, mittel blau, niedrig türkis, unbewertet und Spam violett). Die übrigen Karten treten zurück. Nur mit Maus, bei „Bewegung reduzieren“ ohne Kippen und Animation
 
 In der **Tabelle** bekommt der Betreff mindestens 13 rem Breite. Auf schmaleren Flächen (unter ca. 74 rem, z. B. MacBook Air mit offenem Assistenten) entfällt die Spalte Ticketalter, die Wartezeit bleibt.
+
+## Signal bei neuen Tickets
+
+Alle 10 Sekunden lädt das Dashboard die Tickets (`NEUE_TICKETS_ABFRAGE_MS` in `config.js`). Taucht eine unbekannte Ticketnummer auf, z. B. aus einem zweiten Browser, über die Testseite `/docs` oder ein Skript:
+
+- **Randleuchten** wie bei Siri: ein farbiger Verlauf läuft einmal um den Bildschirm und blendet nach gut 2 Sekunden aus. Im Hintergrund-Tab leuchtet es beim Zurückkommen
+- **Meldung** unten mit Nummer und Betreff und dem Link „Öffnen“
+- In der Ticketliste erscheint das Ticket sofort: die Karte fliegt ein und pulsiert kurz, die Zeile in der Tabelle leuchtet auf
+- **Ton** nach Wahl über die Glocke oben rechts: kein Ton (Standard), Ping, Glocke, Sanft, Aufsteigend. Die Töne erzeugt der Browser selbst (Web Audio), es wird nichts nachgeladen. Browser spielen Töne erst nach der ersten Bedienung der Seite
+- **Systemmitteilung:** Mitteilung des Betriebssystems mit dessen Standardton. Fragt einmal nach der Erlaubnis. Die Mitteilung enthält nur die Ticketnummer, keinen Betreff, damit nichts aus dem Ticket in der Mitteilungszentrale landet
+- Selbst angelegte Tickets und Tickets im Spamfilter lösen kein Signal aus. „✦ Vorschau“ in der Glocke zeigt den Effekt ohne neues Ticket
+- Die Einstellungen gelten nur in diesem Browser (`localStorage`)
 
 ## SLA-Ampel
 
@@ -114,7 +127,7 @@ Einstellungen in [`js/config.js`](js/config.js).
 - Inhalte aus Tickets werden immer als Text eingefügt, nie als HTML. Eine Mail mit `<script>` richtet im Dashboard nichts an. Deshalb kein `innerHTML` verwenden, sondern die Hilfsfunktion `h()` aus `js/hilfen.js`.
 - Die CSP erlaubt keine `style`-Attribute. Breiten von Balken setzt deshalb `stil()` aus `js/hilfen.js` über `element.style`, das bleibt erlaubt.
 - Zugangsdaten zeigt das Dashboard nie an, die Kundendoku enthält nur Verweise auf den Passwortmanager.
-- Im Browser gespeichert werden nur der gewählte Mitarbeiter, die persönlichen To-dos und die zuletzt gewählte Ticketansicht (Liste oder Board) (`localStorage`), sonst nichts.
+- Im Browser gespeichert werden nur der gewählte Mitarbeiter, die persönlichen To-dos, die zuletzt gewählte Ticketansicht (Liste oder Board) und die Einstellungen der Glocke (`localStorage`), sonst nichts.
 
 ## Dateien
 
@@ -128,6 +141,7 @@ Einstellungen in [`js/config.js`](js/config.js).
 | `js/hilfen.js` | Elemente bauen, Zeiten, SLA-Berechnung, Badges, Markdown |
 | `js/zustand.js` | Geladene Daten, Mitarbeiter, Meldungen |
 | `js/app.js` | Navigation und Kopfzeile |
+| `js/signal.js` | Signal bei neuen Tickets: Randleuchten, Töne, Glocke |
 | `js/ansichten/*.js` | Eine Datei pro Ansicht |
 
 ## Tests

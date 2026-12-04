@@ -9,7 +9,9 @@ import { zeigeTicket } from "../frontend/js/ansichten/ticket.js";
 import { spamAktionen, zeigeSpam } from "../frontend/js/ansichten/spam.js";
 import { aktualisiereAssistent, initAssistent, listenAdresse, oeffneAssistent } from "../frontend/js/ansichten/assistent.js";
 import { api, ApiFehler } from "../frontend/js/api.js";
-import { ladeDaten, mitarbeiterAusAdresse, mitarbeiterListe, ticketErsetzen, zustand } from "../frontend/js/zustand.js";
+import {
+  istFrischNeu, ladeDaten, mitarbeiterAusAdresse, mitarbeiterListe, setzeNeuMelder, ticketErsetzen, zustand,
+} from "../frontend/js/zustand.js";
 
 const jetztImTest = new Date("2026-11-19T11:30:00Z");
 const davor = (minuten) => new Date(jetztImTest.getTime() - minuten * 60000).toISOString();
@@ -462,4 +464,26 @@ test("Antworten zur Ticketliste öffnen die passend gefilterte Liste", () => {
     "#/tickets?kunde=bau&bearbeiter=_ohne&suche=VPN");
   assert.equal(listenAdresse({ ansicht: "spam" }), "#/spam");
   assert.equal(listenAdresse({}), "#/tickets");
+});
+
+test("nur unbekannte Tickets lösen das Signal aus, selbst angelegte nicht", async (t) => {
+  let antwort = [];
+  t.mock.method(globalThis, "fetch", (adresse) =>
+    Promise.resolve({ ok: true, json: async () => (adresse === "/api/tickets" ? antwort : []) }));
+  const gemeldet = [];
+  t.after(() => setzeNeuMelder(() => {}));
+
+  antwort = [ticket({ id: 9001 })];
+  await ladeDaten(); // Stand merken, egal was vorher bekannt war
+  setzeNeuMelder((neu) => gemeldet.push(neu.map((x) => x.id)));
+
+  antwort = [ticket({ id: 9001 }), ticket({ id: 9002 })];
+  await ladeDaten();
+  assert.deepEqual(gemeldet, [[9002]]);
+  assert.ok(istFrischNeu(9002));
+
+  ticketErsetzen(ticket({ id: 9003 })); // im Dashboard selbst angelegt
+  antwort = [ticket({ id: 9001 }), ticket({ id: 9002 }), ticket({ id: 9003 })];
+  await ladeDaten();
+  assert.deepEqual(gemeldet, [[9002]]);
 });

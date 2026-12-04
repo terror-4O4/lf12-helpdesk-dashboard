@@ -8,7 +8,7 @@ import {
   dauer, h, istOffen, istImSpamfilter, jetzt, nachDringlichkeit, prioRang, sla, slaAmpel, slaSchiene,
   spamBadge, statusBadge, ticketNr, ticketPrioBadge, wartezeit, zeit,
 } from "../hilfen.js";
-import { anzeigeName, kundeName, lokalLesen, lokalSchreiben, mitarbeiterListe, zustand } from "../zustand.js";
+import { anzeigeName, istFrischNeu, kundeName, lokalLesen, lokalSchreiben, mitarbeiterListe, zustand } from "../zustand.js";
 
 const STATUS_RANG = { neu: 6, antwort_erhalten: 5, in_bearbeitung: 4, warten_auf_kunde: 3, geparkt: 2, geschlossen: 1 };
 // Spalten des Boards: links steht, wo der Support handeln muss (dort läuft die SLA)
@@ -147,7 +147,7 @@ export function ticketBoard(tickets, { status = "offen", bezugszeit = jetzt() } 
   const spalten = status === "alle" ? BOARD_SPALTEN
     : status === "offen" ? BOARD_SPALTEN.filter((s) => s !== "geschlossen")
       : BOARD_SPALTEN.filter((s) => s === status);
-  return h("div", { class: "board" },
+  const board = h("div", { class: "board", onpointermove: karteKippen, onpointerout: karteGerade },
     spalten.map((s) => {
       const karten = tickets.filter((t) => t.status === s);
       return h("section", { class: `board-spalte board-status-${s}`, "aria-label": `${STATUS[s]}, ${karten.length} Tickets` },
@@ -155,11 +155,40 @@ export function ticketBoard(tickets, { status = "offen", bezugszeit = jetzt() } 
         h("div", { class: "board-karten" },
           karten.length ? karten.map((t) => boardKarte(t, bezugszeit)) : h("p", { class: "board-leer" }, "Keine Tickets")));
     }));
+  // Ein gerade eingetroffenes Ticket in seiner Spalte sichtbar machen
+  globalThis.requestAnimationFrame?.(() => board.querySelector(".ist-neu")?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+  return board;
+}
+
+// Hover-Effekt: Karte kippt leicht zur Maus, der Lichtkegel folgt ihr.
+// Nur mit Maus und nur, wenn das System Bewegung nicht reduzieren will.
+const bewegungReduziert = () => globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+function karteKippen(e) {
+  if (e.pointerType !== "mouse" || bewegungReduziert()) return;
+  const karte = e.target.closest?.(".board-karte");
+  if (!karte) return;
+  const r = karte.getBoundingClientRect();
+  const x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+  const y = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1);
+  karte.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+  karte.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+  karte.style.setProperty("--rx", `${((0.5 - y) * 9).toFixed(2)}deg`);
+  karte.style.setProperty("--ry", `${((x - 0.5) * 11).toFixed(2)}deg`);
+}
+
+function karteGerade(e) {
+  const karte = e.target.closest?.(".board-karte");
+  if (!karte || karte.contains(e.relatedTarget)) return;
+  karte.style.removeProperty("--rx");
+  karte.style.removeProperty("--ry");
 }
 
 function boardKarte(t, bezugszeit) {
   const spam = istImSpamfilter(t);
-  return h("a", { href: `#/ticket/${t.id}`, class: `board-karte${spam ? " zeile-spam" : ""}`, title: t.titel },
+  const prio = spam ? "spam" : t.prioritaet || "leer";
+  const klasse = `board-karte board-prio-${prio}${spam ? " zeile-spam" : ""}${istFrischNeu(t.id) ? " ist-neu" : ""}`;
+  return h("a", { href: `#/ticket/${t.id}`, class: klasse, title: t.titel },
     h("span", { class: "board-karte-kopf" },
       h("span", { class: "betreff-nr" }, ticketNr(t.id)),
       spam ? spamBadge(t) : ticketPrioBadge(t)),
@@ -239,7 +268,8 @@ export function ticketTabelle(tickets, {
     h("table", { class: `tabelle${kompakt ? " tabelle-kompakt" : ""}` },
       h("thead", {}, h("tr", {}, spalten.map(kopfzelle))),
       h("tbody", {}, tickets.map((t) => {
-        const zeile = h("tr", { class: istImSpamfilter(t) ? "zeile-spam" : "" }, spalten.map((s) => zelle[s](t)));
+        const klasse = [istImSpamfilter(t) ? "zeile-spam" : "", istFrischNeu(t.id) ? "ist-neu" : ""].filter(Boolean).join(" ");
+        const zeile = h("tr", { class: klasse }, spalten.map((s) => zelle[s](t)));
         zeile.addEventListener("click", (ev) => {
           if (ev.target.closest("a")) return;
           location.hash = `#/ticket/${t.id}`;
