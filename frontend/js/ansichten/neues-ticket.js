@@ -4,6 +4,27 @@ import { api } from "../api.js";
 import { h, spamOffen } from "../hilfen.js";
 import { meldung, ticketErsetzen, zustand } from "../zustand.js";
 
+// Legt das Ticket an und startet auf Wunsch die KI-Bewertung (Spam-Prüfung, danach ähnliche Fälle).
+// Auch vom KI-Assistenten genutzt, wenn ein Entwurf bestätigt wird.
+export async function anlegenUndBewerten(daten, { bewerten = true, fortschritt = () => {} } = {}) {
+  let t = await api.ticketAnlegen(daten);
+  ticketErsetzen(t);
+  if (!bewerten) return t;
+  fortschritt("KI bewertet …");
+  try {
+    await api.analysieren(t.id);
+    t = await api.ticket(t.id);
+    ticketErsetzen(t);
+    if (!spamOffen(t)) {
+      fortschritt("Suche ähnliche Fälle …");
+      await api.loesungsvorschlag(t.id);
+    }
+  } catch (e) {
+    meldung(`Angelegt, aber KI fehlgeschlagen: ${e.message}`, "fehler");
+  }
+  return t;
+}
+
 export function oeffneNeuesTicket() {
   const kunde = h("select", { id: "n-kunde", required: true },
     h("option", { value: "", disabled: true, selected: true }, "Kunde wählen"),
@@ -36,26 +57,11 @@ export function oeffneNeuesTicket() {
     anlegen.disabled = true;
     anlegen.textContent = "Lege an …";
     try {
-      let t = await api.ticketAnlegen({
+      const t = await anlegenUndBewerten({
         kunde: kunde.value === "_ohne" ? null : kunde.value,
         titel: titel.value.trim(),
         beschreibung: text.value.trim(),
-      });
-      ticketErsetzen(t);
-      if (bewerten.checked) {
-        anlegen.textContent = "KI bewertet …";
-        try {
-          await api.analysieren(t.id);
-          t = await api.ticket(t.id);
-          ticketErsetzen(t);
-          if (!spamOffen(t)) {
-            anlegen.textContent = "Suche ähnliche Fälle …";
-            await api.loesungsvorschlag(t.id);
-          }
-        } catch (e) {
-          meldung(`Angelegt, aber KI fehlgeschlagen: ${e.message}`, "fehler");
-        }
-      }
+      }, { bewerten: bewerten.checked, fortschritt: (text) => { anlegen.textContent = text; } });
       dialog.close();
       meldung(spamOffen(t) ? `Ticket #${t.id} liegt unter Spam / Werbung.` : `Ticket #${t.id} angelegt`, "erfolg");
       location.hash = `#/ticket/${t.id}`;

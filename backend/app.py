@@ -30,7 +30,7 @@ from fastapi_offline import FastAPIOffline
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.types import Scope
 
-from backend import doku, eingang, ereignisse, gespraech, ports, rag, ticketfragen, ticketliste, wiki
+from backend import doku, eingang, ereignisse, gespraech, ports, rag, ticketentwurf, ticketfragen, ticketliste, wiki
 from backend.adapter.json_dateien import JsonTicketQuelle
 from backend.adapter.markdown_doku import MarkdownDokuQuelle
 from backend.adapter.sqlite_db import SqliteTicketQuelle
@@ -821,14 +821,34 @@ def listenantwort(frage: str, start: float, kunde_im_kontext: str | None = None)
     return ergebnis
 
 
+def entwurfsantwort(frage: str, start: float, kunde_im_kontext: str | None = None) -> dict:
+    """„Leg ein Ticket an: …“: Das Modell füllt nur einen Entwurf, gespeichert wird erst nach
+    Bestätigung im Dashboard über POST /api/tickets (siehe ticketentwurf.py)."""
+    kunden = lade_kunden()
+    entwurf, tokens, modus = ticketentwurf.entwurf(frage, kunden, None if KI_MOCK else frage_llama)
+    antwort = ticketentwurf.antworttext(entwurf, kunden)
+    if not entwurf["kunde"] and kunde_im_kontext:
+        # Im geöffneten Ticket: dessen Kunden vorschlagen, der Mensch prüft
+        entwurf["kunde"] = kunde_im_kontext
+        entwurf["fehlt"] = [f for f in entwurf["fehlt"] if f != "kunde"]
+        antwort = antwort.replace("- Der Kunde ist nicht eindeutig. Bitte unten auswählen.",
+                                  "- Kunde aus dem geöffneten Ticket übernommen, bitte prüfen.")
+    return {"antwort": antwort, "quellen": [], "modus": "ticketentwurf", "entwurf": entwurf,
+            "entwurf_modus": modus, "tokens": tokens,
+            "dauer_ms": round((time.perf_counter() - start) * 1000)}
+
+
 @app.post("/api/ki/frage", tags=["KI"])
 def ki_frage(eingabe: Frage):
     """Beantwortet allgemeine IT-Fragen mit den lokal verfügbaren Fachinformationen.
-    Fragen zur Ticketliste („Wie viele Tickets sind sehr hoch?“) zählt die Anwendung selbst."""
+    Fragen zur Ticketliste („Wie viele Tickets sind sehr hoch?“) zählt die Anwendung selbst.
+    „Leg ein Ticket an: …“ liefert einen Entwurf, der erst nach Bestätigung gespeichert wird."""
     start = time.perf_counter()
     frage = eingabe.frage.strip()
     if not frage:
         raise HTTPException(422, "Bitte eine Frage eingeben")
+    if ticketentwurf.ist_anlegewunsch(frage):
+        return entwurfsantwort(frage, start)
     if ticketliste.ist_listenfrage(frage):
         return listenantwort(frage, start)
 
@@ -1259,6 +1279,8 @@ def ticket_frage(ticket_id: int, eingabe: Ticketfrage):
     if not frage:
         raise HTTPException(422, "Bitte eine Frage eingeben")
     _, bestand, ticket = ki_arbeitsstand(ticket_id)
+    if ticketentwurf.ist_anlegewunsch(frage):
+        return entwurfsantwort(frage, start, ticket.get("kunde"))
     if ticketfragen.unverstaendlich(frage, rag.ticket_text(ticket)):
         return {"antwort": "- Ich kann deine Eingabe nicht zuordnen. Beschreibe kurz, was du beobachtest, "
                            "oder frag nach einem konkreten Prüfschritt.",

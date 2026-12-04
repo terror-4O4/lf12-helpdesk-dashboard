@@ -921,6 +921,13 @@ details[open] > summary::before { transform: rotate(45deg); }
 .blase-modell { background: var(--ki-hg); border: 1px solid var(--ki-rand); border-bottom-left-radius: 0.25rem; }
 .blase-antwort > .md > ul { margin: 0; padding-left: 1.25rem; }
 .blase-antwort > .md > ul > li + li { margin-top: 0.4rem; }
+.entwurf {
+  margin-top: 0.625rem; padding: 0.75rem; gap: 0.625rem; border-radius: var(--radius-klein);
+  border: 1px dashed var(--ki-rand); background: var(--flaeche); animation: einblenden var(--mittel) var(--weich);
+}
+.entwurf-titel { margin: 0; font-weight: 600; font-size: 0.875rem; }
+.entwurf select, .entwurf input[type="text"], .entwurf textarea { width: 100%; }
+.entwurf-fertig { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; }
 .blase-info { display: block; margin-top: 0.3rem; font-size: 0.75rem; color: var(--text-3); }
 .blase-ich .blase-info { color: color-mix(in srgb, var(--akzent-text) 75%, transparent); }
 .blase-wartet { color: var(--ki); }

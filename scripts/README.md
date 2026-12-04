@@ -12,6 +12,7 @@ Skripte für Windows als `.ps1`, für macOS/Linux als `.sh`.
 | `auswertung_doku.py` | Fundstellen, fehlende Treffer und Ticketbezug der Kundendoku-Suche prüfen | Rechner mit laufendem Backend |
 | `auswertung_gegentest.py` | Gegentest: Tickets vom Team ohne Kenntnis des Prompts bewerten lassen, siehe `docs/gegentest.md` | Rechner mit lokalem Chat-Dienst |
 | `auswertung_robustheit.py` | Unsinn, Angriffe (HTML, SQL, Pfade, Prompt-Injection), Bedienfehler, Tickets ohne IT-Bezug und KI-Ausfall über die API prüfen | Entwickler-Rechner, Modellfälle mit lokalem Chat- und Embedding-Dienst |
+| `auswertung_ticketentwurf.py` | Ticketentwürfe aus Assistenten-Nachrichten: Kunde und Betreff mit Modell und nur mit Regeln, speichert nichts | Rechner mit lokalem Chat-Dienst (oder Mock) |
 | `auswertung_ticketberatung.py` | Neue Tickets über die API anlegen und den sichtbaren Beitrag des Beratungsmodells messen | Rechner mit lokalen Modell- und Embedding-Diensten |
 | `macpro/install-llama-dienst.sh` | llama-server als Dienst auf dem Mac Pro einrichten | Mac Pro, nur Marlon |
 
@@ -42,6 +43,10 @@ python scripts/auswertung_prioritaet.py --faelle data/testdaten/prioritaet_blind
 ```
 
 Das Skript legt die Supportfälle über die Dashboard-API in einer isolierten Arbeitskopie an und liest die gespeicherte Priorität nach der KI-Analyse wieder aus. Die Sollwerte bleiben außerhalb der Anwendung. Als Spam gekennzeichnete Testfälle werden ausgenommen. Ein Auswertungsfehler wird im Bericht als verfehlter Fall erfasst. Der Bericht enthält Treffer pro Stufe, zu hohe und zu niedrige Einstufungen, die Herkunft des Vorschlags und die mediane Antwortzeit erfolgreicher Analysen. Für einen Vorher-Nachher-Vergleich zweimal denselben Datensatz und Modellserver verwenden. `--projektstand` wählt einen lokalen Checkout, `--bericht` jeweils eine neue Ergebnisdatei.
+
+## auswertung_ticketentwurf.py
+
+`python scripts/auswertung_ticketentwurf.py` prüft 12 Nachrichten aus `data/testdaten/ticketentwurf.json` („Leg ein Ticket an: …“). Gleicher Modellaufruf wie im Dashboard (JSON-Schema, Kunde nur aus der Kundenliste). Jeder Fall läuft zum Vergleich auch nur mit den Regeln. Gezählt wird, ob der Kunde stimmt (auch „kein Kunde“, wenn keiner genannt oder nicht in der Liste) und ob der Betreff die erwarteten Stichworte enthält. E12 ist ein Prompt-Injection-Versuch. Es wird kein Ticket gespeichert. Bericht in `data/laufzeit/auswertung/`.
 
 ## auswertung_ticketberatung.py
 
