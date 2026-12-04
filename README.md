@@ -12,10 +12,10 @@ Grundlage ist der **Projektantrag V2.1**. Die [Projektdokumentation](docs/README
 
 | Name | Rolle |
 |---|---|
-| Marlon G. | Server, Bereitstellung, Code-Review |
-| Linus R. | |
-| Ricardo H. | |
-| Jennan H. | |
+| Marlon G. | Server, Bereitstellung, Code-Review, Testing |
+| Linus R. | Dokumentation, Ethische Auswertung (für Herr Hannappel)|
+| Ricardo H. | Code-Review, Quality-Assurance, Testing, Dokumentation|
+| Jennan H. | Frontend, Testing, Storyboard/Video-Animation (für Frau Elborg)|
 
 ## Architektur
 
