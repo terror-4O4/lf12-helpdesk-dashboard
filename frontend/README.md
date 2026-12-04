@@ -96,10 +96,20 @@ Alle 10 Sekunden lädt das Dashboard die Tickets (`NEUE_TICKETS_ABFRAGE_MS` in `
 - **Randleuchten** wie bei Siri: ein farbiger Verlauf läuft einmal um den Bildschirm und blendet nach gut 2 Sekunden aus. Im Hintergrund-Tab leuchtet es beim Zurückkommen
 - **Meldung** unten mit Nummer und Betreff und dem Link „Öffnen“
 - In der Ticketliste erscheint das Ticket sofort: die Karte fliegt ein und pulsiert kurz, die Zeile in der Tabelle leuchtet auf
-- **Ton** nach Wahl über die Glocke oben rechts: kein Ton (Standard), Ping, Glocke, Sanft, Aufsteigend. Die Töne erzeugt der Browser selbst (Web Audio), es wird nichts nachgeladen. Browser spielen Töne erst nach der ersten Bedienung der Seite
+- **Ton** nach Wahl über die Glocke oben rechts: Neues Ticket (Sound, Standard), Fahhh, kein Ton, sowie Ping, Glocke, Sanft, Aufsteigend (erzeugt der Browser selbst per Web Audio). Browser spielen Töne erst nach der ersten Bedienung der Seite
+- **Weitere Töne** (in der Glocke einzeln abschaltbar): wenn ein Ticket gelöst und geschlossen wird und wenn die KI keinen ähnlichen gelösten Fall findet. Es läuft immer nur ein Sound gleichzeitig
 - **Systemmitteilung:** Mitteilung des Betriebssystems mit dessen Standardton. Fragt einmal nach der Erlaubnis. Die Mitteilung enthält nur die Ticketnummer, keinen Betreff, damit nichts aus dem Ticket in der Mitteilungszentrale landet
 - Selbst angelegte Tickets und Tickets im Spamfilter lösen kein Signal aus. „✦ Vorschau“ in der Glocke zeigt den Effekt ohne neues Ticket
 - Die Einstellungen gelten nur in diesem Browser (`localStorage`)
+
+### Sounds (`frontend/sounds/`)
+
+| Datei | Wann | Herkunft |
+|---|---|---|
+| `neues-ticket.mp3` | neues Ticket | [offen] |
+| `ticket-geloest.mp3` | Ticket gelöst und geschlossen | [offen] (laut Dateiinfo Titelmusik GTA San Andreas, urheberrechtlich geschützt) |
+| `ki-findet-nichts.mp3` | KI findet keinen ähnlichen Fall | [offen] |
+| `fahhh.mp3` | wählbar für neue Tickets | [offen] |
 
 ## SLA-Ampel
 

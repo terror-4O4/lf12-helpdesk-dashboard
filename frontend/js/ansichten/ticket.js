@@ -10,6 +10,7 @@ import {
 import {
   anzeigeName, kundeName, meldung, mitarbeiterListe, neuZeichnen, ticketErsetzen, zustand,
 } from "../zustand.js";
+import { ereignisTon } from "../signal.js";
 import { oeffneAssistent } from "./assistent.js";
 import { spamAktionen } from "./spam.js";
 
@@ -108,6 +109,7 @@ function bearbeiten(t) {
     speichern.disabled = true;
     try {
       ticketErsetzen(await api.ticketAendern(t.id, aenderung));
+      if (aenderung.status === "geschlossen") ereignisTon("geloest");
       meldung(text, "erfolg");
       neuZeichnen();
     } catch (e) {
@@ -243,6 +245,7 @@ function kiFaelle(t) {
       const r = await api.loesungsvorschlag(t.id);
       ticketErsetzen(await api.ticket(t.id));
       const anzahl = r.ergebnis.vorschlaege.length;
+      if (!anzahl) ereignisTon("kiNichts");
       meldung(anzahl
         ? `${anzahl} ${anzahl === 1 ? "Vorschlag" : "Vorschläge"} in ${(r.dauer_ms / 1000).toFixed(1)} s`
         : "Kein passender gelöster Fall gefunden", anzahl ? "erfolg" : "info");

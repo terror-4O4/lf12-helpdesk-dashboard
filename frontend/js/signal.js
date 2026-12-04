@@ -1,7 +1,8 @@
 // Signal bei neuen Tickets: Randleuchten wie bei Siri, auf Wunsch ein Ton.
 // Einstellungen über die Glocke oben rechts, gespeichert nur in diesem Browser.
 //
-// Töne werden im Browser erzeugt (Web Audio), es wird nichts nachgeladen.
+// Töne: eigene Dateien aus frontend/sounds/ oder im Browser erzeugt (Web Audio).
+// Dazu Töne für Ereignisse: Ticket gelöst, KI findet keinen ähnlichen Fall.
 // "Systemmitteilung" nutzt die Mitteilungen des Betriebssystems mit dessen
 // Standardton. Die Mitteilung enthält nur die Ticketnummer, keinen Betreff,
 // damit nichts aus dem Ticket in der Mitteilungszentrale landet.
@@ -11,6 +12,8 @@ import { lokalLesen, lokalSchreiben, meldung } from "./zustand.js";
 
 export const TOENE = {
   aus: "Kein Ton",
+  neuesTicket: "Neues Ticket (Sound)",
+  fahhh: "Fahhh",
   ping: "Ping",
   glocke: "Glocke",
   sanft: "Sanft",
@@ -18,7 +21,15 @@ export const TOENE = {
   system: "Systemmitteilung (Ton vom Betriebssystem)",
 };
 
-const STANDARD = { rand: true, ton: "aus" };
+// Sounds als Datei, liegen in frontend/sounds/ (Herkunft siehe frontend/README.md)
+const DATEI_TOENE = {
+  neuesTicket: "sounds/neues-ticket.mp3",
+  fahhh: "sounds/fahhh.mp3",
+  geloest: "sounds/ticket-geloest.mp3",
+  kiNichts: "sounds/ki-findet-nichts.mp3",
+};
+
+const STANDARD = { rand: true, ton: "neuesTicket", geloest: true, kiNichts: true };
 const DAUER_MS = 2600;
 
 let einstellungen = { ...STANDARD, ...lokalLesen("signal", {}) };
@@ -90,7 +101,16 @@ const KLAENGE = {
   },
 };
 
+let laufend = null; // nur ein Sound gleichzeitig
+
 export function spieleTon(name = einstellungen.ton) {
+  if (DATEI_TOENE[name]) {
+    laufend?.pause();
+    laufend = new Audio(DATEI_TOENE[name]);
+    laufend.volume = 0.8;
+    laufend.play().catch(() => {}); // vor der ersten Bedienung blockiert der Browser Töne
+    return;
+  }
   const klang = KLAENGE[name];
   const ctx = klang && audioKontext();
   if (ctx) klang(ctx);
@@ -108,6 +128,12 @@ function systemMitteilung(tickets) {
     location.hash = `#/ticket/${tickets[0].id}`;
     mitteilung.close();
   };
+}
+
+// Ton zu einem Ereignis, wenn er in der Glocke eingeschaltet ist
+// geloest: Ticket geschlossen, kiNichts: KI findet keinen ähnlichen gelösten Fall
+export function ereignisTon(name) {
+  if (einstellungen[name]) spieleTon(name);
 }
 
 // --- Aufruf, wenn neue Tickets da sind -----------------------------------------
@@ -163,6 +189,15 @@ export function initSignal() {
     if (ton.value !== "system") spieleTon(ton.value);
   });
 
+  const ereignis = (name, text) => {
+    const feld = h("input", { type: "checkbox", checked: einstellungen[name] });
+    feld.addEventListener("change", () => {
+      speichern({ [name]: feld.checked });
+      if (feld.checked) spieleTon(name);
+    });
+    return h("label", { class: "signal-zeile" }, feld, h("span", {}, text));
+  };
+
   const testen = h("button", { type: "button", class: "knopf knopf-ki voll" }, "✦ Vorschau");
   testen.addEventListener("click", () => {
     randLeuchten();
@@ -178,6 +213,9 @@ export function initSignal() {
       h("label", { class: "signal-zeile" }, rand, h("span", {}, "Bildschirmrand leuchten")),
       h("label", { class: "signal-zeile signal-ton" }, h("span", {}, "Ton"), ton),
       testen,
+      h("p", { class: "signal-titel" }, "Weitere Töne"),
+      ereignis("geloest", "Ticket gelöst und geschlossen"),
+      ereignis("kiNichts", "KI findet keinen ähnlichen Fall"),
       h("p", { class: "signal-hinweis" }, "Gilt nur in diesem Browser. Prüfung alle 10 Sekunden.")));
 
   addEventListener("click", (e) => {
