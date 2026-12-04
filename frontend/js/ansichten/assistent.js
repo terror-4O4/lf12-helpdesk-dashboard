@@ -3,7 +3,9 @@
 
 import { api } from "../api.js";
 import { MAX_FRAGE } from "../config.js";
-import { dokuQuellen, h, kiMarke, markdown, ticketNr } from "../hilfen.js";
+import { dokuQuellen, h, kiMarke, markdown, spamOffen, ticketNr } from "../hilfen.js";
+import { meldung, neuZeichnen, zustand } from "../zustand.js";
+import { anlegenUndBewerten } from "./neues-ticket.js";
 
 // Beispielfragen zum Anklicken, nach Thema gruppiert. Nur Fragen, die mit den
 // lokalen Daten eine sinnvolle Antwort bekommen (auch im Demo-Modus geprüft).
@@ -20,6 +22,7 @@ const BEISPIELE_ALLGEMEIN = [
     "Woran erkenne ich eine Phishing-Mail?",
     "Was ist DNS?",
   ] },
+  { thema: "Ticket anlegen (du bestätigst)", fragen: ["Leg ein Ticket an: Bau, Outlook startet nicht mehr"] },
   { thema: "Datenschutz", fragen: ["Wo finde ich Zugangsdaten?"] },
 ];
 const BEISPIELE_TICKET = [
@@ -37,6 +40,7 @@ const FAEHIGKEITEN = [
   ["Ticketliste", "zählt und listet Tickets nach Priorität, Status, Kunde, Bearbeiter oder Stichwort. Das rechnet die Anwendung, nicht die KI."],
   ["IT-Fragen", "Begriffe und erste Prüfschritte aus dem lokalen Fachwissen, sonst antwortet das lokale Modell."],
   ["Im Ticket", "nächster Schritt, ähnliche gelöste Fälle desselben Kunden, Angaben aus der Kundendoku mit Quelle."],
+  ["Tickets anlegen", "„Leg ein Ticket an: …“ füllt Kunde, Betreff und Beschreibung als Entwurf. Gespeichert wird erst, wenn du ihn bestätigst."],
   ["Nicht möglich", "Zugangsdaten anzeigen, Live-Werte von Kundensystemen abrufen, Tickets ändern."],
 ];
 
@@ -58,6 +62,8 @@ const ANTWORTHERKUNFT = {
   rueckfrage: "Rückfrage zur Eingabe",
   kein_it_anliegen: "Einordnung vom lokalen Modell: kein IT-Anliegen",
   ticketliste: "Gezählt aus der Ticketliste, ohne KI",
+  ticketentwurf: "Entwurf vom lokalen Modell, gespeichert wird erst nach Bestätigung",
+  ticketentwurf_regeln: "Entwurf nach Regeln (Demo-Modus), gespeichert wird erst nach Bestätigung",
 };
 
 const verlaeufe = new Map();
@@ -154,6 +160,7 @@ function zeichne() {
       n.quellen?.length ? h("details", { class: "chat-quellen" },
         h("summary", {}, n.quellen.length === 1 ? "1 Quelle" : `${n.quellen.length} Quellen`),
         dokuQuellen(n.quellen, n.text)) : null,
+      n.entwurf ? entwurfKarte(n.entwurf) : null,
       n.info ? h("span", { class: "blase-info" }, n.vomModell ? kiMarke(n.info) : n.info) : null));
   }
   if (!verlauf.length || beispieleOffen) liste.append(beispiele());
@@ -208,9 +215,11 @@ async function fragen(text) {
   try {
     const r = id == null ? await api.frage(frage) : await api.frageTicket(id, frage, vorherigeFragen);
     nachricht.alsKontext = !["themenfremd", "unklarer_bezug"].includes(r.modus);
-    const info = ANTWORTHERKUNFT[r.modus] || "Herkunft nicht angegeben";
-    const vomModell = ["llama", "modellvorschlag", "modellrueckfrage", "kein_it_anliegen"].includes(r.modus);
-    verlauf.push({ rolle: "antwort", text: r.antwort, info, vomModell, quellen: r.quellen, filter: r.filter });
+    const herkunft = r.modus === "ticketentwurf" && r.entwurf_modus === "regeln" ? "ticketentwurf_regeln" : r.modus;
+    const info = ANTWORTHERKUNFT[herkunft] || "Herkunft nicht angegeben";
+    const vomModell = ["llama", "modellvorschlag", "modellrueckfrage", "kein_it_anliegen", "ticketentwurf"].includes(herkunft);
+    const entwurf = r.entwurf ? { ...r.entwurf, kunde: r.entwurf.kunde || "", zustand: "offen" } : null;
+    verlauf.push({ rolle: "antwort", text: r.antwort, info, vomModell, quellen: r.quellen, filter: r.filter, entwurf });
   } catch (e) {
     verlauf.push({ rolle: "fehler", text: `Fehler: ${e.message}` });
   } finally {
@@ -218,4 +227,68 @@ async function fragen(text) {
     wartend.delete(id);
     if (!panel.hidden && kontext?.id === id) zeichne();
   }
+}
+
+// --- Ticket anlegen aus einem Entwurf ------------------------------------------
+// Der Entwurf kommt vom Modell (bzw. im Demo-Modus aus Regeln). Gespeichert wird erst
+// mit „Ticket anlegen“, vorher kann alles geändert werden. Änderungen bleiben im Entwurf,
+// auch wenn der Verlauf neu gezeichnet wird.
+function entwurfKarte(e) {
+  if (e.zustand === "angelegt") {
+    return h("div", { class: "entwurf entwurf-fertig" },
+      h("span", {}, `✓ ${ticketNr(e.ticketId)} angelegt`),
+      h("a", { class: "knopf-chip", href: `#/ticket/${e.ticketId}` }, "Ticket öffnen"));
+  }
+  if (e.zustand === "verworfen") return h("div", { class: "entwurf entwurf-fertig gedimmt" }, "Entwurf verworfen");
+
+  const kunde = h("select", { required: true, "aria-label": "Kunde" },
+    h("option", { value: "", disabled: true, selected: !e.kunde }, "Kunde wählen"),
+    zustand.kunden.map((k) => h("option", { value: k.kunde, selected: k.kunde === e.kunde }, k.name)),
+    h("option", { value: "_ohne", selected: e.kunde === "_ohne" }, "Unbekannter Absender"));
+  const titel = h("input", { type: "text", required: true, maxlength: 200, value: e.titel, placeholder: "Kurze Zusammenfassung" });
+  const text = h("textarea", { required: true, rows: 4, maxlength: 5000, placeholder: "Was ist das Problem?" });
+  text.value = e.beschreibung;
+  const bewerten = h("input", { type: "checkbox", checked: e.bewerten !== false });
+  const anlegen = h("button", { class: "knopf knopf-ki", type: "submit" }, "✦ Ticket anlegen");
+  const verwerfen = h("button", { class: "knopf", type: "button" }, "Verwerfen");
+
+  kunde.addEventListener("change", () => { e.kunde = kunde.value; });
+  titel.addEventListener("input", () => { e.titel = titel.value; });
+  text.addEventListener("input", () => { e.beschreibung = text.value; });
+  bewerten.addEventListener("change", () => { e.bewerten = bewerten.checked; });
+  verwerfen.addEventListener("click", () => {
+    e.zustand = "verworfen";
+    zeichne();
+  });
+
+  const formular = h("form", { class: "formular entwurf", "aria-label": "Entwurf für ein neues Ticket" },
+    h("p", { class: "entwurf-titel" }, kiMarke("Entwurf"), " Neues Ticket"),
+    h("label", {}, "Kunde", kunde),
+    h("label", {}, "Betreff", titel),
+    h("label", {}, "Beschreibung", text),
+    h("label", { class: "inline" }, bewerten, " ", h("span", { class: "ki-marke" }, "✦ KI-Bewertung"), " danach starten"),
+    h("div", { class: "knopfreihe" }, anlegen, verwerfen));
+
+  formular.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (!formular.reportValidity()) return;
+    anlegen.disabled = verwerfen.disabled = true;
+    anlegen.textContent = "Lege an …";
+    try {
+      const t = await anlegenUndBewerten({
+        kunde: kunde.value === "_ohne" ? null : kunde.value,
+        titel: titel.value.trim(),
+        beschreibung: text.value.trim(),
+      }, { bewerten: bewerten.checked, fortschritt: (stand) => { anlegen.textContent = stand; } });
+      Object.assign(e, { zustand: "angelegt", ticketId: t.id });
+      neuZeichnen(); // Ticketliste und Übersicht zeigen das neue Ticket gleich
+      meldung(spamOffen(t) ? `Ticket ${ticketNr(t.id)} liegt unter Spam / Werbung.` : `Ticket ${ticketNr(t.id)} angelegt`, "erfolg");
+      if (!panel.hidden) zeichne();
+    } catch (fehler) {
+      meldung(fehler.message, "fehler");
+      anlegen.disabled = verwerfen.disabled = false;
+      anlegen.textContent = "✦ Ticket anlegen";
+    }
+  });
+  return formular;
 }
