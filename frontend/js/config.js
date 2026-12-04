@@ -52,5 +52,7 @@ export const RAG_SCHWELLE = 0.75;
 // --- Sonstiges ------------------------------------------------------------
 // Wie oft der KI-Status oben rechts aktualisiert wird
 export const STATUS_ABFRAGE_MS = 30000;
+// Wie oft nach neuen Tickets geschaut wird (Randleuchten und Ton, siehe signal.js)
+export const NEUE_TICKETS_ABFRAGE_MS = 10000;
 // Maximale Länge einer Frage an /api/ki/frage (Grenze im Backend)
 export const MAX_FRAGE = 2000;

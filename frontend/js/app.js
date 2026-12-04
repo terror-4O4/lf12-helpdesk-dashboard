@@ -2,11 +2,12 @@
 // Die einzelnen Ansichten liegen in js/ansichten/.
 
 import { api } from "./api.js";
-import { STATUS_ABFRAGE_MS } from "./config.js";
+import { NEUE_TICKETS_ABFRAGE_MS, STATUS_ABFRAGE_MS } from "./config.js";
 import { h, istDemoZeit, istImSpamfilter, jetzt, formatZeit, leeren, spamOffen } from "./hilfen.js";
 import {
-  anzeigeName, ladeDaten, meldung, mitarbeiterListe, mitarbeiterSetzen, setzeZeichner, zustand,
+  anzeigeName, ladeDaten, meldung, mitarbeiterListe, mitarbeiterSetzen, setzeNeuMelder, setzeZeichner, zustand,
 } from "./zustand.js";
+import { initSignal, neueTicketsMelden } from "./signal.js";
 import { zeigeUebersicht } from "./ansichten/uebersicht.js";
 import { zeigeTickets } from "./ansichten/tickets.js";
 import { zeigeTicket } from "./ansichten/ticket.js";
@@ -214,11 +215,21 @@ function start() {
     document.getElementById("inhalt").focus({ preventScroll: true });
   });
 
+  // Neue Tickets: Randleuchten, Ton, Meldung. Spam im Filter löst nichts aus.
+  initSignal();
+  setzeNeuMelder((neu) => {
+    neueTicketsMelden(neu.filter((t) => !istImSpamfilter(t)));
+    // In der Ticketliste die neuen Karten gleich zeigen, wenn niemand gerade tippt
+    if (leseAdresse().name === "tickets" && !document.hidden && !document.activeElement?.closest("#inhalt input, #inhalt select")
+      && !document.querySelector("dialog[open]")) zeichnen({ neuLaden: false });
+  });
+
   pruefeKiStatus();
+  setInterval(pruefeKiStatus, STATUS_ABFRAGE_MS);
   setInterval(() => {
-    pruefeKiStatus();
-    zeichnen({ imHintergrund: true });
-  }, STATUS_ABFRAGE_MS);
+    if (document.hidden) ladeDaten().catch(() => {});
+    else zeichnen({ imHintergrund: true });
+  }, NEUE_TICKETS_ABFRAGE_MS);
   zeichnen();
 }
 
