@@ -93,7 +93,10 @@ export function initAssistent() {
   eingabe.addEventListener("keydown", (ev) => {
     if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) {
       ev.preventDefault();
-      fragen(eingabe.value);
+      // Leeres Eingabefeld und ein offener Entwurf: Enter legt das Ticket an
+      const entwurf = !eingabe.value.trim() && offenerEntwurf();
+      if (entwurf) entwurf.requestSubmit();
+      else fragen(eingabe.value);
     }
   });
 
@@ -148,7 +151,9 @@ function zeichne() {
   const id = kontext?.id;
   const verlauf = verlaeufe.get(id) || [];
   senden.disabled = wartend.has(id);
-  eingabe.placeholder = kontext ? "Frage zu diesem Ticket …" : "Allgemeine IT-Frage stellen …";
+  const entwurfOffen = verlauf.some((n) => n.entwurf?.zustand === "offen");
+  eingabe.placeholder = entwurfOffen ? "Enter legt das Ticket an. Oder neue Frage stellen …"
+    : kontext ? "Frage zu diesem Ticket …" : "Allgemeine IT-Frage stellen …";
   kontextZeile.textContent = kontext ? `${ticketNr(id)} ${kontext.titel}` : "Allgemeine IT-Hilfe";
 
   liste.replaceChildren();
@@ -229,6 +234,11 @@ async function fragen(text) {
   }
 }
 
+// Formular des jüngsten noch offenen Entwurfs im sichtbaren Verlauf
+function offenerEntwurf() {
+  return [...liste.querySelectorAll("form.entwurf")].pop() || null;
+}
+
 // --- Ticket anlegen aus einem Entwurf ------------------------------------------
 // Der Entwurf kommt vom Modell (bzw. im Demo-Modus aus Regeln). Gespeichert wird erst
 // mit „Ticket anlegen“, vorher kann alles geändert werden. Änderungen bleiben im Entwurf,
@@ -256,6 +266,13 @@ function entwurfKarte(e) {
   titel.addEventListener("input", () => { e.titel = titel.value; });
   text.addEventListener("input", () => { e.beschreibung = text.value; });
   bewerten.addEventListener("change", () => { e.bewerten = bewerten.checked; });
+  // In der Beschreibung macht Enter eine neue Zeile, Strg/⌘+Enter legt an
+  text.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey)) {
+      ev.preventDefault();
+      text.form.requestSubmit();
+    }
+  });
   verwerfen.addEventListener("click", () => {
     e.zustand = "verworfen";
     zeichne();
@@ -267,7 +284,8 @@ function entwurfKarte(e) {
     h("label", {}, "Betreff", titel),
     h("label", {}, "Beschreibung", text),
     h("label", { class: "inline" }, bewerten, " ", h("span", { class: "ki-marke" }, "✦ KI-Bewertung"), " danach starten"),
-    h("div", { class: "knopfreihe" }, anlegen, verwerfen));
+    h("div", { class: "knopfreihe" }, anlegen, verwerfen),
+    h("p", { class: "feld-hinweis" }, "Enter im leeren Eingabefeld unten legt an, ebenso Strg/⌘+Enter in der Beschreibung."));
 
   formular.addEventListener("submit", async (ev) => {
     ev.preventDefault();
