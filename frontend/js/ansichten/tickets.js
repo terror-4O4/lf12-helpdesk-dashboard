@@ -147,7 +147,7 @@ export function ticketBoard(tickets, { status = "offen", bezugszeit = jetzt() } 
   const spalten = status === "alle" ? BOARD_SPALTEN
     : status === "offen" ? BOARD_SPALTEN.filter((s) => s !== "geschlossen")
       : BOARD_SPALTEN.filter((s) => s === status);
-  return h("div", { class: "board" },
+  return h("div", { class: "board", onpointermove: karteKippen, onpointerout: karteGerade },
     spalten.map((s) => {
       const karten = tickets.filter((t) => t.status === s);
       return h("section", { class: `board-spalte board-status-${s}`, "aria-label": `${STATUS[s]}, ${karten.length} Tickets` },
@@ -157,9 +157,34 @@ export function ticketBoard(tickets, { status = "offen", bezugszeit = jetzt() } 
     }));
 }
 
+// Hover-Effekt: Karte kippt leicht zur Maus, der Lichtkegel folgt ihr.
+// Nur mit Maus und nur, wenn das System Bewegung nicht reduzieren will.
+const bewegungReduziert = () => globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+function karteKippen(e) {
+  if (e.pointerType !== "mouse" || bewegungReduziert()) return;
+  const karte = e.target.closest?.(".board-karte");
+  if (!karte) return;
+  const r = karte.getBoundingClientRect();
+  const x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+  const y = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1);
+  karte.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+  karte.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+  karte.style.setProperty("--rx", `${((0.5 - y) * 9).toFixed(2)}deg`);
+  karte.style.setProperty("--ry", `${((x - 0.5) * 11).toFixed(2)}deg`);
+}
+
+function karteGerade(e) {
+  const karte = e.target.closest?.(".board-karte");
+  if (!karte || karte.contains(e.relatedTarget)) return;
+  karte.style.removeProperty("--rx");
+  karte.style.removeProperty("--ry");
+}
+
 function boardKarte(t, bezugszeit) {
   const spam = istImSpamfilter(t);
-  return h("a", { href: `#/ticket/${t.id}`, class: `board-karte${spam ? " zeile-spam" : ""}`, title: t.titel },
+  const prio = spam ? "spam" : t.prioritaet || "leer";
+  return h("a", { href: `#/ticket/${t.id}`, class: `board-karte board-prio-${prio}${spam ? " zeile-spam" : ""}`, title: t.titel },
     h("span", { class: "board-karte-kopf" },
       h("span", { class: "betreff-nr" }, ticketNr(t.id)),
       spam ? spamBadge(t) : ticketPrioBadge(t)),
