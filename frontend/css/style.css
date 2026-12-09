@@ -138,6 +138,16 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--flaeche-2);
 [hidden] { display: none !important; }
 ::selection { background: color-mix(in srgb, var(--akzent) 25%, transparent); }
 
+/* Symbole als CSS-Maske in Textfarbe (statt Emoji). Daten-URL ist durch die CSP (img-src data:) erlaubt */
+.symbol {
+  display: inline-block; flex: none; width: 1em; height: 1em; margin-right: 0.35em; vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: var(--symbol) center / contain no-repeat; mask: var(--symbol) center / contain no-repeat;
+}
+.symbol-schloss {
+  --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+}
+
 .nur-sr, .sprung:not(:focus) {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }

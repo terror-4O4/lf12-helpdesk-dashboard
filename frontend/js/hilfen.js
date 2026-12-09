@@ -249,6 +249,17 @@ export function stapelBalken(teile, beschriftung) {
       stil(h("span", { class: `stapel-teil ${t.klasse}`, title: `${t.titel}: ${t.wert}` }), { flexGrow: String(t.wert / summe) })));
 }
 
+// Zahl hinter einem Titel oder Filter: sichtbar als Plakette, für Screenreader mit Trenner,
+// damit "Handlungsbedarf, 25" vorgelesen wird statt "Handlungsbedarf25"
+export function zahlMarke(zahl, klasse = "karte-zahl") {
+  return [h("span", { class: "nur-sr" }, ", "), h("span", { class: klasse }, String(zahl))];
+}
+
+// Schloss für Datenschutz-Hinweise. CSS-Maske in currentColor statt Emoji, passt so zu jedem Theme
+export function schlossSymbol() {
+  return h("span", { class: "symbol symbol-schloss", "aria-hidden": "true" });
+}
+
 // Einheitliche Kennzeichnung für alles, was von der KI stammt
 export function kiMarke(text = "KI") {
   return h("span", { class: "ki-marke" }, "✦ ", text);

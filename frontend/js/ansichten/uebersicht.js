@@ -8,7 +8,7 @@ import { api } from "../api.js";
 import { PRIORITAET, STATUS } from "../config.js";
 import {
   alter, fuege, h, hatHandlungsbedarf, istOffen, istImSpamfilter, jetzt, kiMarke, nachDringlichkeit, sla,
-  slaAmpel, spamOffen, stapelBalken, stil, ticketNr, ticketPrioBadge,
+  slaAmpel, spamOffen, stapelBalken, stil, ticketNr, ticketPrioBadge, zahlMarke,
 } from "../hilfen.js";
 import {
   anzeigeName, kundeName, meldung, mitarbeiterListe, neuZeichnen, ticketErsetzen, zustand,
@@ -36,8 +36,7 @@ export function zeigeUebersicht(ziel) {
     h("div", { class: `raster-uebersicht${rechtsLeer ? " rechts-kompakt" : ""}` },
       h("section", { class: "karte karte-haupt bereich-queue", "aria-labelledby": "t-handlung" },
         h("div", { class: "karte-kopf" },
-          h("h2", { id: "t-handlung" }, "Handlungsbedarf",
-            h("span", { class: "karte-zahl" }, String(handlungsbedarf.length))),
+          h("h2", { id: "t-handlung" }, "Handlungsbedarf", zahlMarke(handlungsbedarf.length)),
           h("span", { class: "hinweis" }, "Neu und Antwort erhalten, dringendste zuerst")),
         handlungsbedarf.length
           ? ticketTabelle(handlungsbedarf, { kompakt: true, bezugszeit })
@@ -63,8 +62,12 @@ function lage(alle, offen, handlungsbedarf, loesbar, unbewertet, bezugszeit) {
     spam ? [link("#/spam", spam === 1 ? "1 Spamverdacht" : `${spam} Spamverdachte`),
       spam === 1 ? " wartet auf deine Entscheidung." : " warten auf deine Entscheidung."] : null);
 
+  // Fester Name für Screenreader: die sichtbare Zahl zählt beim Öffnen hoch (app.js)
+  const leitzahlName = ueberSla
+    ? `${ueberSla} ${ueberSla === 1 ? "Ticket" : "Tickets"} über der Reaktionszeit (SLA), Liste öffnen`
+    : "Alle Tickets in der Reaktionszeit (SLA), Liste öffnen";
   return h("section", { class: "lage", "aria-label": "Lage" },
-    h("a", { class: `lage-leitzahl${ueberSla ? " ist-rot" : ""}`, href: "#/tickets?sla=rot" },
+    h("a", { class: `lage-leitzahl${ueberSla ? " ist-rot" : ""}`, href: "#/tickets?sla=rot", "aria-label": leitzahlName },
       h("span", { class: "lage-zahl" }, String(ueberSla)),
       h("span", { class: "lage-zahl-text" }, ueberSla ? "über der Reaktionszeit (SLA)" : "Alle Tickets in der Reaktionszeit")),
     h("div", { class: "lage-mitte" },
@@ -79,7 +82,7 @@ function schnellLoesbar(liste) {
     class: `karte karte-ki bereich-loesbar${liste.length ? "" : " ist-leer"}`, "aria-labelledby": "t-loesbar",
   },
     h("div", { class: "karte-kopf" },
-      h("h2", { id: "t-loesbar" }, kiMarke("Schnell lösbar"), h("span", { class: "karte-zahl" }, String(liste.length))),
+      h("h2", { id: "t-loesbar" }, kiMarke("Schnell lösbar"), zahlMarke(liste.length)),
       h("span", { class: "hinweis" }, "Lösung aus einem gelösten Fall")));
   if (!liste.length) {
     karte.append(h("p", { class: "leer" },

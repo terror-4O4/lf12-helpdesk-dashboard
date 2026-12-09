@@ -5,7 +5,7 @@ import { api } from "../api.js";
 import { MAX_FRAGE, PRIORITAET, RAG_SCHWELLE, STATUS } from "../config.js";
 import {
   aehnlichkeitsBalken, alter, dauer, dokuQuellen, formatZeit, fuege, h, istImSpamfilter, jetzt, kiMarke, leeren, markdown, prioBadge, slaAmpel,
-  spamBadge, statusBadge, ticketNr, ticketPrioBadge, wartezeit,
+  schlossSymbol, spamBadge, statusBadge, ticketNr, ticketPrioBadge, wartezeit,
 } from "../hilfen.js";
 import {
   anzeigeName, kundeName, meldung, mitarbeiterListe, neuZeichnen, ticketErsetzen, zustand,
@@ -120,7 +120,7 @@ function datenschutzKarte(t) {
   const d = t.datenschutz;
   if (!d || (!d.beleidigend && !d.personenbezogen?.length)) return null;
   return h("section", { class: "karte karte-datenschutz", "aria-labelledby": "t-datenschutz" },
-    h("div", { class: "karte-kopf" }, h("h3", { id: "t-datenschutz" }, "🔒 Datenschutz")),
+    h("div", { class: "karte-kopf" }, h("h3", { id: "t-datenschutz" }, schlossSymbol(), "Datenschutz")),
     h("ul", { class: "datenschutz-liste" },
       d.beleidigend ? h("li", {}, h("strong", {}, "Beleidigende Formulierungen. "),
         "Sachlich bleiben, nichts davon zitieren oder in Lösungsweg und Doku übernehmen. Bei Bedarf an die Teamleitung.") : null,
@@ -272,7 +272,7 @@ function bearbeiten(t) {
     pruefhinweis.hidden = false;
     abschlussZeigen(pruefhinweis);
     pruefhinweis.replaceChildren(
-      h("p", {}, h("strong", {}, "🔒 Bitte prüfen: "),
+      h("p", {}, h("strong", {}, schlossSymbol(), "Bitte prüfen: "),
         [arten.length ? `personenbezogene Daten (${arten.join(", ")})` : null, beleidigend ? "beleidigende Formulierungen" : null]
           .filter(Boolean).join(" und "),
         " im Lösungsweg. Der Text wird beim Schließen für ähnliche Fälle wiederverwendet."),
@@ -494,7 +494,7 @@ function kundeKarte(t) {
       h("dt", {}, "Name"), h("dd", {}, kunde.name),
       h("dt", {}, "Ort"), h("dd", {}, kunde.ort),
       h("dt", {}, "Ansprechpartner"), h("dd", {}, kunde.ansprechpartner)),
-    h("p", { class: "klein gedimmt" }, "🔒 Zugangsdaten stehen nie in der Doku, nur der Verweis auf den Passwortmanager."),
+    h("p", { class: "klein gedimmt" }, schlossSymbol(), "Zugangsdaten stehen nie in der Doku, nur der Verweis auf den Passwortmanager."),
     h("div", { class: "knopfreihe" }, knopf,
       h("button", { class: "knopf knopf-ki", type: "button",
         onclick: () => oeffneAssistent(t, "Welche Angaben zur Kundenumgebung helfen mir bei diesem Ticket? Was prüfe ich zuerst?"),

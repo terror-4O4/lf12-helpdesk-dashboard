@@ -227,7 +227,8 @@ test("das Board ordnet Tickets nach Status, zeigt leere Spalten und verlinkt jed
   const kopf = (spalte) => spalte.children[0].children.map((el) => el.textContent);
   assert.deepEqual(spalten.map((s) => kopf(s)[0]),
     ["Neu", "Antwort erhalten", "In Bearbeitung", "Warten auf Kunde", "Geparkt"]);
-  assert.deepEqual(spalten.map((s) => kopf(s)[1]), ["2", "0", "1", "0", "0"]);
+  assert.deepEqual(spalten.map((s) => kopf(s).at(-1)), ["2", "0", "1", "0", "0"]); // Zahl steht hinter einem Trenner für Screenreader
+  assert.equal(spalten[0].children[0].textContent, "Neu, 2");
   const karten = spalten[0].children[1].children;
   assert.deepEqual(karten.map((k) => k.attributes.href), ["#/ticket/1", "#/ticket/3"]);
   assert.match(karten[0].textContent, /#1.*Beispielticket.*nicht zugewiesen/);

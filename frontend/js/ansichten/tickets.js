@@ -6,7 +6,7 @@
 import { PRIORITAET, STATUS } from "../config.js";
 import {
   dauer, h, istOffen, istImSpamfilter, jetzt, nachDringlichkeit, prioRang, sla, slaAmpel, slaSchiene,
-  spamBadge, statusBadge, ticketNr, ticketPrioBadge, wartezeit, zeit,
+  spamBadge, statusBadge, ticketNr, ticketPrioBadge, wartezeit, zahlMarke, zeit,
 } from "../hilfen.js";
 import { anzeigeName, istFrischNeu, kundeName, lokalLesen, lokalSchreiben, mitarbeiterListe, zustand } from "../zustand.js";
 
@@ -99,7 +99,7 @@ export function zeigeTickets(ziel, { abfrage }) {
       return h("button", {
         class: `chip ${c.art || ""}${aktiv ? " aktiv" : ""}`, "aria-pressed": aktiv ? "true" : "false",
         onclick: () => setze({ [c.name]: aktiv ? "" : c.wert }),
-      }, c.text, h("span", { class: "chip-zahl" }, String(basis.filter((t) => c.passt(t, bezugszeit)).length)));
+      }, c.text, zahlMarke(basis.filter((t) => c.passt(t, bezugszeit)).length, "chip-zahl"));
     }));
 
   const vergleich = SPALTEN[filter.sortierung].fn;
@@ -151,7 +151,7 @@ export function ticketBoard(tickets, { status = "offen", bezugszeit = jetzt() } 
     spalten.map((s) => {
       const karten = tickets.filter((t) => t.status === s);
       return h("section", { class: `board-spalte board-status-${s}`, "aria-label": `${STATUS[s]}, ${karten.length} Tickets` },
-        h("h3", { class: "board-kopf" }, statusBadge(s), h("span", { class: "chip-zahl" }, String(karten.length))),
+        h("h3", { class: "board-kopf" }, statusBadge(s), zahlMarke(karten.length, "chip-zahl")),
         h("div", { class: "board-karten" },
           karten.length ? karten.map((t) => boardKarte(t, bezugszeit)) : h("p", { class: "board-leer" }, "Keine Tickets")));
     }));
