@@ -144,10 +144,14 @@ async function systemErlauben() {
 }
 
 export function initSignal() {
-  // Browser spielen Töne erst nach der ersten Bedienung ab
-  const freischalten = () => audioKontext();
-  addEventListener("pointerdown", freischalten, { once: true });
-  addEventListener("keydown", freischalten, { once: true });
+  // Browser spielen Töne erst nach einer Bedienung ab. Safari zählt nicht jedes
+  // Ereignis als Bedienung, deshalb bei mehreren freischalten, bis der Ton läuft.
+  const BEDIENUNG = ["pointerup", "click", "keydown", "touchend"];
+  const freischalten = () => {
+    const ctx = audioKontext();
+    if (ctx?.state === "running") for (const art of BEDIENUNG) removeEventListener(art, freischalten, true);
+  };
+  for (const art of BEDIENUNG) addEventListener(art, freischalten, true);
 
   const rand = h("input", { type: "checkbox", checked: einstellungen.rand });
   rand.addEventListener("change", () => speichern({ rand: rand.checked }));
