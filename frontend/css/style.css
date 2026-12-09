@@ -25,6 +25,7 @@
   --akzent: #2350c8;
   --akzent-hell: #e6ecfb;
   --akzent-text: #ffffff;
+  --akzent-flaeche: var(--akzent);
 
   /* Konsolenleiste (in beiden Modi dunkel) */
   --leiste: #13202c;
@@ -47,6 +48,8 @@
   --ki: #6b4fd8;
   --ki-hg: #f3f0ff;
   --ki-rand: #dcd3fb;
+  --ki-kraeftig: var(--ki);
+  --auf-kraeftig: #171a24;
 
   /* Maße */
   --leiste-breite: 15.5rem;
@@ -210,10 +213,10 @@ body.assistent-offen .rahmen { margin-right: var(--assistent-breite); }
 .seitenleiste .knopf-ki {
   justify-content: flex-start; gap: 0.625rem; text-align: left;
   padding: 0.625rem 0.75rem;
-  background: color-mix(in srgb, #a993ff 16%, transparent); color: #d9cfff;
-  border-color: color-mix(in srgb, #a993ff 32%, transparent);
+  background: color-mix(in srgb, var(--ki-kraeftig) 16%, transparent); color: var(--ki-kraeftig);
+  border-color: color-mix(in srgb, var(--ki-kraeftig) 32%, transparent);
 }
-.seitenleiste .knopf-ki:hover:not(:disabled) { background: color-mix(in srgb, #a993ff 26%, transparent); color: #fff; }
+.seitenleiste .knopf-ki:hover:not(:disabled) { background: color-mix(in srgb, var(--ki-kraeftig) 26%, transparent); color: #fff; }
 .lokal {
   display: grid; grid-template-columns: auto 1fr; gap: 0.125rem 0.5rem; align-items: center;
   padding: 0.625rem 0.75rem 0.25rem; border-top: 1px solid var(--leiste-2);
@@ -840,8 +843,8 @@ textarea { resize: vertical; width: 100%; line-height: 1.5; }
 .knopf:active:not(:disabled) { transform: scale(0.97); }
 .knopf:disabled { opacity: 0.55; cursor: progress; }
 .knopf.voll { width: 100%; }
-.knopf-haupt { background: var(--akzent); color: var(--akzent-text); border-color: transparent; box-shadow: 0 1px 2px rgb(19 32 44 / 18%); }
-.knopf-haupt:hover:not(:disabled) { background: color-mix(in srgb, var(--akzent) 86%, #000); border-color: transparent; }
+.knopf-haupt { background: var(--akzent-flaeche); color: var(--akzent-text); border-color: transparent; box-shadow: 0 1px 2px rgb(19 32 44 / 18%); }
+.knopf-haupt:hover:not(:disabled) { background: color-mix(in srgb, var(--akzent-flaeche) 86%, #000); border-color: transparent; }
 .knopf-ki { background: var(--ki-hg); color: var(--ki); border-color: var(--ki-rand); }
 .knopf-ki:hover:not(:disabled) { background: color-mix(in srgb, var(--ki-hg) 78%, var(--ki)); border-color: var(--ki); }
 .knopf-gefahr { color: var(--rot); border-color: color-mix(in srgb, var(--rot) 40%, transparent); }
@@ -1028,7 +1031,7 @@ details[open] > summary::before { transform: rotate(45deg); }
 }
 @keyframes meldung-rein { from { opacity: 0; transform: translateY(0.75rem) scale(0.98); } }
 .meldung-fehler { background: var(--rot); color: #fff; }
-.meldung-erfolg::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #34c27a; flex: none; }
+.meldung-erfolg::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--gruen); flex: none; }
 .meldung-link { color: inherit; font-weight: 600; }
 .meldung-zu { margin-left: auto; background: none; border: none; color: inherit; font-size: 1.125rem; cursor: pointer; opacity: 0.75; padding: 0.1rem 0.4rem; border-radius: 0.3rem; }
 .meldung-zu:hover { opacity: 1; background: rgb(255 255 255 / 12%); }
@@ -1181,4 +1184,47 @@ details.signal > summary.signal-knopf::before { content: none; }
   .ticketliste .tabelle-huelle { margin: 0 -1rem -1rem; padding: 0 1rem; }
   .meldungen { width: calc(100vw - 1.5rem); }
   .meldung { min-width: 0; }
+}
+
+/* --- Farbschema wählen (Kopfzeile) ---------------------------------------------- */
+.theme-wahl { position: relative; }
+.theme-knopf { width: 2.25rem; height: 2.25rem; padding: 0; justify-content: center; border-radius: 50%; }
+.theme-knopf .muster { width: 1.25rem; height: 1.25rem; border-radius: 50%; border: none; }
+.theme-feld {
+  position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 30; width: 18rem;
+  display: grid; gap: 0.875rem; padding: 1rem; border-radius: var(--radius-gross);
+  background: var(--flaeche); border: 1px solid var(--rand); box-shadow: var(--schatten-3);
+}
+.theme-feld h2 { font-size: 0.9375rem; }
+.theme-paletten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.theme-palette {
+  display: grid; gap: 0.375rem; justify-items: center; padding: 0.5rem 0.25rem; font: inherit; font-size: 0.8125rem;
+  color: var(--text-2); background: transparent; border: 1px solid transparent; border-radius: var(--radius); cursor: pointer;
+}
+.theme-palette:hover { background: var(--flaeche-2); }
+.theme-palette[aria-checked="true"] { border-color: var(--akzent); color: var(--text); font-weight: 600; }
+.muster { display: flex; width: 3.25rem; height: 2.25rem; border-radius: var(--radius-klein); overflow: hidden; border: 1px solid var(--rand); }
+.muster span { flex: 1; }
+.muster-kohle span:nth-child(1) { background: #21232E; }
+.muster-kohle span:nth-child(2) { background: #105BFF; }
+.muster-kohle span:nth-child(3) { background: #FE8500; }
+.muster-galaxie span:nth-child(1) { background: #F0F0F0; }
+.muster-galaxie span:nth-child(2) { background: #573EFF; }
+.muster-galaxie span:nth-child(3) { background: #FF6AD3; }
+.muster-aqua span:nth-child(1) { background: #171F44; }
+.muster-aqua span:nth-child(2) { background: #74FFED; }
+.muster-aqua span:nth-child(3) { background: #FE81D1; }
+.theme-modi { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rand-stark); border-radius: var(--radius); overflow: hidden; }
+.theme-modi button { font: inherit; font-size: 0.8125rem; padding: 0.4rem 0.25rem; border: none; background: transparent; color: var(--text-2); cursor: pointer; }
+.theme-modi button + button { border-left: 1px solid var(--rand-stark); }
+.theme-modi button[aria-checked="true"] { background: var(--akzent-flaeche); color: var(--akzent-text); font-weight: 600; }
+.theme-feld .klein { margin: 0; }
+
+/* Theme-Wechsel: das neue Theme breitet sich vom Knopf aus (theme.js), ohne Überblendung */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Handy: Farbschema-Feld über die ganze Breite unter der Kopfzeile */
+@media (max-width: 520px) {
+  .kopf { position: relative; }
+  .theme-wahl { position: static; }
+  .theme-feld { top: calc(100% + 0.25rem); left: 0.75rem; right: 0.75rem; width: auto; }
 }

@@ -40,6 +40,22 @@ Der Spam-Zähler zählt offene Vorschläge, über die der Support noch entscheid
 - Ähnliche Fälle im Ticket erscheinen mit Ähnlichkeitsbalken. Der Strich markiert die Schwelle (`RAG_SCHWELLE` in `js/config.js`, nur Anzeige, gleicher Wert wie in der `.env`). Fälle, die die KI für den Vorschlag verwendet hat, tragen „✦ verwendet“
 - Hell- und Dunkelmodus folgen der Systemeinstellung
 
+### Farbschemata (6 Themes)
+
+Drei Paletten, jede hell und dunkel, wählbar über den runden Knopf in der Kopfzeile (Palette plus Hell, Dunkel oder Automatisch). Die Auswahl bleibt im Browser (`lf12.theme`); für Demo und Screenshots geht auch die Adresse `?farbe=aqua&modus=dunkel`.
+
+| Palette | Grundfarbe | Akzent | KI (✦) |
+|---|---|---|---|
+| Kohle | Kohleschwarz #21232E | Königsblau #105BFF | Mandarinenorange #FE8500 |
+| Galaxie | Marshmallowweiß #F0F0F0 | Galaxieviolett #573EFF | Kaugummirosa #FF6AD3 |
+| Aqua | Mitternachtsblau #171F44 | Aquajade #74FFED | Babyrosa #FE81D1 |
+
+- Regel: Die dritte Farbe jeder Palette gehört der KI. So bleibt in jedem Theme sichtbar, was ein Vorschlag des Modells ist.
+- Werte in `css/themes.css`, Quelle ist das Design System „Helpdesk Leitstand“. `js/theme-start.js` setzt das Theme schon im `<head>` (kein Aufblitzen), `js/theme.js` baut die Auswahl.
+- Wechsel per View Transition: das neue Theme breitet sich vom Knopf aus; bei „Bewegung reduzieren“ sofort.
+- `tests/test_themes.py` prüft, dass alle 6 Themes dieselben Tokens haben und Text überall mindestens 4,5:1 Kontrast hat.
+- Signalfarben (SLA, Priorität) bedeuten in allen Themes dasselbe. In Kohle ist „hoch“ bernsteinfarben, damit es nicht mit der KI-Farbe Mandarine verwechselt wird.
+
 ### Bildschirmgrößen
 
 Alle Maße sind in `rem`, die Grundschrift wächst mit der Fensterbreite (ca. 13 px bei 1280 px, 14 px auf dem MacBook Air, 15 px bei Full HD, 16 px ab 2560 px). Übersicht und Ticketliste füllen auf Laptops und größer genau das Fenster; lange Listen scrollen in ihrer Karte, Spaltenköpfe bleiben stehen.

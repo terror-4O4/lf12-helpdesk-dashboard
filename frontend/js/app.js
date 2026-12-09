@@ -15,6 +15,7 @@ import { zeigeSpam } from "./ansichten/spam.js";
 import { oeffneNeuesTicket } from "./ansichten/neues-ticket.js";
 import { aktualisiereAssistent, initAssistent } from "./ansichten/assistent.js";
 import { initTodos, oeffneTodos, zeichneTodos } from "./ansichten/todos.js";
+import { initTheme } from "./theme.js";
 
 const ANSICHTEN = {
   uebersicht: { titel: "Übersicht", zeige: zeigeUebersicht },
@@ -207,6 +208,7 @@ function start() {
     el.hidden = false;
   }
 
+  initTheme();
   initAssistent();
   initTodos();
   synchronisiereAssistent();
