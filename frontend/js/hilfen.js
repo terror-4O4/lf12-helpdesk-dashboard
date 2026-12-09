@@ -10,8 +10,13 @@ import {
 
 // --- Elemente bauen -------------------------------------------------------
 // h("button", { class: "knopf", onclick: fn }, "Text", kindElement)
+// Eingabefelder merken sich keine früheren Eingaben (keine Vorschlagsliste des Browsers).
+// Tickettexte können personenbezogene Daten enthalten, die sonst im Browser liegen bleiben.
+const OHNE_AUTOFILL = new Set(["form", "input", "textarea"]);
+
 export function h(tag, attribute = {}, ...kinder) {
   const el = document.createElement(tag);
+  if (OHNE_AUTOFILL.has(tag) && !(attribute && "autocomplete" in attribute)) el.setAttribute("autocomplete", "off");
   for (const [name, wert] of Object.entries(attribute || {})) {
     if (wert === null || wert === undefined || wert === false) continue;
     if (name.startsWith("on") && typeof wert === "function") {
@@ -169,6 +174,10 @@ export function statusBadge(status) {
 }
 
 export function ticketPrioBadge(t) {
+  if (!t.prioritaet && t.ki_bewertung_laeuft) {
+    return h("span", { class: "badge prio-leer prio-laeuft", title: "Die KI bewertet das Ticket gerade automatisch" },
+      "✦ wird bewertet");
+  }
   const quelle = t.prioritaet_quelle === "ki" && t.ki?.modus === "mock" ? "mock" : t.prioritaet_quelle;
   return prioBadge(t.prioritaet, quelle);
 }

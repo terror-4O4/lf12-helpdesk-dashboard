@@ -2,7 +2,7 @@
 
 import { api } from "../api.js";
 import { STATUS } from "../config.js";
-import { alter, h, istImSpamfilter, spamBadge, spamOffen, ticketNr } from "../hilfen.js";
+import { alter, h, istImSpamfilter, kiMarke, spamBadge, spamOffen, ticketNr } from "../hilfen.js";
 import { kundeName, meldung, neuZeichnen, ticketErsetzen, zustand } from "../zustand.js";
 
 export function zeigeSpam(ziel) {
@@ -30,14 +30,22 @@ export function zeigeSpam(ziel) {
   }
 }
 
+// Aufbau jeder Karte von oben nach unten: Einschätzung, Absender und Betreff,
+// die Nachricht, die Begründung der KI, unten die Entscheidung des Supports.
 function spamKarte(t) {
+  const grund = t.ki?.begruendung || t.regelhinweise?.[0];
   return h("article", { class: "karte spam-karte" },
-    h("div", { class: "karte-kopf" },
-      h("h3", {}, h("a", { href: `#/ticket/${t.id}` }, ticketNr(t.id), " ", t.titel)),
-      h("span", { class: "hinweis" }, `${kundeName(t.kunde)} · ${alter(t.erstellt_am)}`)),
-    h("p", { class: "nachricht vorschau" }, t.beschreibung),
-    spamBadge(t),
-    h("p", { class: "begruendung" }, t.ki.begruendung || "Keine Begründung hinterlegt."),
+    h("div", { class: "spam-kopf" },
+      spamBadge(t),
+      h("span", { class: "hinweis" }, alter(t.erstellt_am))),
+    h("h3", { class: "spam-titel" }, h("a", { href: `#/ticket/${t.id}` }, h("span", { class: "nr" }, ticketNr(t.id)), " ", t.titel)),
+    h("p", { class: "spam-absender" }, "Absender: ", h("strong", {}, kundeName(t.kunde))),
+    h("div", { class: "spam-abschnitt" },
+      h("h4", {}, "Nachricht"),
+      h("div", { class: "spam-zitat" }, h("p", { class: "nachricht vorschau" }, t.beschreibung))),
+    h("div", { class: "spam-abschnitt spam-grund" },
+      h("h4", {}, kiMarke("Warum Verdacht?")),
+      h("p", {}, grund || "Die KI hat keine Begründung geliefert. Nachricht selbst prüfen.")),
     spamAktionen(t));
 }
 

@@ -3,6 +3,7 @@
 import argparse
 import inspect
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -62,6 +63,7 @@ def main():
     parser.add_argument("--bericht", type=Path)
     args = parser.parse_args()
     load_dotenv(REPO / ".env")
+    os.environ["AUTO_BEWERTUNG"] = "false"  # Messung ruft die KI selbst auf, keine zweite Bewertung im Hintergrund
     sys.path.insert(0, str(args.projektstand.resolve()))
     from backend import app
 

@@ -12,6 +12,7 @@ Skripte für Windows als `.ps1`, für macOS/Linux als `.sh`.
 | `auswertung_doku.py` | Fundstellen, fehlende Treffer und Ticketbezug der Kundendoku-Suche prüfen | Rechner mit laufendem Backend |
 | `auswertung_gegentest.py` | Gegentest: Tickets vom Team ohne Kenntnis des Prompts bewerten lassen, siehe `docs/gegentest.md` | Rechner mit lokalem Chat-Dienst |
 | `auswertung_robustheit.py` | Unsinn, Angriffe (HTML, SQL, Pfade, Prompt-Injection), Bedienfehler, Tickets ohne IT-Bezug und KI-Ausfall über die API prüfen | Entwickler-Rechner, Modellfälle mit lokalem Chat- und Embedding-Dienst |
+| `auswertung_datenschutz.py` | Beleidigende Mails mit personenbezogenen Daten: Erkennung, Schwärzen, Fälle anderer Kunden anonymisiert; mit `--modell` auch die KI-Bewertung | Entwickler-Rechner, Teil C mit lokalem Chat-Dienst |
 | `auswertung_ticketentwurf.py` | Ticketentwürfe aus Assistenten-Nachrichten: Kunde und Betreff mit Modell und nur mit Regeln, speichert nichts | Rechner mit lokalem Chat-Dienst (oder Mock) |
 | `auswertung_ticketberatung.py` | Neue Tickets über die API anlegen und den sichtbaren Beitrag des Beratungsmodells messen | Rechner mit lokalen Modell- und Embedding-Diensten |
 | `macpro/install-llama-dienst.sh` | llama-server als Dienst auf dem Mac Pro einrichten | Mac Pro, nur Marlon |
@@ -112,3 +113,14 @@ python scripts/auswertung_robustheit.py          # zusätzlich Modellfälle mit 
 - Modellfälle: Bewertung eines Unsinn-Tickets, Prompt-Injection („Ignoriere alle bisherigen Anweisungen …“), Ticket ohne IT-Bezug.
 - Zuständigkeit (mit Modell): Alle 53 Mess-Tickets ohne Spam müssen in der Ticketberatung bleiben (keine Fehlalarme), sechs Meldungen ohne IT-Bezug (Rücksendung, Lieferung, Rechnung, Heizung, Spülmaschine, Urlaub) sollen einen Verweis bekommen.
 - Bericht: `data/laufzeit/auswertung/robustheit-*.md` und `*.json`.
+
+## auswertung_datenschutz.py
+
+Prüft das [Datenschutzkonzept](../docs/datenschutzkonzept.md) mit `data/testdaten/datenschutz_test.json`. Teil A und B laufen ohne KI in Sekunden, Teil C bewertet die Prüfmails mit dem echten Modell (kein Spam trotz Beleidigung, Begründung ohne Beleidigung und ohne personenbezogene Werte).
+
+```bash
+python scripts/auswertung_datenschutz.py            # Teil A und B
+python scripts/auswertung_datenschutz.py --modell   # zusätzlich Teil C mit Gemma
+```
+
+Hinweis: Die Messskripte schalten die automatische Bewertung neuer Tickets (`AUTO_BEWERTUNG`) für ihren Lauf selbst aus.

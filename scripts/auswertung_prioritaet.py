@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from statistics import median
+import os
 import sys
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -74,6 +75,7 @@ def main():
     if args.bericht.exists():
         parser.error("Bitte einen neuen Dateinamen für den Bericht wählen.")
     load_dotenv(REPO / ".env")
+    os.environ["AUTO_BEWERTUNG"] = "false"  # Messung ruft die KI selbst auf, keine zweite Bewertung im Hintergrund
     sys.path.insert(0, str(projektstand))
     from backend import app
 

@@ -55,6 +55,7 @@ export const api = {
   analysieren: (id) => anfrage("POST", `/api/tickets/${id}/analyse`),
   loesungsvorschlag: (id) => anfrage("POST", `/api/tickets/${id}/loesungsvorschlag`),
   kunden: () => anfrage("GET", "/api/kunden"),
+  datenschutzPruefen: (text) => anfrage("POST", "/api/datenschutz/pruefen", { text }),
   kundendoku: (kunde) => anfrage("GET", `/api/kunden/${encodeURIComponent(kunde)}/doku`),
   ticketDoku: (id) => anfrage("GET", `/api/tickets/${id}/doku`),
   frageTicket: (id, frage, verlauf = []) =>

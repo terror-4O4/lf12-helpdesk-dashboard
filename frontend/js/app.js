@@ -13,7 +13,8 @@ import { zeigeTickets } from "./ansichten/tickets.js";
 import { zeigeTicket } from "./ansichten/ticket.js";
 import { zeigeSpam } from "./ansichten/spam.js";
 import { oeffneNeuesTicket } from "./ansichten/neues-ticket.js";
-import { aktualisiereAssistent, initAssistent, oeffneAssistent } from "./ansichten/assistent.js";
+import { aktualisiereAssistent, initAssistent } from "./ansichten/assistent.js";
+import { initTodos, oeffneTodos, zeichneTodos } from "./ansichten/todos.js";
 
 const ANSICHTEN = {
   uebersicht: { titel: "Übersicht", zeige: zeigeUebersicht },
@@ -37,9 +38,7 @@ function ticketFuerAssistent() {
 }
 
 function synchronisiereAssistent() {
-  const ticket = ticketFuerAssistent();
-  document.getElementById("assistent-oeffnen").disabled = ticket === undefined;
-  aktualisiereAssistent(ticket);
+  aktualisiereAssistent(ticketFuerAssistent());
 }
 
 let zeichnet = false;
@@ -193,9 +192,10 @@ function start() {
   setzeZeichner(() => zeichnen({ neuLaden: false }));
 
   document.getElementById("neues-ticket").addEventListener("click", oeffneNeuesTicket);
-  document.getElementById("assistent-oeffnen").addEventListener("click", () => oeffneAssistent(ticketFuerAssistent()));
+  document.getElementById("todos-oeffnen").addEventListener("click", oeffneTodos);
   document.getElementById("mitarbeiter").addEventListener("change", (e) => {
     mitarbeiterSetzen(e.target.value);
+    zeichneTodos();
     meldung(e.target.value ? `Angemeldet als ${anzeigeName(e.target.value)}` : "Kein Mitarbeiter gewählt");
     zeichnen({ neuLaden: false });
   });
@@ -208,6 +208,7 @@ function start() {
   }
 
   initAssistent();
+  initTodos();
   synchronisiereAssistent();
   window.addEventListener("hashchange", () => {
     synchronisiereAssistent();

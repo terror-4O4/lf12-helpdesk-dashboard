@@ -11,13 +11,14 @@ Starten (aus dem Repo-Hauptordner):
 import ipaddress
 import json
 import os
+import queue
 import socket
 import sys
 import time
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
-from threading import RLock
+from threading import Lock, RLock, Thread
 from typing import Annotated, Literal
 from urllib.parse import urlparse
 
@@ -30,7 +31,7 @@ from fastapi_offline import FastAPIOffline
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.types import Scope
 
-from backend import doku, eingang, ereignisse, gespraech, ports, rag, ticketentwurf, ticketfragen, ticketliste, wiki
+from backend import datenschutz, doku, eingang, ereignisse, gespraech, ports, rag, ticketentwurf, ticketfragen, ticketliste, wiki
 from backend.adapter.json_dateien import JsonTicketQuelle
 from backend.adapter.markdown_doku import MarkdownDokuQuelle
 from backend.adapter.sqlite_db import SqliteTicketQuelle
@@ -74,6 +75,10 @@ TAILSCALE_ERLAUBT = os.getenv("TAILSCALE_ERLAUBT", "0") == "1"
 TAILSCALE_NETZ = ipaddress.ip_network("100.64.0.0/10")
 # Wo die Arbeitskopie der Tickets liegt: sqlite (Standard, data/laufzeit/tickets.sqlite)
 # oder json (data/laufzeit/tickets.json). Siehe backend/ports.py und backend/adapter/.
+# Neue Tickets im Hintergrund bewerten (Spam, Priorität, Kategorie, danach ähnliche Fälle).
+# Für Messläufe aus, damit die KI nicht doppelt rechnet und Zeiten vergleichbar bleiben.
+AUTO_BEWERTUNG = os.getenv("AUTO_BEWERTUNG", "true").strip().lower() == "true"
+
 TICKET_SPEICHER = os.getenv("TICKET_SPEICHER", "").strip().lower() or "sqlite"
 if TICKET_SPEICHER not in ("json", "sqlite"):
     sys.exit(f"ABBRUCH: TICKET_SPEICHER={TICKET_SPEICHER!r} ist unbekannt. Erlaubt: json, sqlite")
@@ -160,6 +165,73 @@ ereignisbus = ereignisse.Ereignisbus()
 ereignisbus.abonnieren("*", ereignisse.protokollieren)
 
 
+class AutoBewertung:
+    """Bewertet neu angelegte Tickets nacheinander in einem Hintergrund-Thread.
+
+    Der llama-server rechnet ohnehin eine Anfrage nach der anderen. Ein einzelner
+    Arbeiter verhindert, dass sich viele neue Tickets gegenseitig ausbremsen.
+    Fehler (KI aus, Testdaten zurückgesetzt) landen nur im Protokoll; das Ticket
+    bleibt dann unbewertet und lässt sich wie bisher per Knopf bewerten.
+    """
+
+    def __init__(self):
+        self._warteschlange: queue.Queue[int] = queue.Queue()
+        self._offen: set[int] = set()
+        self._lock = Lock()
+        self._arbeiter: Thread | None = None
+
+    def anstossen(self, ticket_id: int) -> None:
+        with self._lock:
+            if ticket_id in self._offen:
+                return
+            self._offen.add(ticket_id)
+            if self._arbeiter is None or not self._arbeiter.is_alive():
+                self._arbeiter = Thread(target=self._arbeiten, name="auto-bewertung", daemon=True)
+                self._arbeiter.start()
+        self._warteschlange.put(ticket_id)
+
+    def laeuft(self, ticket_id: int) -> bool:
+        with self._lock:
+            return ticket_id in self._offen
+
+    def _arbeiten(self) -> None:
+        while True:
+            ticket_id = self._warteschlange.get()
+            try:
+                bewerte_automatisch(ticket_id)
+            except Exception:
+                ereignisse.protokoll.exception("Automatische Bewertung von #%s fehlgeschlagen", ticket_id)
+            finally:
+                with self._lock:
+                    self._offen.discard(ticket_id)
+
+
+auto_bewertung = AutoBewertung()
+
+
+def bewerte_automatisch(ticket_id: int) -> None:
+    """Gleicher Ablauf wie im Dashboard: Bewertung, danach für Supporttickets die Fallsuche."""
+    try:
+        ticket_analyse(ticket_id)
+        if not eingang.ist_spam(finde_ticket(lade_tickets(), ticket_id)):
+            loesungsvorschlag(ticket_id)
+    except HTTPException as fehler:
+        ereignisse.protokoll.warning("Automatische Bewertung von #%s: %s", ticket_id, fehler.detail)
+
+
+def _neues_ticket_bewerten(_name: str, ticket_id: int, **_daten) -> None:
+    if AUTO_BEWERTUNG:
+        auto_bewertung.anstossen(ticket_id)
+
+
+ereignisbus.abonnieren(ereignisse.TICKET_ANGELEGT, _neues_ticket_bewerten)
+
+
+def mit_laufstatus(t: dict) -> dict:
+    """Kennzeichnet Tickets, die gerade im Hintergrund bewertet werden (nicht gespeichert)."""
+    return {**t, "ki_bewertung_laeuft": True} if auto_bewertung.laeuft(t["id"]) else t
+
+
 # --- Daten lesen und schreiben -------------------------------------------
 
 # Die synchronen Routen laufen in Threads eines Uvicorn-Workers.
@@ -188,6 +260,10 @@ def lade_tickets() -> list:
             ergaenze_uebungstickets(liste)
         geaendert = neu
         for t in liste:
+            pruef = datenschutz.pruefung(t)
+            if t.get("datenschutz") != pruef:
+                t["datenschutz"] = pruef
+                geaendert = True
             hinweise = eingang.regelhinweise(t)
             if t.get("regelhinweise") != hinweise or "spampruefung" in t:
                 t["regelhinweise"] = hinweise
@@ -402,7 +478,7 @@ def status(modelldetails: bool = False):
     """Zeigt, ob das Backend läuft und ob die KI erreichbar ist."""
     if KI_MOCK:
         return {"backend": "ok", "ki_modus": "mock", "ki_erreichbar": None,
-                "embedding_erreichbar": None}
+                "embedding_erreichbar": None, "auto_bewertung": AUTO_BEWERTUNG}
 
     def gesund(url: str) -> bool:
         try:
@@ -411,7 +487,8 @@ def status(modelldetails: bool = False):
             return False
 
     ergebnis = {"backend": "ok", "ki_modus": "llama", "ki_erreichbar": gesund(LLAMA_URL),
-                "ki_modell": LLAMA_MODEL or None, "embedding_erreichbar": gesund(EMBED_URL)}
+                "ki_modell": LLAMA_MODEL or None, "embedding_erreichbar": gesund(EMBED_URL),
+                "auto_bewertung": AUTO_BEWERTUNG}
     if BERATUNG_URL:
         ergebnis.update(beratung_erreichbar=gesund(BERATUNG_URL), beratung_modell=BERATUNG_MODEL or None)
     if modelldetails:
@@ -445,13 +522,13 @@ def tickets(status: str | None = None, kunde: str | None = None):
         liste = [t for t in liste if t["status"] == status]
     if kunde:
         liste = [t for t in liste if t["kunde"] == kunde]
-    return liste
+    return [mit_laufstatus(t) for t in liste]
 
 
 @app.get("/api/tickets/{ticket_id}", tags=["Tickets"])
 def ticket(ticket_id: int):
     """Ein einzelnes Ticket anhand der Nummer."""
-    return finde_ticket(lade_tickets(), ticket_id)
+    return mit_laufstatus(finde_ticket(lade_tickets(), ticket_id))
 
 
 Status = Literal["neu", "in_bearbeitung", "warten_auf_kunde",
@@ -495,6 +572,7 @@ def erstelle_ticket(eingabe: NeuesTicket, nummer: int, zeit: str) -> dict:
         "geschlossen_am": None,
     }
     t["regelhinweise"] = eingang.regelhinweise(t)
+    t["datenschutz"] = datenschutz.pruefung(t)
     return t
 
 
@@ -617,6 +695,24 @@ def ticket_aendern(ticket_id: int, aenderung: TicketAenderung):
 
     ereignisbus.melden(ereignisse.TICKET_GEAENDERT, ticket_id=ticket_id, felder=sorted(felder - vorbedingungen))
     return t
+
+
+class DatenschutzText(BaseModel):
+    text: str = Field(..., max_length=5000)
+
+
+@app.post("/api/datenschutz/pruefen", tags=["Datenschutz"])
+def datenschutz_pruefen(eingabe: DatenschutzText):
+    """Prüft einen Text (z. B. Lösungsweg vor dem Schließen) auf personenbezogene Daten und Beleidigungen.
+
+    Liefert die Arten der Funde und einen geschwärzten Vorschlag. Läuft ohne KI und speichert nichts.
+    """
+    funde = datenschutz.finde(eingabe.text)
+    return {
+        "personenbezogen": list(dict.fromkeys(f["art"] for f in funde)),
+        "beleidigend": bool(datenschutz.beleidigungen(eingabe.text)),
+        "geschwaerzt": datenschutz.schwaerzen(eingabe.text),
+    }
 
 
 @app.post("/api/testdaten/ergaenzen", tags=["Tickets"])
@@ -1147,14 +1243,20 @@ def fall_text(t: dict) -> str:
             f"Ursache: {t.get('ursache') or 'nicht erfasst'}")
 
 
-def loesung_aus_quellen(faelle: list[dict], hinweis: str) -> dict:
-    """Übernimmt Ursache und Lösungsweg aus den dafür ausgewählten Belegen."""
-    return {
-        "passender_fall": bool(faelle),
-        "vorschlaege": [{"ursache": f.get("ursache") or f"wie in #{f['id']}",
-                         "loesungsweg": f["loesungsweg"], "tickets": [f["id"]]} for f in faelle],
-        "hinweis": hinweis,
-    }
+def loesung_aus_quellen(faelle: list[dict], hinweis: str, kunde: str | None = None) -> dict:
+    """Übernimmt Ursache und Lösungsweg aus den dafür ausgewählten Belegen.
+
+    Fälle eines anderen Kunden kommen nur anonymisiert ins Ergebnis (Datenminimierung):
+    Ursache und Lösungsweg mit geschwärzten personenbezogenen Angaben, Kennzeichen fremdkunde.
+    Die Ticketnummer bleibt für die Messung und für berechtigte Mitarbeiter erhalten.
+    """
+    vorschlaege = []
+    for f in faelle:
+        fremd = not kunde or f.get("kunde") != kunde
+        quelle = datenschutz.anonymer_fall(f) if fremd else f
+        vorschlaege.append({"ursache": quelle.get("ursache") or f"wie in #{f['id']}",
+                            "loesungsweg": quelle["loesungsweg"], "tickets": [f["id"]], "fremdkunde": fremd})
+    return {"passender_fall": bool(faelle), "vorschlaege": vorschlaege, "hinweis": hinweis}
 
 
 def loesung_llama(t: dict, faelle: list[dict], *, messung: dict | None = None) -> tuple[dict, int | None]:
@@ -1181,7 +1283,7 @@ def loesung_llama(t: dict, faelle: list[dict], *, messung: dict | None = None) -
     passend = [nach_id[i] for i in dict.fromkeys(ids)]
     hinweis = ("Ursache und Lösungsweg stammen aus den genannten Tickets."
                if passend else "Keiner der gefundenen Fälle wurde als passend eingestuft.")
-    return loesung_aus_quellen(passend, hinweis), tokens
+    return loesung_aus_quellen(passend, hinweis, t.get("kunde")), tokens
 
 
 KEIN_FALL = "Kein passender gelöster Fall gefunden."
@@ -1207,7 +1309,8 @@ def erzeuge_vorschlag(t: dict, liste: list, wb: rag.Wissensbasis | None = None,
                     "hinweis": "Kein gelöstes Ticket ist ähnlich genug."}
         modus = "ohne_ki"
     elif KI_MOCK:
-        ergebnis = loesung_aus_quellen(gefunden, "[Mock] Ursache und Lösung aus den ähnlichsten Tickets.")
+        ergebnis = loesung_aus_quellen(gefunden, "[Mock] Ursache und Lösung aus den ähnlichsten Tickets.",
+                                       t.get("kunde"))
         modus = "mock"
     else:
         ergebnis, tokens = loesung_llama(t, gefunden, messung=messung)
@@ -1218,6 +1321,29 @@ def erzeuge_vorschlag(t: dict, liste: list, wb: rag.Wissensbasis | None = None,
         "dauer_suche_ms": round(dauer_suche * 1000),
         "dauer_ms": round((time.perf_counter() - start) * 1000),
     }
+
+
+def fremder_fall(ticket: dict, bestand: list[dict]) -> tuple[str | None, int | None]:
+    """Stufe 2 der Fallsuche: gelöster Fall eines anderen Kunden, nur anonymisiert.
+
+    Gibt keinen Kundennamen, keine Ticketnummer und keinen Nachrichtentext weiter,
+    sondern nur Ursache und Lösungsweg mit geschwärzten personenbezogenen Angaben.
+    """
+    try:
+        suche = erzeuge_vorschlag(ticket, bestand)
+    except HTTPException as fehler:
+        if fehler.status_code in (502, 504):
+            return None, None
+        raise
+    for v in suche["ergebnis"]["vorschlaege"]:
+        if v.get("fremdkunde"):
+            text = ("Beim selben Kunden ist kein passender gelöster Fall dokumentiert. "
+                    "Bei einem anderen Kunden wurde ein ähnliches Problem gelöst (anonymisiert, ohne Kundendaten).")
+            ursache = (v.get("ursache") or "").strip().rstrip(".")
+            if ursache and not ursache.startswith("wie in #"):
+                text += f" Ursache: {ursache}."
+            return text + f" Lösungsweg: {v['loesungsweg'].strip()}", suche.get("tokens")
+    return None, suche.get("tokens")
 
 
 def berate_zum_ticket(ticket: dict, bestand: list[dict], dokument: list[doku.Abschnitt],
@@ -1262,7 +1388,10 @@ def berate_zum_ticket(ticket: dict, bestand: list[dict], dokument: list[doku.Abs
     if historie:
         if fall:
             return ticketfragen.historischer_fall(fall), [ticketfragen.fallquelle(fall)], "doku", tokens
-        return "Für dieses Ticket konnte ich keinen passenden gelösten Fall desselben Kunden belegen.", [], "ticket", tokens
+        fremd, fremdtokens = fremder_fall(ticket, bestand)
+        if fremd:
+            return fremd, [], "fremdkunde", (tokens or 0) + (fremdtokens or 0) or None
+        return "Für dieses Ticket konnte ich keinen passenden gelösten Fall belegen.", [], "ticket", tokens
     nachweis = {}
     antwort, quellen, plantokens = ticketfragen.beratung(
         ticket, frage, fakten, fall, wissen, modell=None if KI_MOCK else frage_beratungsmodell,

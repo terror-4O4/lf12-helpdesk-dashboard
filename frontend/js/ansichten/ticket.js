@@ -26,7 +26,7 @@ export function zeigeTicket(ziel, { teile }) {
   const bezugszeit = jetzt();
   const warten = wartezeit(t, bezugszeit);
   const imFilter = istImSpamfilter(t);
-  ziel.append(
+  fuege(ziel,
     h("a", { href: "#/tickets", class: "zurueck" }, "← Alle Tickets"),
     h("div", { class: "ticket-kopf" },
       h("h2", {}, h("span", { class: "nr" }, ticketNr(t.id)), " ", t.titel),
@@ -36,8 +36,10 @@ export function zeigeTicket(ziel, { teile }) {
         slaAmpel(t, true, bezugszeit),
         warten ? h("span", { class: "hinweis" }, `Wartezeit auf ${warten.auf}: ${dauer(warten.minuten)}`) : null,
         spamBadge(t))),
+    imFilter ? null : aufEinenBlick(t),
     h("div", { class: "raster-detail" },
-      h("div", { class: "spalte" }, beschreibung(t, bezugszeit), imFilter ? null : bearbeiten(t), verlauf(t, bezugszeit)),
+      h("div", { class: "spalte" }, beschreibung(t, bezugszeit), datenschutzKarte(t), imFilter ? null : bearbeiten(t),
+        verlauf(t, bezugszeit)),
       h("div", { class: "spalte" },
         imFilter ? h("section", { class: "karte" },
           h("div", { class: "karte-kopf" }, h("h3", {}, "Spam / Werbung")),
@@ -49,7 +51,78 @@ export function zeigeTicket(ziel, { teile }) {
           h("ul", {}, t.regelhinweise.map(text => h("li", {}, text)))) : null,
         imFilter ? null : [kiFaelle(t), kundeKarte(t)])),
   );
+  if (t.ki_bewertung_laeuft) warteAufBewertung(t.id);
   return `Ticket ${ticketNr(t.id)}`;
+}
+
+// Läuft die automatische Bewertung im Hintergrund, das Ticket nachladen, bis sie fertig ist
+let wartet = null;
+function warteAufBewertung(id) {
+  if (wartet === id) return;
+  wartet = id;
+  const ende = Date.now() + 5 * 60 * 1000;
+  const pruefen = async () => {
+    if (wartet !== id || !location.hash.startsWith(`#/ticket/${id}`) || Date.now() > ende) {
+      wartet = null;
+      return;
+    }
+    try {
+      const aktuell = await api.ticket(id);
+      if (!aktuell.ki_bewertung_laeuft) {
+        wartet = null;
+        ticketErsetzen(aktuell);
+        meldung(aktuell.ki?.spam === true ? `${ticketNr(id)}: ✦ Spam-Verdacht, liegt unter Spam / Werbung.`
+          : `${ticketNr(id)}: ✦ KI-Bewertung fertig`, "erfolg");
+        neuZeichnen();
+        return;
+      }
+    } catch { /* nächster Versuch */ }
+    setTimeout(pruefen, 1500);
+  };
+  setTimeout(pruefen, 1500);
+}
+
+// --- Oben: Auf einen Blick -------------------------------------------------
+// Was die KI für dieses Ticket herausgefunden hat, in einer Zeile: Einschätzung und bester Lösungsvorschlag.
+function aufEinenBlick(t) {
+  const ki = t.ki || {};
+  if (t.ki_bewertung_laeuft && !ki.prioritaet) {
+    return h("section", { class: "blick blick-laeuft", role: "status" },
+      h("span", { class: "blick-titel" }, kiMarke("Auf einen Blick")),
+      h("span", { class: "punkte" }, "Die KI prüft auf Spam, schätzt Priorität und Kategorie und sucht ähnliche gelöste Fälle"));
+  }
+  if (!ki.prioritaet) return null;
+  const bester = ki.ursachen?.[0];
+  const kurz = (text, max = 170) => (text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, "")} …` : text);
+  return h("section", { class: "blick", "aria-label": "Auf einen Blick" },
+    h("span", { class: "blick-titel" }, kiMarke("Auf einen Blick")),
+    h("span", { class: "blick-werte" },
+      h("span", {}, "Priorität ", h("strong", {}, PRIORITAET[ki.prioritaet] || ki.prioritaet)),
+      ki.kategorie ? h("span", {}, "Kategorie ", h("strong", {}, ki.kategorie)) : null,
+      h("span", {}, ki.spam ? h("strong", { class: "text-rot" }, "Spam-Verdacht") : "kein Spam")),
+    bester
+      ? h("span", { class: "blick-loesung" },
+        h("strong", {}, bester.fremdkunde ? "Gelöst bei einem anderen Kunden: " : `Gelöst in ${ticketNr(bester.tickets[0])}: `),
+        kurz(bester.loesungsweg))
+      : h("span", { class: "blick-loesung gedimmt" }, ki.loesungsvorschlag ? "Kein passender gelöster Fall." : ""),
+    h("button", { class: "knopf knopf-ki", type: "button", onclick: () => oeffneAssistent(t, "Was ist der nächste Schritt?") },
+      "✦ Nächster Schritt?"));
+}
+
+// --- Links: Datenschutz-Hinweis ----------------------------------------------
+// Erkennung im Backend ohne KI (backend/datenschutz.py), gespeichert wird nur die Art, nicht der Wert
+function datenschutzKarte(t) {
+  const d = t.datenschutz;
+  if (!d || (!d.beleidigend && !d.personenbezogen?.length)) return null;
+  return h("section", { class: "karte karte-datenschutz", "aria-labelledby": "t-datenschutz" },
+    h("div", { class: "karte-kopf" }, h("h3", { id: "t-datenschutz" }, "🔒 Datenschutz")),
+    h("ul", { class: "datenschutz-liste" },
+      d.beleidigend ? h("li", {}, h("strong", {}, "Beleidigende Formulierungen. "),
+        "Sachlich bleiben, nichts davon zitieren oder in Lösungsweg und Doku übernehmen. Bei Bedarf an die Teamleitung.") : null,
+      d.personenbezogen?.length ? h("li", {}, h("strong", {}, `Personenbezogene Daten: ${d.personenbezogen.join(", ")}. `),
+        "Nicht in Ursache, Lösungsweg oder Kundendoku übernehmen. Andere Kunden sehen diese Angaben nie.") : null,
+      d.personenbezogen?.includes("Gesundheitsdaten") ? h("li", {}, h("strong", {}, "Besondere Kategorie (Art. 9 DSGVO). "),
+        "Gesundheitsdaten nur so weit lesen, wie es für die technische Lösung nötig ist.") : null));
 }
 
 // --- Links: Mensch --------------------------------------------------------
@@ -160,8 +233,53 @@ function bearbeiten(t) {
       }
       aenderung.status = status.value;
     }
-    senden(aenderung, `Ticket ${ticketNr(t.id)} gespeichert`);
+    pruefeUndSende(aenderung);
   });
+
+  // Ursache und Lösungsweg landen in der Wissensbasis und können anderen Kunden helfen.
+  // Darum vorher auf personenbezogene Daten und Beleidigungen prüfen (ohne KI, nichts wird gespeichert).
+  const pruefhinweis = h("div", { class: "pruefhinweis", hidden: true, role: "alert" });
+  abschluss.append(pruefhinweis);
+  const pruefeUndSende = async (aenderung) => {
+    const felder = ["ursache", "loesungsweg"].filter((f) => aenderung[f]);
+    if (!felder.length || pruefhinweis.dataset.bestaetigt === "ja") {
+      senden(aenderung, `Ticket ${ticketNr(t.id)} gespeichert`);
+      return;
+    }
+    let befunde = [];
+    try {
+      befunde = await Promise.all(felder.map((f) => api.datenschutzPruefen(aenderung[f])));
+    } catch {
+      senden(aenderung, `Ticket ${ticketNr(t.id)} gespeichert`); // Prüfung ist eine Hilfe, kein Hindernis
+      return;
+    }
+    const arten = [...new Set(befunde.flatMap((b) => b.personenbezogen))];
+    const beleidigend = befunde.some((b) => b.beleidigend);
+    if (!arten.length && !beleidigend) {
+      senden(aenderung, `Ticket ${ticketNr(t.id)} gespeichert`);
+      return;
+    }
+    abschluss.open = true;
+    pruefhinweis.hidden = false;
+    pruefhinweis.replaceChildren(
+      h("p", {}, h("strong", {}, "🔒 Bitte prüfen: "),
+        [arten.length ? `personenbezogene Daten (${arten.join(", ")})` : null, beleidigend ? "beleidigende Formulierungen" : null]
+          .filter(Boolean).join(" und "),
+        " im Lösungsweg. Der Text wird beim Schließen für ähnliche Fälle wiederverwendet."),
+      h("div", { class: "knopfreihe" },
+        h("button", { class: "knopf knopf-haupt", type: "button", onclick: () => {
+          felder.forEach((f, i) => { aenderung[f] = befunde[i].geschwaerzt; });
+          ursache.value = aenderung.ursache ?? ursache.value;
+          loesung.value = aenderung.loesungsweg ?? loesung.value;
+          pruefhinweis.hidden = true;
+          senden(aenderung, `Ticket ${ticketNr(t.id)} gespeichert, Angaben geschwärzt`);
+        } }, "Geschwärzt speichern"),
+        h("button", { class: "knopf", type: "button", onclick: () => {
+          pruefhinweis.dataset.bestaetigt = "ja";
+          pruefhinweis.hidden = true;
+          senden(aenderung, `Ticket ${ticketNr(t.id)} gespeichert`);
+        } }, "Unverändert speichern")));
+  };
 
   return h("section", { class: "karte" }, h("div", { class: "karte-kopf" }, h("h3", {}, "Bearbeiten")), formular);
 }
@@ -202,6 +320,10 @@ function kiBlock(t) {
     }
   });
 
+  if (!bewertet && t.ki_bewertung_laeuft) {
+    karte.append(h("p", { class: "leer punkte", role: "status" }, "Die KI bewertet dieses Ticket gerade automatisch"));
+    return karte;
+  }
   if (!bewertet) {
     karte.append(h("p", { class: "leer" }, "Die KI hat dieses Ticket noch nicht bewertet."),
       h("div", { class: "knopfreihe" }, t.spam_entscheidung === "spam" ? null : knopf, chat));
@@ -256,7 +378,8 @@ function kiFaelle(t) {
 
   if (!gesucht) {
     karte.append(
-      h("p", { class: "leer" }, "Sucht in bereits gelösten Tickets nach demselben Problem, bevorzugt beim selben Kunden."),
+      h("p", { class: "leer" }, "Sucht in bereits gelösten Tickets nach demselben Problem, bevorzugt beim selben Kunden. "
+        + "Fälle anderer Kunden erscheinen nur anonymisiert."),
       knopf);
     return karte;
   }
@@ -268,14 +391,21 @@ function kiFaelle(t) {
   }
 
   const aehnlichkeit = Object.fromEntries((ki.treffer || []).map((x) => [x.id, x.aehnlichkeit]));
-  const titel = (id) => zustand.tickets.find((x) => x.id === id)?.titel || "";
-  const verweis = (id) => h("a", { href: `#/ticket/${id}`, title: titel(id) }, ticketNr(id));
+  const fall = (id) => zustand.tickets.find((x) => x.id === id);
+  // Fälle anderer Kunden: kein Betreff, kein Kundenname, kein Link (Datenminimierung)
+  const fremd = (id) => fall(id)?.kunde !== t.kunde || !t.kunde;
+  const titel = (id) => (fremd(id) ? "" : fall(id)?.titel || "");
+  const verweis = (id) => (fremd(id)
+    ? h("span", { class: "fremdfall", title: "Gelöst bei einem anderen Kunden. Kundendaten werden nicht angezeigt." }, "anderer Kunde")
+    : h("a", { href: `#/ticket/${id}`, title: titel(id) }, ticketNr(id)));
 
   if (ki.ursachen?.length) {
     karte.append(h("ol", { class: "ursachen" }, ki.ursachen.map((u) => h("li", {},
       h("p", { class: "ursache" }, u.ursache),
       h("p", { class: "loesungsweg" }, u.loesungsweg),
-      h("p", { class: "quelle" }, "aus ", u.tickets.map((id, i) => [i ? ", " : "", verweis(id)]))))));
+      h("p", { class: "quelle" }, u.fremdkunde
+        ? ["aus einem gelösten Fall bei einem ", h("strong", {}, "anderen Kunden"), " (anonymisiert, ohne Kundendaten)"]
+        : ["aus ", u.tickets.map((id, i) => [i ? ", " : "", verweis(id)])])))));
   } else if (ki.loesungsvorschlag) {
     karte.append(h("div", { class: "md" }, markdown(ki.loesungsvorschlag)));
   }
@@ -286,14 +416,15 @@ function kiFaelle(t) {
     karte.append(
       h("h4", { class: "treffer-titel" }, "Gefundene Fälle"),
       h("ul", { class: "treffer" }, ki.treffer.map((x) => h("li", { class: verwendet.has(x.id) ? "verwendet" : "" },
-        h("span", { class: "treffer-text" }, verweis(x.id), " ", h("span", { class: "gedimmt" }, titel(x.id))),
+        h("span", { class: "treffer-text" }, verweis(x.id), " ",
+          h("span", { class: "gedimmt" }, fremd(x.id) ? "anonymisiert" : titel(x.id))),
         aehnlichkeitsBalken(aehnlichkeit[x.id], RAG_SCHWELLE),
         h("span", { class: "treffer-marke" }, verwendet.has(x.id) ? "✦ verwendet" : "nicht passend")))),
       h("p", { class: "klein gedimmt" }, `Strich = Schwelle ${Math.round(RAG_SCHWELLE * 100)} %. Darunter gilt ein Fall nicht als ähnlich.`));
   }
   karte.append(
     h("div", { class: "knopfreihe" }, knopf),
-    h("p", { class: "klein gedimmt" }, "Vorschläge stammen nur aus gelösten Tickets. Vor dem Anwenden prüfen."));
+    h("p", { class: "klein gedimmt" }, "Vorschläge stammen nur aus gelösten Tickets. Fälle anderer Kunden nur anonymisiert. Vor dem Anwenden prüfen."));
   return karte;
 }
 

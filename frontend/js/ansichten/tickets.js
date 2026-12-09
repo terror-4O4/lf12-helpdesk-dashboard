@@ -247,7 +247,9 @@ export function ticketTabelle(tickets, {
       h("span", { class: "betreff-titel" },
         h("a", { href: `#/ticket/${t.id}`, class: "betreff-nr" }, ticketNr(t.id)), t.titel, spamBadge(t)),
       kompakt ? h("span", { class: "betreff-kunde" }, kundeName(t.kunde),
-        t.status === "antwort_erhalten" ? h("span", { class: "status-inline" }, "Antwort erhalten") : null) : null),
+        t.status === "antwort_erhalten" ? h("span", { class: "status-inline" }, "Antwort erhalten") : null,
+        t.ki?.ursachen?.length ? h("span", { class: "loesung-bekannt", title: "Die KI hat einen ähnlichen gelösten Fall gefunden" },
+          "✦ Lösung bekannt") : null) : null),
     kunde: (t) => h("td", { class: "gedimmt spalte-kunde", title: kundeName(t.kunde) }, kundeName(t.kunde)),
     kategorie: (t) => h("td", {}, t.ki?.kategorie
       ? h("span", { class: "kategorie", title: "Kategorie von der KI" }, t.ki.kategorie, h("span", { class: "ki-zeichen-klein" }, " ✦"))

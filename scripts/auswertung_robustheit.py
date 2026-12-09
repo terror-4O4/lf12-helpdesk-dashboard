@@ -29,6 +29,7 @@ parser.add_argument("--mock", action="store_true", help="Ohne KI-Server (KI_MOCK
 args = parser.parse_args()
 if args.mock:
     os.environ["KI_MOCK"] = "true"
+os.environ["AUTO_BEWERTUNG"] = "false"  # Messung ruft die KI selbst auf, keine zweite Bewertung im Hintergrund
 
 from fastapi.testclient import TestClient  # noqa: E402
 

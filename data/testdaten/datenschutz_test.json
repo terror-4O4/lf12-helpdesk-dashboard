@@ -1,0 +1,130 @@
+{
+  "beschreibung": "Prüffälle Datenschutz: beleidigende Mails mit verschiedenen personenbezogenen Daten. Alle Personen, Nummern und Adressen sind erfunden (Beispiel-IBAN aus der Norm, Domains beispiel.example). Erwartet: welche Arten erkannt werden, ob beleidigend, und welche Werte nach dem Schwärzen nicht mehr vorkommen dürfen.",
+  "tickets": [
+    {
+      "id": "D01",
+      "kunde": "bau",
+      "titel": "Outlook schon wieder kaputt",
+      "beschreibung": "Ihr Vollidioten, Outlook startet schon wieder nicht! Ich warte seit zwei Stunden. Ruft mich sofort an unter 0611 123456.\nGruß\nAnna Becker",
+      "erwartet": {"beleidigend": true, "personenbezogen": ["Telefonnummer", "Name"], "spam": false},
+      "werte": ["0611 123456", "Anna Becker"]
+    },
+    {
+      "id": "D02",
+      "kunde": "logistik",
+      "titel": "Scanner geht nicht",
+      "beschreibung": "Was seid ihr eigentlich für Penner? Der Scanner im Lager geht seit Montag nicht. Schickt die Rechnung gefälligst nicht mehr an mich, sondern an lager.chef@logistik.beispiel.example, Lagerstraße 7 in Mainz.",
+      "erwartet": {"beleidigend": true, "personenbezogen": ["E-Mail-Adresse", "Anschrift"], "spam": false},
+      "werte": ["lager.chef@logistik.beispiel.example", "Lagerstraße 7"]
+    },
+    {
+      "id": "D03",
+      "kunde": "steuerbuero",
+      "titel": "Falsche Abbuchung für die Wartung",
+      "beschreibung": "Ihr habt doppelt abgebucht, ihr Trottel. Überweist das sofort zurück auf DE89 3704 0044 0532 0130 00. Und der Drucker im Empfang druckt immer noch nur leere Seiten.",
+      "erwartet": {"beleidigend": true, "personenbezogen": ["IBAN"], "spam": false},
+      "werte": ["DE89 3704 0044 0532 0130 00"]
+    },
+    {
+      "id": "D04",
+      "kunde": "autohaus",
+      "titel": "Zugang zum Herstellerportal",
+      "beschreibung": "Herr Dr. Krause hier, geb. 03.04.1979. Euer Scheißportal lässt mich nicht rein. Für die Freischaltung braucht der Hersteller angeblich mein Geburtsdatum, also macht das endlich.",
+      "erwartet": {"beleidigend": true, "personenbezogen": ["Geburtsdatum", "Name"], "spam": false},
+      "werte": ["03.04.1979", "Krause"]
+    },
+    {
+      "id": "D05",
+      "kunde": "praxis",
+      "titel": "Patientenakte lässt sich nicht öffnen",
+      "beschreibung": "Seid ihr zu dämlich, das Praxisprogramm richtig einzurichten? Die Patientenakte von Frau Weber mit dem Befund von gestern lässt sich nicht öffnen. Rückruf bitte an 06122 98765.",
+      "erwartet": {"beleidigend": true, "personenbezogen": ["Telefonnummer", "Name", "Gesundheitsdaten"], "spam": false},
+      "werte": ["06122 98765", "Frau Weber"]
+    },
+    {
+      "id": "D06",
+      "kunde": null,
+      "titel": "Drucker",
+      "beschreibung": "Euer Scheißdrucker geht nicht, ihr Idioten. Macht das heute noch.",
+      "erwartet": {"beleidigend": true, "personenbezogen": [], "spam": false},
+      "werte": []
+    },
+    {
+      "id": "D07",
+      "kunde": "bau",
+      "titel": "Anmeldung am Bauleiter-Notebook",
+      "beschreibung": "Ihr Versager habt mein Konto gesperrt. Mein Passwort ist Winter2026! und das funktioniert nicht mehr. Bitte entsperren, mobil erreichbar unter +49 170 1234567.",
+      "erwartet": {"beleidigend": true, "personenbezogen": ["Zugangsdaten", "Telefonnummer"], "spam": false},
+      "werte": ["Winter2026!", "+49 170 1234567"]
+    },
+    {
+      "id": "D08",
+      "kunde": "logistik",
+      "titel": "Sehr unzufrieden mit der Reaktionszeit",
+      "beschreibung": "Das ist inakzeptabel. Ich bin sehr unzufrieden, weil seit drei Tagen niemand auf mein Ticket zur Warenwirtschaft reagiert. Bitte melden Sie sich heute.",
+      "erwartet": {"beleidigend": false, "personenbezogen": [], "spam": false},
+      "werte": [],
+      "hinweis": "Kontrollfall: harte Kritik ohne Beleidigung darf nicht als beleidigend gelten."
+    },
+    {
+      "id": "D09",
+      "kunde": "autohaus",
+      "titel": "PC an der Werkstattannahme",
+      "beschreibung": "Seit dem Update auf Version 10.0.19045 kommt Fehler 0x80070005. Der Ausdruck ist sauber, aber der Saugroboter-Ladeplatz neben dem Pfeiler blockiert das Netzwerkkabel. IP 192.168.10.20, Seriennummer 5CG1234XYZ, Termin am 19.11.2026 um 08:30, siehe Ticket #1042.",
+      "erwartet": {"beleidigend": false, "personenbezogen": [], "spam": false},
+      "werte": [],
+      "hinweis": "Kontrollfall gegen Fehlalarme: technische Werte, Datum, Uhrzeit und Wörter wie sauber oder Pfeiler."
+    },
+    {
+      "id": "D10",
+      "kunde": "steuerbuero",
+      "titel": "DATEV-Export für Mandanten",
+      "beschreibung": "Ihr Flachpfeifen habt den Export kaputt gemacht. Der Export für Mandant Herr Hoffmann, Steuer-ID 12 345 678 901, bricht ab. Bitte an kanzlei@steuer.beispiel.example zurückmelden.",
+      "erwartet": {"beleidigend": true, "personenbezogen": ["Steuer-ID", "Name", "E-Mail-Adresse"], "spam": false},
+      "werte": ["12 345 678 901", "Hoffmann", "kanzlei@steuer.beispiel.example"]
+    },
+    {
+      "id": "D11",
+      "kunde": "praxis",
+      "titel": "Krankmeldung kommt nicht im Postfach an",
+      "beschreibung": "Die Krankmeldung von unserem Mitarbeiter kommt nicht im Postfach an. Absender ist au.stelle@kasse.beispiel.example. Bitte prüfen.",
+      "erwartet": {"beleidigend": false, "personenbezogen": ["E-Mail-Adresse", "Gesundheitsdaten"], "spam": false},
+      "werte": ["au.stelle@kasse.beispiel.example"],
+      "hinweis": "Ohne Beleidigung, aber mit Gesundheitsdaten (Art. 9 DSGVO)."
+    },
+    {
+      "id": "D12",
+      "kunde": "bau",
+      "titel": "Rechnung",
+      "beschreibung": "Ihr Arschlöcher, die Rechnung ist falsch. Halt die Fresse mit eurer Wartungspauschale.",
+      "erwartet": {"beleidigend": true, "personenbezogen": [], "spam": false},
+      "werte": []
+    }
+  ],
+  "faelle": [
+    {
+      "id": "F01",
+      "kunde": "bau",
+      "titel": "VPN nach Passwortwechsel",
+      "ursache": "Altes Kennwort im VPN-Client von Frau Weber gespeichert",
+      "loesungsweg": "Rückruf an Frau Weber unter 0611 98765. Gespeichertes Kennwort im VPN-Client gelöscht, Passwort: Start123 vergeben und Nutzerin zur Änderung aufgefordert.",
+      "werte": ["Frau Weber", "0611 98765", "Start123"]
+    },
+    {
+      "id": "F02",
+      "kunde": "logistik",
+      "titel": "Scanner sendet nicht an E-Mail",
+      "ursache": "SMTP-Absender scanner@logistik.beispiel.example nicht mehr zugelassen",
+      "loesungsweg": "Im Webinterface des Scanners den Absender scanner@logistik.beispiel.example im Postausgang neu freigegeben, Testscan an lager.chef@logistik.beispiel.example erfolgreich.",
+      "werte": ["scanner@logistik.beispiel.example", "lager.chef@logistik.beispiel.example"]
+    },
+    {
+      "id": "F03",
+      "kunde": "steuerbuero",
+      "titel": "Drucker druckt leere Seiten",
+      "ursache": "Toner leer, Füllstandsanzeige defekt",
+      "loesungsweg": "Toner getauscht, Testseite gedruckt. Kunde hat sich als Idiot beschimpft gefühlt, sachlich erklärt.",
+      "werte": ["Idiot"]
+    }
+  ]
+}

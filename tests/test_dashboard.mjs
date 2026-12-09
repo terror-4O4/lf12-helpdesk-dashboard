@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  aehnlichkeitsBalken, alter, formatZeit, hatHandlungsbedarf, istDemoZeit, istImSpamfilter, jetzt, markdown, nachDringlichkeit, sla, spamOffen, ticketPrioBadge, wartezeit,
+  aehnlichkeitsBalken, alter, formatZeit, h, hatHandlungsbedarf, istDemoZeit, istImSpamfilter, jetzt, markdown, nachDringlichkeit, sla, spamOffen, ticketPrioBadge, wartezeit,
 } from "../frontend/js/hilfen.js";
 import { ticketBoard, ticketTabelle } from "../frontend/js/ansichten/tickets.js";
 import { zeigeTicket } from "../frontend/js/ansichten/ticket.js";
@@ -342,7 +342,7 @@ test("Detailansicht hält Modellwerte, Regelhinweis und manuelle Entscheidungen 
     zustand.tickets = [{ ...fall, spam_entscheidung: entscheidung }];
     const ziel = document.createElement("main");
     zeigeTicket(ziel, { teile: [String(fall.id)] });
-    const karten = ziel.children[2].children[1].children;
+    const karten = ziel.children.find(el => el.className === "raster-detail").children[1].children;
     const analyse = karten.find(el => el.attributes["aria-labelledby"] === "t-ki");
     assert.match(analyse.textContent, /✦ KI-EinschätzungPrioritätMittel ✦KategorieSoftwareSpamJa/);
     assert.match(analyse.textContent, /„Sehr hoch“/);
@@ -370,7 +370,7 @@ test("Ähnliche gelöste Fälle trägt das ✦ schon vor der ersten Suche", t =>
   zustand.tickets = [ticket({ id: 1021 })];
   const ziel = document.createElement("main");
   zeigeTicket(ziel, { teile: ["1021"] });
-  const karten = ziel.children[2].children[1].children;
+  const karten = ziel.children.find(el => el.className === "raster-detail").children[1].children;
   const faelle = karten.find(el => el.attributes["aria-labelledby"] === "t-faelle");
   assert.equal(faelle.children[0].textContent, "✦ Ähnliche gelöste Fälle");
 });
@@ -390,7 +390,7 @@ test("im Kundenticket öffnet die direkte Aktensuche und zeigt die genaue Fundst
   }));
   const ziel = document.createElement("main");
   zeigeTicket(ziel, { teile: ["1021"] });
-  const karte = ziel.children[2].children[1].children.at(-1);
+  const karte = ziel.children.find(el => el.className === "raster-detail").children[1].children.at(-1);
   const finde = (el, passt) => passt(el) ? el : el.children.map(kind => finde(kind, passt)).find(Boolean);
   const oeffnen = finde(karte, el => el.tag === "button" && el.textContent === "Kundendoku anzeigen");
   await oeffnen.click();
@@ -486,4 +486,51 @@ test("nur unbekannte Tickets lösen das Signal aus, selbst angelegte nicht", asy
   antwort = [ticket({ id: 9001 }), ticket({ id: 9002 }), ticket({ id: 9003 })];
   await ladeDaten();
   assert.deepEqual(gemeldet, [[9002]]);
+});
+
+test("Eingabefelder merken sich keine früheren Eingaben", t => {
+  testDokument(t);
+  for (const tag of ["input", "textarea", "form"]) {
+    assert.equal(h(tag).attributes.autocomplete, "off");
+  }
+  assert.equal(h("input", { type: "checkbox" }).attributes.autocomplete, "off");
+  assert.equal(h("div").attributes.autocomplete, undefined);
+});
+
+test("Fälle anderer Kunden erscheinen anonymisiert, Auf einen Blick nennt keine fremde Nummer", t => {
+  testDokument(t);
+  browserGlobal(t, "location", { search: "", hash: "" });
+  const vorher = zustand.tickets;
+  t.after(() => { zustand.tickets = vorher; });
+  const eigen = { ...ticket({ id: 2000 }), kunde: "logistik", ki: {
+    modus: "llama", prioritaet: "hoch", kategorie: "Software", spam: false, loesungsmodus: "llama",
+    ursachen: [{ ursache: "Add-In defekt", loesungsweg: "Add-In deaktiviert", tickets: [1001], fremdkunde: true }],
+    aehnliche_tickets: [1001], treffer: [{ id: 1001, aehnlichkeit: 0.8 }],
+  } };
+  const fremd = { ...ticket({ id: 1001, status: "geschlossen" }), kunde: "bau", titel: "Outlook beim Bau" };
+  zustand.tickets = [eigen, fremd];
+  const ziel = document.createElement("main");
+  zeigeTicket(ziel, { teile: ["2000"] });
+  const blick = ziel.children.find(el => el.className === "blick");
+  assert.match(blick.textContent, /Gelöst bei einem anderen Kunden: Add-In deaktiviert/);
+  assert.doesNotMatch(blick.textContent, /#1001/);
+  const faelle = ziel.children.find(el => el.className === "raster-detail").children[1].children
+    .find(el => el.attributes["aria-labelledby"] === "t-faelle");
+  assert.match(faelle.textContent, /anderen Kunden \(anonymisiert, ohne Kundendaten\)/);
+  assert.doesNotMatch(faelle.textContent, /Outlook beim Bau|#1001/);
+});
+
+test("Spam-Karte: Einschätzung, Nachricht, Begründung und Entscheidung in fester Reihenfolge", t => {
+  testDokument(t);
+  browserGlobal(t, "location", { search: "", hash: "" });
+  const vorher = zustand.tickets;
+  t.after(() => { zustand.tickets = vorher; });
+  zustand.tickets = [{ ...ticket({ id: 1003 }), kunde: null, beschreibung: "Postfach voll",
+    ki: { modus: "llama", spam: true, begruendung: "Fordert Zugangsdaten an" } }];
+  const ziel = document.createElement("main");
+  zeigeSpam(ziel);
+  const karte = ziel.children[1].children[0];
+  assert.deepEqual(karte.children.map(el => el.className),
+    ["spam-kopf", "spam-titel", "spam-absender", "spam-abschnitt", "spam-abschnitt spam-grund", "knopfreihe"]);
+  assert.match(karte.children[4].textContent, /Fordert Zugangsdaten an/);
 });

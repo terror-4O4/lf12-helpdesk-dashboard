@@ -35,11 +35,24 @@ const BEISPIELE_TICKET = [
   { thema: "Ticketliste (gezählt ohne KI)", fragen: ["Wie viele offene Tickets hat dieser Kunde?"] },
 ];
 
+// Für die Karte in der Übersicht: was der Assistent dem Support abnimmt, und ein Einstieg je Thema
+export const FAEHIGKEITEN_KURZ = [
+  "Prüfschritte zu IT-Problemen, ohne Doku zu durchsuchen",
+  "Tickets zählen und filtern per Frage",
+  "Ticket aus einer Notiz anlegen, du bestätigst",
+];
+export const BEISPIELE_START = [
+  "Wie viele Tickets haben Priorität sehr hoch?",
+  "VPN verbindet nicht. Was prüfe ich zuerst?",
+  "Leg ein Ticket an: Bau, Outlook startet nicht mehr",
+  "Woran erkenne ich eine Phishing-Mail?",
+];
+
 // Was der Assistent kann und was nicht, kurz für neue Nutzer
 const FAEHIGKEITEN = [
   ["Ticketliste", "zählt und listet Tickets nach Priorität, Status, Kunde, Bearbeiter oder Stichwort. Das rechnet die Anwendung, nicht die KI."],
   ["IT-Fragen", "Begriffe und erste Prüfschritte aus dem lokalen Fachwissen, sonst antwortet das lokale Modell."],
-  ["Im Ticket", "nächster Schritt, ähnliche gelöste Fälle desselben Kunden, Angaben aus der Kundendoku mit Quelle."],
+  ["Im Ticket", "nächster Schritt, ähnliche gelöste Fälle (zuerst desselben Kunden, sonst anonymisiert von anderen Kunden), Angaben aus der Kundendoku mit Quelle."],
   ["Tickets anlegen", "„Leg ein Ticket an: …“ füllt Kunde, Betreff und Beschreibung als Entwurf. Gespeichert wird erst, wenn du ihn bestätigst."],
   ["Nicht möglich", "Zugangsdaten anzeigen, Live-Werte von Kundensystemen abrufen, Tickets ändern."],
 ];
@@ -62,6 +75,7 @@ const ANTWORTHERKUNFT = {
   rueckfrage: "Rückfrage zur Eingabe",
   kein_it_anliegen: "Einordnung vom lokalen Modell: kein IT-Anliegen",
   ticketliste: "Gezählt aus der Ticketliste, ohne KI",
+  fremdkunde: "Anonymisierter Fall eines anderen Kunden, ohne Kundendaten",
   ticketentwurf: "Entwurf vom lokalen Modell, gespeichert wird erst nach Bestätigung",
   ticketentwurf_regeln: "Entwurf nach Regeln (Demo-Modus), gespeichert wird erst nach Bestätigung",
 };
@@ -72,7 +86,7 @@ let kontext = null; // Ticket oder null
 const wartend = new Set();
 let beispieleOffen = false; // Beispiele auch nach dem ersten Austausch wieder einblenden
 
-let panel, liste, eingabe, kontextZeile, senden;
+let panel, liste, eingabe, kontextZeile, senden, zuvor;
 
 export function initAssistent() {
   panel = document.getElementById("assistent");
@@ -113,10 +127,20 @@ export function initAssistent() {
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape" && !panel.hidden && !document.querySelector("dialog[open]")) schliessen();
   });
+  // Immer nur eine Seitenleiste rechts offen (Assistent oder To-dos)
+  document.addEventListener("seitenpanel", (ev) => { if (ev.detail !== "assistent" && !panel.hidden) schliessen(false); });
   zeichne();
 }
 
+// Aus der Übersicht: allgemeine Frage stellen und Antwort im Assistenten zeigen
+export function frageAnAssistent(frage) {
+  oeffneAssistent(null);
+  fragen(frage);
+}
+
 export function oeffneAssistent(ticket = null, vorgeschlageneFrage = "") {
+  document.dispatchEvent?.(new CustomEvent("seitenpanel", { detail: "assistent" }));
+  if (panel.hidden) zuvor = document.activeElement;
   kontext = ticket;
   panel.hidden = false;
   document.body.classList.add("assistent-offen");
@@ -138,10 +162,10 @@ export function aktualisiereAssistent(ticket) {
   zeichne();
 }
 
-function schliessen() {
+function schliessen(fokusZurueck = true) {
   panel.hidden = true;
   document.body.classList.remove("assistent-offen");
-  document.getElementById("assistent-oeffnen").focus();
+  if (fokusZurueck && zuvor?.isConnected) zuvor.focus();
 }
 
 function zeichne() {
@@ -266,7 +290,9 @@ function entwurfKarte(e) {
     h("label", {}, "Kunde", kunde),
     h("label", {}, "Betreff", titel),
     h("label", {}, "Beschreibung", text),
-    h("label", { class: "inline" }, bewerten, " ", h("span", { class: "ki-marke" }, "✦ KI-Bewertung"), " danach starten"),
+    zustand.kiStatus?.auto_bewertung
+      ? h("p", { class: "klein gedimmt" }, "✦ Die KI bewertet das Ticket nach dem Anlegen automatisch.")
+      : h("label", { class: "inline" }, bewerten, " ", h("span", { class: "ki-marke" }, "✦ KI-Bewertung"), " danach starten"),
     h("div", { class: "knopfreihe" }, anlegen, verwerfen));
 
   formular.addEventListener("submit", async (ev) => {

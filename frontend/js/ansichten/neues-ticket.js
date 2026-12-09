@@ -8,8 +8,10 @@ import { meldung, ticketErsetzen, zustand } from "../zustand.js";
 // Auch vom KI-Assistenten genutzt, wenn ein Entwurf bestätigt wird.
 export async function anlegenUndBewerten(daten, { bewerten = true, fortschritt = () => {} } = {}) {
   let t = await api.ticketAnlegen(daten);
+  // Bei AUTO_BEWERTUNG=true bewertet das Backend selbst im Hintergrund, das Ticket zeigt den Fortschritt
+  if (zustand.kiStatus?.auto_bewertung) t = { ...t, ki_bewertung_laeuft: true };
   ticketErsetzen(t);
-  if (!bewerten) return t;
+  if (!bewerten || zustand.kiStatus?.auto_bewertung) return t;
   fortschritt("KI bewertet …");
   try {
     await api.analysieren(t.id);
@@ -36,6 +38,7 @@ export function oeffneNeuesTicket() {
     placeholder: "Mail hier einfügen oder Anruf kurz notieren …",
   });
   const bewerten = h("input", { type: "checkbox", checked: true });
+  const automatisch = Boolean(zustand.kiStatus?.auto_bewertung);
   const anlegen = h("button", { class: "knopf knopf-haupt", type: "submit" }, "Ticket anlegen");
 
   const dialog = h("dialog", { class: "dialog", "aria-labelledby": "n-ueberschrift" },
@@ -46,8 +49,11 @@ export function oeffneNeuesTicket() {
       h("label", { for: "n-kunde" }, "Kunde", kunde),
       h("label", { for: "n-titel" }, "Betreff", titel),
       h("label", { for: "n-text" }, "Nachricht", text),
-      h("label", { class: "inline" }, bewerten, " ", h("span", { class: "ki-marke" }, "✦ KI-Bewertung"),
-        " mit Spam-Prüfung starten und für Supporttickets ähnliche Fälle suchen"),
+      automatisch
+        ? h("p", { class: "feld-hinweis" }, h("span", { class: "ki-marke" }, "✦ Automatisch: "),
+          "Nach dem Anlegen prüft die KI auf Spam, schlägt Priorität und Kategorie vor und sucht ähnliche gelöste Fälle.")
+        : h("label", { class: "inline" }, bewerten, " ", h("span", { class: "ki-marke" }, "✦ KI-Bewertung"),
+          " mit Spam-Prüfung starten und für Supporttickets ähnliche Fälle suchen"),
       h("div", { class: "knopfreihe" },
         anlegen,
         h("button", { class: "knopf", type: "button", onclick: () => dialog.close() }, "Abbrechen"))));
@@ -63,7 +69,8 @@ export function oeffneNeuesTicket() {
         beschreibung: text.value.trim(),
       }, { bewerten: bewerten.checked, fortschritt: (text) => { anlegen.textContent = text; } });
       dialog.close();
-      meldung(spamOffen(t) ? `Ticket #${t.id} liegt unter Spam / Werbung.` : `Ticket #${t.id} angelegt`, "erfolg");
+      meldung(spamOffen(t) ? `Ticket #${t.id} liegt unter Spam / Werbung.`
+        : automatisch ? `Ticket #${t.id} angelegt, ✦ KI bewertet im Hintergrund` : `Ticket #${t.id} angelegt`, "erfolg");
       location.hash = `#/ticket/${t.id}`;
     } catch (e) {
       meldung(e.message, "fehler");

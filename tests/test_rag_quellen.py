@@ -42,7 +42,8 @@ class RagQuellenTest(unittest.TestCase):
         self.assertEqual(tokens, 9)
         self.assertTrue(ergebnis["passender_fall"])
         self.assertEqual(ergebnis["vorschlaege"], [
-            {"ursache": fall["ursache"], "loesungsweg": fall["loesungsweg"], "tickets": [fall["id"]]}
+            {"ursache": fall["ursache"], "loesungsweg": fall["loesungsweg"], "tickets": [fall["id"]],
+             "fremdkunde": False}
             for fall in (FAELLE[1], FAELLE[0])
         ])
         modell.assert_called_once()

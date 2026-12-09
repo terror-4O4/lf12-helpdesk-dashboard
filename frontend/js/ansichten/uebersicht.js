@@ -1,4 +1,4 @@
-// Übersicht: Kennzahlen, Handlungsbedarf, eigene Tickets, persönliche To-dos.
+// Übersicht: Kennzahlen, Handlungsbedarf, eigene Tickets, KI-Assistent direkt zum Fragen.
 // Ziel laut Antrag: alles Wichtige auf einen Blick, ohne Scrollen.
 
 import { api } from "../api.js";
@@ -8,9 +8,10 @@ import {
   slaAmpel, spamOffen, stapelBalken, stil, ticketNr, ticketPrioBadge,
 } from "../hilfen.js";
 import {
-  anzeigeName, kundeName, lokalLesen, lokalSchreiben, meldung, neuZeichnen, ticketErsetzen, zustand,
+  anzeigeName, kundeName, meldung, neuZeichnen, ticketErsetzen, zustand,
 } from "../zustand.js";
 import { ticketTabelle } from "./tickets.js";
+import { BEISPIELE_START, FAEHIGKEITEN_KURZ, frageAnAssistent } from "./assistent.js";
 
 export function zeigeUebersicht(ziel) {
   const alle = zustand.tickets;
@@ -37,7 +38,7 @@ export function zeigeUebersicht(ziel) {
           : h("p", { class: "leer" }, "Alles erledigt. Gerade wartet kein Ticket auf eine Reaktion.")),
       kiImBetrieb(alle, unbewertet),
       meineTickets(offen, bezugszeit),
-      todos()),
+      assistentKarte()),
   );
 }
 
@@ -192,53 +193,35 @@ function meineTickets(offen, bezugszeit) {
   return karte;
 }
 
-// --- Persönliche To-dos ---------------------------------------------------
-// Bis es ein Format im Backend gibt, nur im Browser gespeichert (pro Mitarbeiter).
-function todos() {
-  const schluessel = `todos.${zustand.mitarbeiter || "allgemein"}`;
-  let eintraege = lokalLesen(schluessel, []);
-
-  const liste = h("ul", { class: "todos" });
+// --- KI-Assistent direkt in der Übersicht --------------------------------------
+// Der wichtigste Nutzen für den Support steht dort, wo man zuerst hinschaut:
+// Frage eintippen oder Beispiel anklicken, die Antwort erscheint rechts im Assistenten.
+function assistentKarte() {
   const eingabe = h("input", {
-    type: "text", placeholder: "Neues To-do, z. B. Rückruf Logistik 14 Uhr", maxlength: 200,
-    "aria-label": "Neues To-do",
+    type: "text", maxlength: 500, placeholder: "z. B. Outlook startet nicht. Was prüfe ich?",
+    "aria-label": "Frage an den KI-Assistenten",
   });
-
-  const speichern = () => lokalSchreiben(schluessel, eintraege);
-
-  const zeichneListe = () => {
-    leeren(liste);
-    eintraege.forEach((e, i) => {
-      const haken = h("input", { type: "checkbox", checked: e.erledigt, "aria-label": "Erledigt" });
-      haken.addEventListener("change", () => {
-        e.erledigt = haken.checked;
-        speichern();
-        zeichneListe();
-      });
-      liste.append(h("li", { class: e.erledigt ? "erledigt" : "" },
-        h("label", {}, haken, h("span", {}, e.text)),
-        h("button", {
-          class: "knopf-klein", "aria-label": "To-do löschen",
-          onclick: () => { eintraege.splice(i, 1); speichern(); zeichneListe(); },
-        }, "×")));
-    });
-  };
-
-  const formular = h("form", { class: "todo-neu" }, eingabe, h("button", { class: "knopf", type: "submit" }, "Hinzufügen"));
+  const formular = h("form", { class: "assistent-schnell" }, eingabe,
+    h("button", { class: "knopf knopf-ki", type: "submit" }, "✦ Fragen"));
   formular.addEventListener("submit", (ev) => {
     ev.preventDefault();
-    const text = eingabe.value.trim();
-    if (!text) return;
-    eintraege = [...eintraege, { text, erledigt: false }];
-    speichern();
+    const frage = eingabe.value.trim();
+    if (!frage) {
+      eingabe.focus();
+      return;
+    }
     eingabe.value = "";
-    zeichneListe();
+    frageAnAssistent(frage);
   });
 
-  zeichneListe();
-  return h("section", { class: "karte bereich-todos", "aria-labelledby": "t-todos" },
+  return h("section", { class: "karte karte-ki bereich-assistent", "aria-labelledby": "t-assistent" },
     h("div", { class: "karte-kopf" },
-      h("h2", { id: "t-todos" }, "Meine To-dos"),
-      h("span", { class: "hinweis", title: "Wird nicht ans Backend geschickt" }, "nur in diesem Browser")),
-    liste, formular);
+      h("h2", { id: "t-assistent" }, kiMarke("KI-Assistent")),
+      h("span", { class: "hinweis", title: "Die Anfrage geht nur an den lokalen KI-Server" }, "läuft lokal")),
+    h("ul", { class: "nutzen-liste" }, FAEHIGKEITEN_KURZ.map((text) => h("li", {}, text))),
+    formular,
+    h("div", { class: "vorschlaege-reihe" },
+      BEISPIELE_START.map((frage) => h("button", {
+        class: "knopf-chip", type: "button", onclick: () => frageAnAssistent(frage),
+      }, frage))));
 }

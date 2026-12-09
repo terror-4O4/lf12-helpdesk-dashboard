@@ -200,6 +200,13 @@ body.assistent-offen .rahmen { margin-right: var(--assistent-breite); }
 }
 
 .seitenleiste-unten { margin-top: auto; display: grid; gap: 0.75rem; }
+/* Knopf "Meine To-dos" unten links, im Stil der Navigation */
+.seitenleiste .knopf-leiste {
+  position: relative; justify-content: flex-start; gap: 0.75rem; text-align: left;
+  padding: 0.5625rem 0.75rem; font-weight: 500;
+  background: transparent; color: var(--leiste-text); border-color: var(--leiste-2);
+}
+.seitenleiste .knopf.knopf-leiste:hover:not(:disabled) { background: var(--leiste-2); color: #fff; border-color: var(--leiste-2); }
 .seitenleiste .knopf-ki {
   justify-content: flex-start; gap: 0.625rem; text-align: left;
   padding: 0.625rem 0.75rem;
@@ -289,8 +296,8 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 .raster-uebersicht {
   display: grid; gap: var(--luecke);
   grid-template-columns: minmax(0, 1.75fr) minmax(19rem, 1fr);
-  grid-template-rows: max-content minmax(11.5rem, 1fr) max-content;
-  grid-template-areas: "queue ki" "queue meine" "queue todos";
+  grid-template-rows: max-content minmax(7rem, 1fr) max-content;
+  grid-template-areas: "queue ki" "queue meine" "queue assistent";
   flex: 1 1 0 !important; min-height: 28rem;
 }
 @container inhalt (max-width: 80rem) {
@@ -323,10 +330,10 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 .bereich-queue { grid-area: queue; }
 .bereich-ki { grid-area: ki; }
 .bereich-meine { grid-area: meine; }
-.bereich-todos { grid-area: todos; }
+.bereich-assistent { grid-area: assistent; }
 .raster-uebersicht > .karte { min-height: 0; display: flex; flex-direction: column; }
-/* KI-Karte und To-dos haben feste Inhaltshöhe und dürfen nicht gestaucht werden */
-.raster-uebersicht > .bereich-ki, .raster-uebersicht > .bereich-todos { min-height: min-content; }
+/* KI-Karte und Assistent haben feste Inhaltshöhe und dürfen nicht gestaucht werden */
+.raster-uebersicht > .bereich-ki, .raster-uebersicht > .bereich-assistent { min-height: min-content; }
 .raster-uebersicht .tabelle-huelle, .bereich-meine .liste-kurz { flex: 1 1 auto; min-height: 0; overflow: auto; }
 .bereich-queue .tabelle-huelle { margin: 0 -1.25rem -1.125rem; padding: 0 1.25rem; }
 
@@ -334,16 +341,16 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 @container inhalt (min-width: 92rem) {
   .raster-uebersicht {
     grid-template-columns: minmax(0, 1.9fr) minmax(18rem, 1fr) minmax(18rem, 1fr);
-    grid-template-rows: minmax(9.5rem, 1fr) max-content;
-    grid-template-areas: "queue meine ki" "queue todos ki";
+    grid-template-rows: max-content minmax(0, 1fr);
+    grid-template-areas: "queue meine ki" "queue meine assistent";
   }
-  .raster-uebersicht > .bereich-ki { align-self: start; }
+  .raster-uebersicht > .bereich-ki, .raster-uebersicht > .bereich-assistent { align-self: start; }
 }
 /* Schmal (Tablet, Assistent offen auf kleinem Laptop, Handy): untereinander, Seite scrollt */
 @container inhalt (max-width: 54rem) {
   .raster-uebersicht {
     grid-template-columns: minmax(0, 1fr); grid-template-rows: none;
-    grid-template-areas: "queue" "ki" "meine" "todos";
+    grid-template-areas: "queue" "assistent" "ki" "meine";
     flex: none !important; min-height: 0;
   }
   .raster-uebersicht > .karte { display: block; }
@@ -707,6 +714,52 @@ body[data-ansicht="tickets"] .inhalt { display: flex; flex-direction: column; }
 .todos input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--akzent); margin: 0; }
 .todo-neu { display: flex; gap: 0.5rem; }
 .todo-neu input { flex: 1; min-width: 0; }
+.todo-inhalt { flex: 1; overflow: auto; padding: 1rem 1.25rem; }
+.todo-block { display: grid; gap: 0.875rem; }
+.todos li.leer { color: var(--text-2); }
+
+/* KI-Assistent als Karte in der Übersicht */
+.nutzen-liste { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.25rem; font-size: 0.875rem; color: var(--text-2); }
+.nutzen-liste li { display: flex; gap: 0.5rem; }
+.nutzen-liste li::before { content: "✓"; color: var(--ki); font-weight: 700; }
+.assistent-schnell { display: flex; gap: 0.5rem; }
+.assistent-schnell input { flex: 1; min-width: 0; }
+.vorschlaege-reihe { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.625rem; }
+/* Niedrige Laptop-Fenster: Assistent kompakt, damit alles ohne Scrollen passt */
+@media (max-height: 920px) {
+  .nutzen-liste { display: none; }
+  .vorschlaege-reihe .knopf-chip:nth-child(n + 3) { display: none; }
+}
+@media (max-height: 760px) {
+  .bereich-assistent .vorschlaege-reihe { display: none; }
+}
+.vorschlaege-reihe .knopf-chip { font-size: 0.8125rem; text-align: left; }
+.loesung-bekannt { margin-left: 0.5rem; color: var(--ki); font-weight: 600; white-space: nowrap; }
+.prio-laeuft { animation: pulsieren 1.6s ease-in-out infinite; }
+@keyframes pulsieren { 50% { opacity: 0.45; } }
+
+/* Ticket: Auf einen Blick */
+.blick {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem;
+  margin-bottom: var(--luecke); padding: 0.75rem 1rem; border-radius: var(--radius-gross);
+  background: var(--ki-hg); border: 1px solid var(--ki-rand);
+}
+.blick-titel { font-weight: 600; }
+.blick-werte { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; color: var(--text-2); font-size: 0.875rem; }
+.blick-werte strong { color: var(--text); }
+.blick-loesung { flex: 1 1 22rem; min-width: 0; font-size: 0.875rem; }
+.blick .knopf { margin-left: auto; }
+.blick-laeuft { color: var(--ki); }
+.fremdfall { font-weight: 600; color: var(--text-2); }
+
+/* Datenschutz-Hinweise im Ticket und vor dem Speichern */
+.karte-datenschutz { border-color: color-mix(in srgb, var(--gelb) 45%, var(--rand)); background: color-mix(in srgb, var(--gelb) 7%, var(--flaeche)); }
+.datenschutz-liste { margin: 0; padding-left: 1.125rem; display: grid; gap: 0.4rem; font-size: 0.875rem; }
+.pruefhinweis {
+  margin-top: 0.75rem; padding: 0.75rem; border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--gelb) 45%, var(--rand)); background: color-mix(in srgb, var(--gelb) 8%, var(--flaeche));
+}
+.pruefhinweis p { margin: 0 0 0.5rem; font-size: 0.875rem; }
 
 /* --- Badges, Ampel, KI ------------------------------------------------------- */
 .badge {
@@ -877,9 +930,20 @@ details[open] > summary::before { transform: rotate(45deg); }
 .nachrichtenaktionen summary { width: fit-content; cursor: pointer; font-size: 0.875rem; color: var(--text-2); }
 .nachrichtenaktionen[open] summary { margin-bottom: 0.5rem; }
 .spam-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: var(--luecke); }
-.spam-karte .karte-kopf { flex-direction: column; gap: 0.125rem; }
-.spam-karte h3 a { color: var(--text); text-decoration: none; }
-.spam-karte h3 a:hover { color: var(--akzent); }
+/* Spam-Karte: Einschätzung oben, Nachricht und Begründung getrennt, Entscheidung unten bündig */
+.spam-karte { display: flex; flex-direction: column; gap: 0.75rem; }
+.spam-kopf { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.spam-titel { margin: 0; font-size: 1rem; line-height: 1.35; }
+.spam-titel a { color: var(--text); text-decoration: none; }
+.spam-titel a:hover { color: var(--akzent); }
+.spam-titel .nr { color: var(--text-3); font-weight: 500; }
+.spam-absender { margin: -0.375rem 0 0; font-size: 0.875rem; color: var(--text-2); }
+.spam-abschnitt { display: grid; gap: 0.25rem; }
+.spam-abschnitt h4 { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text-3); }
+.spam-abschnitt p { margin: 0; }
+.spam-zitat { padding: 0.5rem 0.75rem; border-left: 3px solid var(--rand); background: var(--flaeche-2); border-radius: 0 var(--radius-klein) var(--radius-klein) 0; }
+.spam-grund p { font-size: 0.875rem; }
+.spam-karte > .knopfreihe { margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--rand); }
 
 /* --- KI-Assistent ---------------------------------------------------------------- */
 .assistent {
@@ -1082,7 +1146,7 @@ details.signal > summary.signal-knopf::before { content: none; }
   .nav a { justify-content: center; padding-inline: 0; }
   .nav a.aktiv::before { left: -0.625rem; }
   .zaehler { position: absolute; top: 0.15rem; right: 0.15rem; min-width: 1.1rem; padding: 0 0.25rem; font-size: 0.6875rem; background: var(--rot); }
-  .seitenleiste .knopf-ki { justify-content: center; padding-inline: 0; }
+  .seitenleiste .knopf-ki, .seitenleiste .knopf-leiste { justify-content: center; padding-inline: 0; }
   .raster-detail { grid-template-columns: minmax(0, 1fr); }
 }
 /* Tablet hochkant und Handy: Leiste oben */
@@ -1098,7 +1162,7 @@ details.signal > summary.signal-knopf::before { content: none; }
   .nav a { padding: 0.5rem 0.75rem; }
   .nav a.aktiv::before { left: 0.5rem; right: 0.5rem; top: auto; bottom: -0.5rem; width: auto; height: 3px; border-radius: 3px 3px 0 0; }
   .seitenleiste-unten { margin: 0 0 0 auto; }
-  .seitenleiste .knopf-ki { width: 2.5rem; height: 2.5rem; }
+  .seitenleiste .knopf-ki, .seitenleiste .knopf-leiste { width: 2.5rem; height: 2.5rem; }
   .kopf { min-height: 3.25rem; height: auto; padding-block: 0.5rem; flex-wrap: wrap; }
   .kopf-titel { font-size: 1.125rem; }
   .demo-zeit { display: none; }
