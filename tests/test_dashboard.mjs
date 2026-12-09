@@ -267,7 +267,9 @@ test("SLA-Kurztext, ausstehende Priorität und Ähnlichkeitsbalken sind ohne Hov
   assert.equal(sla(ticket({ prioritaet: "hoch", seit: 30 }), jetztImTest).kurz, "noch 1 Std. 30 Min.");
   assert.equal(sla(ticket({ prioritaet: "sehr_hoch", seit: 95 }), jetztImTest).kurz, "+1 Std. 5 Min.");
   assert.equal(sla(ticket({ status: "in_bearbeitung" }), jetztImTest).kurz, "pausiert");
-  assert.equal(ticketPrioBadge({ prioritaet: null }).textContent, "✦ ausstehend");
+  assert.equal(ticketPrioBadge({ prioritaet: null }).textContent, "ausstehend");
+  assert.equal(sla(ticket({ seit: 45 }), jetztImTest).stark, false);
+  assert.equal(sla(ticket({ seit: 90 }), jetztImTest).stark, true);
   assert.equal(aehnlichkeitsBalken(0.864, 0.75).textContent, "86 %");
 });
 

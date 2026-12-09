@@ -15,6 +15,9 @@ export const SLA_MINUTEN = {
 export const SLA_LAEUFT_BEI = ["neu", "antwort_erhalten"];
 // Ab diesem Anteil der Zeit wird die Ampel gelb (0.5 = Hälfte verbraucht)
 export const SLA_GELB_AB = 0.5;
+// Ab diesem Anteil gilt eine Überschreitung als stark (2 = doppelte Reaktionszeit).
+// Nur starke Überschreitungen werden gestreift und fett, damit nicht jede rote Zeile gleich laut ist.
+export const SLA_STARK_AB = 2;
 
 // Feste "Jetzt"-Zeit für Demos, z. B. "2026-11-19T11:30:00".
 // null = echte Uhrzeit. Alternativ per Adresse: /?jetzt=2026-11-19T11:30

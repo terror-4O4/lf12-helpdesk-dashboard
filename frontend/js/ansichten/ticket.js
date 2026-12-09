@@ -26,19 +26,24 @@ export function zeigeTicket(ziel, { teile }) {
   const bezugszeit = jetzt();
   const warten = wartezeit(t, bezugszeit);
   const imFilter = istImSpamfilter(t);
+  // Handlungen stehen oben im Ticketkopf (bleibt beim Scrollen sichtbar),
+  // Ursache und Lösungsweg als eigene Karte in der linken Spalte
+  const aktionen = imFilter ? null : bearbeiten(t);
   fuege(ziel,
     h("a", { href: "#/tickets", class: "zurueck" }, "← Alle Tickets"),
-    h("div", { class: "ticket-kopf" },
-      h("h2", {}, h("span", { class: "nr" }, ticketNr(t.id)), " ", t.titel),
-      h("div", { class: "badges" },
-        statusBadge(t.status),
-        imFilter ? null : ticketPrioBadge(t),
-        slaAmpel(t, true, bezugszeit),
-        warten ? h("span", { class: "hinweis" }, `Wartezeit auf ${warten.auf}: ${dauer(warten.minuten)}`) : null,
-        spamBadge(t))),
+    h("div", { class: `ticket-kopf${aktionen ? " mit-aktionen" : ""}` },
+      h("div", { class: "ticket-kopf-text" },
+        h("h2", {}, h("span", { class: "nr" }, ticketNr(t.id)), " ", t.titel),
+        h("div", { class: "badges" },
+          statusBadge(t.status),
+          imFilter ? null : ticketPrioBadge(t),
+          slaAmpel(t, true, bezugszeit),
+          warten ? h("span", { class: "hinweis" }, `Wartezeit auf ${warten.auf}: ${dauer(warten.minuten)}`) : null,
+          spamBadge(t))),
+      aktionen?.leiste),
     imFilter ? null : aufEinenBlick(t),
     h("div", { class: "raster-detail" },
-      h("div", { class: "spalte" }, beschreibung(t, bezugszeit), datenschutzKarte(t), imFilter ? null : bearbeiten(t),
+      h("div", { class: "spalte" }, beschreibung(t, bezugszeit), datenschutzKarte(t), aktionen?.abschluss,
         verlauf(t, bezugszeit)),
       h("div", { class: "spalte" },
         imFilter ? h("section", { class: "karte" },
@@ -127,7 +132,7 @@ function datenschutzKarte(t) {
 
 // --- Links: Mensch --------------------------------------------------------
 function beschreibung(t, bezugszeit) {
-  return h("section", { class: "karte" },
+  return h("section", { class: "karte karte-nachricht" },
     h("div", { class: "karte-kopf" },
       h("h3", {}, "Nachricht"),
       h("span", { class: "hinweis" }, `${kundeName(t.kunde)} · ${formatZeit(t.erstellt_am)} (${alter(t.erstellt_am, bezugszeit)})`)),
@@ -157,13 +162,14 @@ function bearbeiten(t) {
     h("option", { value: "", selected: !t.zugewiesen_an }, "niemand"),
     mitarbeiterListe().map((m) => h("option", { value: m, selected: t.zugewiesen_an === m }, anzeigeName(m))));
 
+  // Die Textfelder stehen in der Karte "Ursache und Lösungsweg", gehören aber zum Formular im Ticketkopf
   const ursache = h("textarea", {
-    id: "f-ursache", rows: 2, maxlength: 1000,
+    id: "f-ursache", form: "f-ticket", rows: 2, maxlength: 1000,
     placeholder: "Was war die Ursache? z. B. Add-In nach Update fehlerhaft",
   });
   ursache.value = t.ursache || "";
   const loesung = h("textarea", {
-    id: "f-loesung", rows: 3, maxlength: 4000,
+    id: "f-loesung", form: "f-ticket", rows: 3, maxlength: 4000,
     placeholder: "Was hat geholfen? Kurze Schritte, damit Kollegen es nachmachen können.",
   });
   loesung.value = t.loesungsweg || "";
@@ -196,26 +202,30 @@ function bearbeiten(t) {
     senden(aenderung, `Ticket ${ticketNr(t.id)} übernommen`);
   });
 
-  const abschluss = h("details", { class: "abschluss" },
-    h("summary", {}, "Ursache und Lösungsweg"),
+  const abschluss = h("details", { class: "karte abschluss" },
+    h("summary", {}, h("h3", {}, "Ursache und Lösungsweg"),
+      h("span", { class: "hinweis" }, "zum Schließen nötig")),
     h("label", { for: "f-ursache" }, "Ursache", ursache),
     h("label", { for: "f-loesung" }, "Lösungsweg", loesung),
     h("p", { class: "feld-hinweis" },
-      "Beim Schließen wird der Lösungsweg in die Wissensbasis übernommen. Bitte Zugangsdaten weglassen."));
+      "Beim Schließen wird der Lösungsweg in die Wissensbasis übernommen. Bitte Zugangsdaten weglassen. "
+      + "Gespeichert wird mit „Speichern“ oben im Ticketkopf."));
+  // Karte aufklappen und ins Bild holen (der Ticketkopf oben bleibt dabei sichtbar)
+  const abschlussZeigen = (el = abschluss) => {
+    abschluss.open = true;
+    el.scrollIntoView?.({ block: "nearest" });
+  };
   status.addEventListener("change", () => {
-    if (status.value === "geschlossen") abschluss.open = true;
+    if (status.value === "geschlossen") abschlussZeigen();
   });
 
-  const formular = h("form", { class: "formular" },
-    h("div", { class: "formular-reihe" },
-      h("label", { for: "f-status" }, "Status", status),
-      h("label", { for: "f-prio" },
-        "Priorität",
-        prio,
-        t.prioritaet_quelle === "manuell" ? h("span", { class: "feld-hinweis" }, "von Hand gesetzt") : null),
-      h("label", { for: "f-bearbeiter" }, "Bearbeiter", bearbeiter)),
-    abschluss,
-    h("div", { class: "knopfreihe" }, speichern, mir));
+  const formular = h("form", { class: "formular aktionsleiste", id: "f-ticket", "aria-label": "Ticket bearbeiten" },
+    h("label", { for: "f-status" }, "Status", status),
+    h("label", { for: "f-prio" },
+      t.prioritaet_quelle === "manuell" ? "Priorität (von Hand)" : "Priorität",
+      prio),
+    h("label", { for: "f-bearbeiter" }, "Bearbeiter", bearbeiter),
+    h("div", { class: "knopfreihe" }, mir, speichern));
 
   formular.addEventListener("submit", (ev) => {
     ev.preventDefault();
@@ -227,8 +237,8 @@ function bearbeiten(t) {
     if (status.value !== t.status) {
       if (status.value === "geschlossen" && !loesung.value.trim() && t.spam_entscheidung !== "spam") {
         meldung("Zum Schließen bitte einen Lösungsweg eintragen.", "fehler");
-        abschluss.open = true;
-        loesung.focus();
+        abschlussZeigen(loesung);
+        loesung.focus({ preventScroll: true });
         return;
       }
       aenderung.status = status.value;
@@ -259,8 +269,8 @@ function bearbeiten(t) {
       senden(aenderung, `Ticket ${ticketNr(t.id)} gespeichert`);
       return;
     }
-    abschluss.open = true;
     pruefhinweis.hidden = false;
+    abschlussZeigen(pruefhinweis);
     pruefhinweis.replaceChildren(
       h("p", {}, h("strong", {}, "🔒 Bitte prüfen: "),
         [arten.length ? `personenbezogene Daten (${arten.join(", ")})` : null, beleidigend ? "beleidigende Formulierungen" : null]
@@ -281,12 +291,12 @@ function bearbeiten(t) {
         } }, "Unverändert speichern")));
   };
 
-  return h("section", { class: "karte" }, h("div", { class: "karte-kopf" }, h("h3", {}, "Bearbeiten")), formular);
+  return { leiste: formular, abschluss };
 }
 
 function verlauf(t, bezugszeit) {
   const eintraege = [...(t.statushistorie || [])].reverse();
-  return h("section", { class: "karte" },
+  return h("section", { class: "karte karte-verlauf" },
     h("div", { class: "karte-kopf" }, h("h3", {}, "Verlauf")),
     h("ol", { class: "verlauf" },
       eintraege.map((e) => h("li", {},
@@ -430,7 +440,7 @@ function kiFaelle(t) {
 
 // --- Rechts: Kunde und Doku -----------------------------------------------
 function kundeKarte(t) {
-  const karte = h("section", { class: "karte" }, h("div", { class: "karte-kopf" }, h("h3", {}, "Kunde")));
+  const karte = h("section", { class: "karte karte-kunde" }, h("div", { class: "karte-kopf" }, h("h3", {}, "Kunde")));
   const kunde = zustand.kunden.find((k) => k.kunde === t.kunde);
   if (!kunde) {
     karte.append(h("p", { class: "leer" }, "Absender keinem Kunden zugeordnet."));

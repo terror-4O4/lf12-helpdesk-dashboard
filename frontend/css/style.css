@@ -505,7 +505,7 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 .schiene-gruen .schiene-wert { background: var(--gruen); }
 .schiene-gelb .schiene-wert { background: var(--gelb); }
 .schiene-rot .schiene-wert { background: var(--rot); }
-.schiene-rot.ueber .schiene-wert {
+.schiene-rot.stark .schiene-wert {
   background: repeating-linear-gradient(-45deg, var(--rot) 0 5px, color-mix(in srgb, var(--rot) 70%, var(--flaeche)) 5px 10px);
 }
 .schiene-pausiert { background: repeating-linear-gradient(90deg, var(--rand-stark) 0 3px, transparent 3px 6px); }
@@ -772,17 +772,21 @@ body[data-ansicht="tickets"] .inhalt { display: flex; flex-direction: column; }
 .prio-hoch { color: var(--orange); background: color-mix(in srgb, var(--orange) 12%, transparent); }
 .prio-mittel { color: var(--text); background: var(--flaeche-3); }
 .prio-niedrig { color: var(--text-3); }
-.prio-leer { color: var(--ki); background: transparent; border: 1px dashed var(--ki-rand); font-weight: 400; }
+/* Noch nicht bewertet: neutral, die KI-Farbe bleibt echten KI-Ergebnissen vorbehalten */
+.prio-leer { color: var(--text-3); background: transparent; border: 1px dashed var(--rand-stark); font-weight: 400; }
+.prio-leer.prio-laeuft { color: var(--ki); border-color: var(--ki-rand); }
 
 .ampel-wrap { display: inline-flex; align-items: center; gap: 0.45rem; }
 .ampel { display: inline-block; width: 0.5625rem; height: 0.5625rem; border-radius: 50%; flex: none; }
 .ampel-gruen { background: var(--gruen); }
 .ampel-gelb { background: var(--gelb); }
-.ampel-rot { background: var(--rot); box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--rot) 20%, transparent); }
+.ampel-rot { background: var(--rot); }
+.sla-stark .ampel-rot { box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--rot) 20%, transparent); }
 .ampel-pausiert { background: transparent; border: 2px solid var(--grau); }
 .ampel-keine { background: transparent; }
 .ampel-text { font-size: 0.8125rem; color: var(--text-2); }
-.sla-rot .ampel-text { color: var(--rot); font-weight: 600; }
+.sla-rot .ampel-text { color: var(--rot); font-weight: 500; }
+.sla-stark .ampel-text { font-weight: 700; }
 .sla-gelb .ampel-text { color: color-mix(in srgb, var(--gelb) 75%, var(--text)); font-weight: 500; }
 .sla-pausiert .ampel-text { color: var(--text-3); }
 
@@ -860,8 +864,6 @@ textarea { resize: vertical; width: 100%; line-height: 1.5; }
 .formular label { display: grid; align-content: start; gap: 0.3rem; font-size: 0.8125rem; font-weight: 500; color: var(--text-2); }
 .formular label.inline { display: block; font-weight: 400; line-height: 1.5; }
 .formular label.inline input { margin: 0 0.4rem 0 0; vertical-align: -0.12em; width: 1rem; height: 1rem; accent-color: var(--akzent); }
-.formular-reihe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
-.formular-reihe select { width: 100%; }
 .feld-hinweis { font-size: 0.8125rem; font-weight: 400; color: var(--text-3); margin: 0; }
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
@@ -878,6 +880,36 @@ details[open] > summary::before { transform: rotate(45deg); }
 .ticket-kopf { display: grid; justify-items: start; gap: 0.625rem; margin-bottom: 1.25rem; }
 .ticket-kopf h2 { font-size: 1.625rem; letter-spacing: -0.025em; max-width: 60rem; }
 .ticket-kopf h2 .nr { font-weight: 500; }
+
+/* Ticketkopf mit Aktionsleiste: bleibt beim Scrollen oben stehen, damit Status,
+   Übernehmen und Speichern immer erreichbar sind */
+.ticket-kopf.mit-aktionen {
+  position: sticky; top: calc(-1 * var(--abstand)); z-index: 5;
+  grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.75rem 1.5rem;
+  margin-inline: calc(-1 * var(--abstand)); padding: 0.75rem var(--abstand);
+  background: var(--hg); border-bottom: 1px solid var(--rand);
+}
+.ticket-kopf-text { display: grid; justify-items: start; gap: 0.625rem; min-width: 0; }
+.ticket-kopf.mit-aktionen h2 {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.aktionsleiste { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem 0.75rem; }
+.aktionsleiste label { min-width: 9.5rem; }
+.aktionsleiste select { width: 100%; }
+.aktionsleiste .knopfreihe { margin-top: 0; flex-wrap: nowrap; }
+@container inhalt (max-width: 68rem) {
+  .ticket-kopf.mit-aktionen { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-height: 640px), (max-width: 760px) {
+  .ticket-kopf.mit-aktionen { position: static; margin-inline: 0; padding-inline: 0; background: transparent; border-bottom: 0; }
+  .aktionsleiste label { flex: 1 1 100%; }
+}
+/* Karten unter dem klebenden Ticketkopf nicht verdecken, wenn sie ins Bild geholt werden */
+.raster-detail .karte, .raster-detail textarea, .pruefhinweis { scroll-margin-top: 11rem; }
+
+/* Ursache und Lösungsweg: eigene Karte, aufklappbar */
+.karte.abschluss > summary { width: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.75rem; color: var(--text); }
+.karte.abschluss > summary h3 { font-size: 1rem; }
 .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .nachricht { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; max-width: 72ch; }
 .nachricht.vorschau { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-2); }
@@ -1138,7 +1170,13 @@ details.signal > summary.signal-knopf::before { content: none; }
   .nav a.aktiv::before { left: -0.625rem; }
   .zaehler { position: absolute; top: 0.15rem; right: 0.15rem; min-width: 1.1rem; padding: 0 0.25rem; font-size: 0.6875rem; background: var(--rot); }
   .seitenleiste .knopf-ki, .seitenleiste .knopf-leiste { justify-content: center; padding-inline: 0; }
-  .raster-detail { grid-template-columns: minmax(0, 1fr); }
+  /* Eine Spalte: Nachricht, dann KI, dann Abschluss, zuletzt Verlauf und Kunde */
+  .raster-detail { display: flex; flex-direction: column; align-items: stretch; }
+  .raster-detail > .spalte { display: contents; }
+  .raster-detail .karte-nachricht, .raster-detail .karte-datenschutz { order: 1; }
+  .raster-detail > .spalte:last-child > * { order: 2; }
+  .raster-detail .abschluss { order: 3; }
+  .raster-detail .karte-verlauf, .raster-detail > .spalte:last-child > .karte-kunde { order: 4; }
 }
 /* Tablet hochkant und Handy: Leiste oben */
 @media (max-width: 760px) {
@@ -1157,7 +1195,6 @@ details.signal > summary.signal-knopf::before { content: none; }
   .kopf { min-height: 3.25rem; height: auto; padding-block: 0.5rem; flex-wrap: wrap; }
   .kopf-titel { font-size: 1.125rem; }
   .demo-zeit { display: none; }
-  .formular-reihe { grid-template-columns: 1fr; }
   .assistent { width: 100%; }
   .treffer li { grid-template-columns: minmax(0, 1fr) 5rem; }
   .treffer-marke { display: none; }

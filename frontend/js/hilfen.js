@@ -5,7 +5,7 @@
 // ausführen. Deshalb gibt es hier keinen innerHTML-Aufruf.
 
 import {
-  DEMO_JETZT, PRIORITAET, PRIO_RANG, SLA_GELB_AB, SLA_LAEUFT_BEI, SLA_MINUTEN, STATUS,
+  DEMO_JETZT, PRIORITAET, PRIO_RANG, SLA_GELB_AB, SLA_LAEUFT_BEI, SLA_STARK_AB, SLA_MINUTEN, STATUS,
 } from "./config.js";
 
 // --- Elemente bauen -------------------------------------------------------
@@ -138,6 +138,7 @@ export function wartezeit(t, bezugszeit = jetzt()) {
 }
 
 // Ergebnis: { zustand: "gruen" | "gelb" | "rot" | "pausiert" | "keine", anteil, text }
+// stark: true, wenn die Reaktionszeit um ein Vielfaches überschritten ist (SLA_STARK_AB)
 export function sla(t, bezugszeit = jetzt()) {
   if (!istOffen(t) || istImSpamfilter(t)) return { zustand: "keine", anteil: -1, text: "" };
   if (!SLA_LAEUFT_BEI.includes(t.status)) {
@@ -150,7 +151,9 @@ export function sla(t, bezugszeit = jetzt()) {
   const anteil = vergangen / grenze;
   const rest = grenze - vergangen;
   if (rest === 0) return { zustand: "rot", anteil, text: "Reaktionsfrist erreicht", kurz: "Frist erreicht" };
-  if (anteil >= 1) return { zustand: "rot", anteil, text: `${dauer(rest)} überschritten`, kurz: `+${dauer(rest)}` };
+  if (anteil >= 1) {
+    return { zustand: "rot", anteil, text: `${dauer(rest)} überschritten`, kurz: `+${dauer(rest)}`, stark: anteil >= SLA_STARK_AB };
+  }
   return {
     zustand: anteil >= SLA_GELB_AB ? "gelb" : "gruen",
     anteil,
@@ -183,7 +186,8 @@ export function ticketPrioBadge(t) {
 }
 
 export function prioBadge(prio, quelle) {
-  if (!prio) return h("span", { class: "badge prio-leer", title: "Noch nicht von der KI bewertet" }, "✦ ausstehend");
+  // Neutral statt in KI-Farbe: "noch nichts passiert" ist kein KI-Ergebnis
+  if (!prio) return h("span", { class: "badge prio-leer", title: "Noch nicht von der KI bewertet" }, "ausstehend");
   const herkunft = { ki: "Vom lokalen Sprachmodell vorgeschlagene Priorität", mock: "Demo-Bewertung ohne Sprachmodell",
     manuell: "Von Hand gesetzt" };
   return h(
@@ -200,20 +204,20 @@ export function slaAmpel(t, mitText = false, bezugszeit = jetzt()) {
   if (s.zustand === "keine") return h("span", { class: "ampel ampel-keine", "aria-hidden": "true" });
   return h(
     "span",
-    { class: `ampel-wrap sla-${s.zustand}`, title: s.text },
+    { class: `ampel-wrap sla-${s.zustand}${s.stark ? " sla-stark" : ""}`, title: s.text },
     h("span", { class: `ampel ampel-${s.zustand}`, role: "img", "aria-label": `SLA: ${s.text}` }),
     mitText ? h("span", { class: "ampel-text" }, mitText === "kurz" ? s.kurz : s.text) : null,
   );
 }
 
 // Schiene unter der SLA-Ampel: wie viel der Reaktionszeit schon verbraucht ist.
-// Über 100 % bleibt sie voll und wird gestreift.
+// Über 100 % bleibt sie voll, bei starker Überschreitung (SLA_STARK_AB) wird sie gestreift.
 export function slaSchiene(t, bezugszeit = jetzt()) {
   const s = sla(t, bezugszeit);
   if (s.zustand === "keine") return null;
   if (s.zustand === "pausiert") return h("span", { class: "schiene schiene-pausiert", "aria-hidden": "true" });
   const anteil = Math.max(0.04, Math.min(1, s.anteil));
-  return h("span", { class: `schiene schiene-${s.zustand}${s.anteil > 1 ? " ueber" : ""}`, "aria-hidden": "true" },
+  return h("span", { class: `schiene schiene-${s.zustand}${s.stark ? " stark" : ""}`, "aria-hidden": "true" },
     stil(h("span", { class: "schiene-wert" }), { width: `${anteil * 100}%` }));
 }
 

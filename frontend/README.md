@@ -32,14 +32,15 @@ Der Spam-Zähler zählt offene Vorschläge, über die der Support noch entscheid
 **Leitstand:** dunkle Konsolenleiste links (Navigation, KI-Assistent, Hinweis „Alle Daten bleiben lokal“ mit Modellname), helle Arbeitsfläche rechts. Im Dunkelmodus wird die Arbeitsfläche dunkelblau, die Leiste bleibt die dunkelste Fläche.
 
 - Neutral, Farbe nur für Status, Priorität, SLA-Ampel und KI-Inhalte
-- **SLA-Schiene:** unter der SLA-Angabe zeigt eine dünne Schiene, wie viel der Reaktionszeit verbraucht ist (grün, gelb ab der Hälfte, rot). Überschrittene Fristen bleiben voll und gestreift
+- **SLA-Schiene:** unter der SLA-Angabe zeigt eine dünne Schiene, wie viel der Reaktionszeit verbraucht ist (grün, gelb ab der Hälfte, rot). Überschrittene Fristen bleiben voll. Ab der doppelten Reaktionszeit (`SLA_STARK_AB` in `js/config.js`) wird die Schiene gestreift und der Text fett, damit starke Überschreitungen lauter sind als knappe
 - **Lageleiste:** sechs Kennzahlen in einem Lagebild statt einzelner Kacheln, die Prioritätsverteilung bildet den unteren Rand. Bei überschrittener SLA pulsiert ein kleiner Punkt, die einzige Dauerbewegung im Dashboard
 - **Schrift:** Instrument Sans (`fonts/instrument-sans.woff2`, SIL Open Font License, Lizenz liegt daneben). Liegt im Projekt, damit Mac und Windows gleich aussehen und nichts aus dem Internet geladen wird. Zahlen sind tabellarisch gesetzt, damit Spalten nicht springen
 - KI-Vorschläge tragen ein violettes ✦, etwa an einer Modellpriorität oder beim Badge „✦ Spam-Verdacht“. Von Hand gesetzte Prioritäten haben Vorrang. Im Chat zeigt jede Antwort ihre Herkunft, beispielsweise „Prüfschritt vom lokalen Modell“ oder „Aus der Kundendokumentation“.
 - Status farbig: Neu blau, Antwort erhalten türkis, In Bearbeitung grün, Warten und Geparkt grau
 - Die SLA steht als Text neben der Ampel („noch 42 Min.“, „+50 Min.“), damit sie ohne Hover lesbar ist
-- Noch nicht bewertete Tickets zeigen „✦ ausstehend“ statt einer Priorität. „Jetzt bewerten lassen“ zeigt einen Fortschrittsbalken und das Ticket, das gerade bewertet wird
+- Noch nicht bewertete Tickets zeigen ein neutrales „ausstehend“ statt einer Priorität (ohne ✦, die KI-Farbe bleibt echten KI-Ergebnissen vorbehalten; „✦ wird bewertet“ während einer laufenden Bewertung bleibt violett). „Jetzt bewerten lassen“ zeigt einen Fortschrittsbalken und das Ticket, das gerade bewertet wird
 - Ähnliche Fälle im Ticket erscheinen mit Ähnlichkeitsbalken. Der Strich markiert die Schwelle (`RAG_SCHWELLE` in `js/config.js`, nur Anzeige, gleicher Wert wie in der `.env`). Fälle, die die KI für den Vorschlag verwendet hat, tragen „✦ verwendet“
+- **Ticketdetail:** Status, Priorität, Bearbeiter, „Übernehmen“ und „Speichern“ stehen als Aktionsleiste im Ticketkopf, der beim Scrollen oben stehen bleibt (nicht auf Handy und bei niedrigen Fenstern). Ursache und Lösungsweg sind eine eigene aufklappbare Karte in der linken Spalte. In der Einspaltenansicht kommt die KI direkt nach der Nachricht, Verlauf und Kunde stehen am Ende
 - Hell- und Dunkelmodus folgen der Systemeinstellung
 
 ### Farbschemata (6 Themes)
