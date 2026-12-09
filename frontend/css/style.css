@@ -329,6 +329,26 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 .raster-uebersicht > .karte, .bereich-rechts > .karte { min-height: 0; display: flex; flex-direction: column; }
 .bereich-rechts > .karte { flex: 1 1 0; }
 .raster-uebersicht .tabelle-huelle, .bereich-rechts .liste-kurz { flex: 1 1 auto; min-height: 0; overflow: auto; }
+/* Leere Karten rechts schrumpfen auf ihren Inhalt, die gefüllte bekommt den Platz */
+.bereich-rechts > .karte.ist-leer { flex: none; }
+/* Beide rechten Karten leer: Handlungsbedarf über die ganze Breite, die zwei Karten als Leiste darunter */
+.raster-uebersicht.rechts-kompakt {
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "queue" "rechts";
+}
+.raster-uebersicht.rechts-kompakt .bereich-rechts { flex-direction: row; flex-wrap: wrap; }
+.raster-uebersicht.rechts-kompakt .bereich-rechts > .karte { flex: 1 1 20rem; }
+.raster-uebersicht.rechts-kompakt .karte .leer { margin-bottom: 0; }
+
+/* Wer bist du? Neutral in der Akzentfarbe, denn die Auswahl hat nichts mit der KI zu tun */
+.anmelde-leiste {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem 0.75rem 1.25rem; border-radius: var(--radius-gross);
+  background: color-mix(in srgb, var(--akzent) 8%, var(--flaeche)); border: 1px solid color-mix(in srgb, var(--akzent) 35%, transparent);
+}
+.anmelde-leiste h2 { font-size: 1rem; }
+.anmelde-text { color: var(--text-2); font-size: 0.875rem; }
+.anmelde-wahl { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-left: auto; }
+.anmelde-wahl .chip { padding-right: 0.75rem; font-weight: 500; color: var(--text); }
 .bereich-queue .tabelle-huelle { margin: 0 -1.25rem -1.125rem; padding: 0 1.25rem; }
 /* Große Monitore: rechte Spalte etwas breiter */
 @container inhalt (min-width: 92rem) {
@@ -530,18 +550,17 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
   .ticketliste .tabelle, .ticketliste .tabelle tbody { display: block; }
   .ticketliste .tabelle thead { display: none; }
   .ticketliste .tabelle tr {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.3rem 0.75rem;
-    grid-template-areas: "betreff betreff" "kunde status" "sla prio";
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.3rem 0.75rem;
+    grid-template-areas: "betreff betreff betreff" "sla status prio";
     padding: 0.75rem 0; border-bottom: 1px solid var(--rand);
   }
   .ticketliste .tabelle.tabelle td { padding: 0; border: none; }
-  .ticketliste .tabelle td:nth-child(1) { grid-area: sla; width: auto; display: flex; align-items: center; gap: 0.625rem; }
-  .ticketliste .tabelle td:nth-child(1) .schiene { margin-top: 0; width: 4rem; }
-  .ticketliste .tabelle td:nth-child(2) { grid-area: betreff; width: auto; max-width: none; }
-  .ticketliste .tabelle td:nth-child(3) { grid-area: kunde; max-width: none; font-size: 0.8125rem; }
-  .ticketliste .tabelle td:nth-child(5) { grid-area: status; }
-  .ticketliste .tabelle td:nth-child(6) { grid-area: prio; }
-  .ticketliste .tabelle td:nth-child(4), .ticketliste .tabelle td:nth-child(n + 7) { display: none; }
+  .ticketliste .tabelle td.spalte-sla { grid-area: sla; width: auto; display: flex; align-items: center; gap: 0.625rem; }
+  .ticketliste .tabelle td.spalte-sla .schiene { margin-top: 0; width: 4rem; }
+  .ticketliste .tabelle td.spalte-betreff { grid-area: betreff; width: auto; max-width: none; }
+  .ticketliste .tabelle td.spalte-status { grid-area: status; }
+  .ticketliste .tabelle td.spalte-prioritaet { grid-area: prio; }
+  .ticketliste .tabelle td.spalte-bearbeiter { display: none; }
 }
 /* Ticketliste füllt das Fenster: Filter bleiben stehen, nur die Tabelle scrollt */
 body[data-ansicht="tickets"] .inhalt { display: flex; flex-direction: column; }
@@ -569,11 +588,24 @@ body[data-ansicht="tickets"] .inhalt { display: flex; flex-direction: column; }
 .chip-ki:not(.aktiv) { color: var(--ki); border-color: var(--ki-rand); }
 .liste-info { display: flex; align-items: center; gap: 0.75rem; color: var(--text-2); font-size: 0.875rem; margin: 0.625rem 0 0.25rem; }
 
-/* Ticketliste: Betreff bekommt mehr Platz, das Ticketalter weicht auf schmaleren Flächen
-   (die Wartezeit bleibt, sie ist für die Bearbeitung wichtiger) */
+/* Ticketliste: der Betreff bekommt Platz. Je schmaler die Liste, desto mehr Spalten weichen,
+   in dieser Reihenfolge: Ticketalter, Kategorie, Kunde (rückt dann unter den Betreff), Wartezeit.
+   SLA, Betreff, Status, Priorität und Bearbeiter bleiben am längsten. Die Schwellen sind hoch,
+   weil die Grundschrift mit der Fensterbreite mitwächst (bei 1440 px ist die Liste etwa 87rem breit). */
 .ticketliste .tabelle .betreff { min-width: 13rem; }
-@container liste (max-width: 74rem) {
+.ticketliste .kunde-ersatz { display: none; }
+@container liste (max-width: 96rem) {
   .ticketliste .kopf-alter, .ticketliste .spalte-alter { display: none; }
+}
+@container liste (max-width: 90rem) {
+  .ticketliste .kopf-kategorie, .ticketliste .spalte-kategorie { display: none; }
+}
+@container liste (max-width: 82rem) {
+  .ticketliste .kopf-kunde, .ticketliste .spalte-kunde { display: none; }
+  .ticketliste .kunde-ersatz { display: block; }
+}
+@container liste (max-width: 60rem) {
+  .ticketliste .kopf-wartezeit, .ticketliste .spalte-wartezeit { display: none; }
 }
 
 /* Umschalter Liste / Board */

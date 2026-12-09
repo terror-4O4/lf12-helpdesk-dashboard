@@ -11,7 +11,7 @@ import {
   slaAmpel, spamOffen, stapelBalken, stil, ticketNr, ticketPrioBadge,
 } from "../hilfen.js";
 import {
-  anzeigeName, kundeName, meldung, neuZeichnen, ticketErsetzen, zustand,
+  anzeigeName, kundeName, meldung, mitarbeiterListe, neuZeichnen, ticketErsetzen, zustand,
 } from "../zustand.js";
 import { ticketTabelle } from "./tickets.js";
 
@@ -25,9 +25,15 @@ export function zeigeUebersicht(ziel) {
   const unbewertet = offen.filter((t) => !t.ki?.prioritaet && !t.ki_bewertung_laeuft);
   const loesbar = handlungsbedarf.filter((t) => t.ki?.ursachen?.length);
 
+  // Rechte Spalte: leere Karten schrumpfen. Sind beide leer, bekommt der Handlungsbedarf
+  // die ganze Breite und die zwei Karten stehen als schmale Leiste darunter.
+  const rechts = [schnellLoesbar(loesbar), meineTickets(offen, bezugszeit)];
+  const rechtsLeer = rechts.every((karte) => karte.className.includes("ist-leer"));
+
   fuege(ziel,
+    zustand.mitarbeiter ? null : anmeldeLeiste(),
     lage(alle, offen, handlungsbedarf, loesbar, unbewertet, bezugszeit),
-    h("div", { class: "raster-uebersicht" },
+    h("div", { class: `raster-uebersicht${rechtsLeer ? " rechts-kompakt" : ""}` },
       h("section", { class: "karte karte-haupt bereich-queue", "aria-labelledby": "t-handlung" },
         h("div", { class: "karte-kopf" },
           h("h2", { id: "t-handlung" }, "Handlungsbedarf",
@@ -36,9 +42,7 @@ export function zeigeUebersicht(ziel) {
         handlungsbedarf.length
           ? ticketTabelle(handlungsbedarf, { kompakt: true, bezugszeit })
           : h("p", { class: "leer" }, "Alles erledigt. Gerade wartet kein Ticket auf eine Reaktion.")),
-      h("div", { class: "bereich-rechts" },
-        schnellLoesbar(loesbar),
-        meineTickets(offen, bezugszeit))),
+      h("div", { class: "bereich-rechts" }, rechts)),
   );
 }
 
@@ -71,13 +75,15 @@ function lage(alle, offen, handlungsbedarf, loesbar, unbewertet, bezugszeit) {
 
 // --- 3. Schnell lösbar: Tickets mit bekannter Lösung aus einem früheren Fall ------------
 function schnellLoesbar(liste) {
-  const karte = h("section", { class: "karte karte-ki bereich-loesbar", "aria-labelledby": "t-loesbar" },
+  const karte = h("section", {
+    class: `karte karte-ki bereich-loesbar${liste.length ? "" : " ist-leer"}`, "aria-labelledby": "t-loesbar",
+  },
     h("div", { class: "karte-kopf" },
       h("h2", { id: "t-loesbar" }, kiMarke("Schnell lösbar"), h("span", { class: "karte-zahl" }, String(liste.length))),
       h("span", { class: "hinweis" }, "Lösung aus einem gelösten Fall")));
   if (!liste.length) {
     karte.append(h("p", { class: "leer" },
-      "Noch keine bekannte Lösung. Sobald die KI zu einem offenen Ticket einen ähnlichen gelösten Fall findet, steht es hier."));
+      "Noch keine bekannte Lösung. Findet die KI zu einem offenen Ticket einen ähnlichen gelösten Fall, steht es hier."));
     return karte;
   }
   const kurz = (text, max = 110) => (text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, "")} …` : text);
@@ -198,20 +204,39 @@ export function hinweisUnbewertet(liste, mitzaehlen = () => {}) {
   return leiste;
 }
 
+// --- Wer bist du? ----------------------------------------------------------
+// Ohne gewählten Mitarbeiter fehlen "Meine Tickets" und "Übernehmen". Darum fragt die
+// Übersicht als Erstes danach. Ein Klick nutzt die Auswahl in der Kopfzeile, damit
+// Speichern, To-dos und Meldung genauso laufen wie dort.
+function anmeldeLeiste() {
+  const waehlen = (kuerzel) => {
+    const auswahl = document.getElementById("mitarbeiter");
+    if (!auswahl) return;
+    auswahl.value = kuerzel;
+    auswahl.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  return h("section", { class: "anmelde-leiste", "aria-labelledby": "t-anmelden" },
+    h("h2", { id: "t-anmelden" }, "Wer bist du?"),
+    h("span", { class: "anmelde-text" }, "Dann zeigt die Übersicht deine Tickets und du kannst Tickets übernehmen."),
+    h("div", { class: "anmelde-wahl", role: "group", "aria-label": "Mitarbeiter wählen" },
+      mitarbeiterListe().map((m) => h("button", { type: "button", class: "chip", onclick: () => waehlen(m) }, anzeigeName(m)))));
+}
+
 // --- Meine Tickets --------------------------------------------------------
 function meineTickets(offen, bezugszeit) {
   const ich = zustand.mitarbeiter;
-  const karte = h("section", { class: "karte bereich-meine", "aria-labelledby": "t-meine" },
+  const meine = ich
+    ? offen.filter((t) => t.zugewiesen_an === ich).sort((a, b) => nachDringlichkeit(a, b, bezugszeit))
+    : [];
+  const karte = h("section", { class: `karte bereich-meine${meine.length ? "" : " ist-leer"}`, "aria-labelledby": "t-meine" },
     h("div", { class: "karte-kopf" },
       h("h2", { id: "t-meine" }, ich ? `Meine Tickets (${anzeigeName(ich)})` : "Meine Tickets")));
 
   if (!ich) {
-    karte.append(h("p", { class: "leer" }, "Oben rechts auswählen, wer du bist. Dann stehen hier deine Tickets."));
+    karte.append(h("p", { class: "leer" }, "Oben auswählen, wer du bist. Dann stehen hier deine Tickets."));
     return karte;
   }
 
-  const meine = offen.filter((t) => t.zugewiesen_an === ich)
-    .sort((a, b) => nachDringlichkeit(a, b, bezugszeit));
   if (!meine.length) {
     karte.append(h("p", { class: "leer" }, "Dir ist gerade nichts zugewiesen."));
     return karte;

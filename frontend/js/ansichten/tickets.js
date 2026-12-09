@@ -223,6 +223,8 @@ function filtern(tickets, f, bezugszeit) {
 
 // Tabelle, die auch die Übersicht verwendet. Ganze Zeile ist klickbar.
 // kompakt (Übersicht): Kunde unter dem Betreff, ohne Kategorie, Bearbeiter, Ticketalter.
+// Volle Liste: jede Zelle trägt die Klasse spalte-<name>. Das CSS blendet je nach Breite
+// Spalten aus; fehlt die Kundenspalte, steht der Kunde unter dem Betreff (kunde-ersatz).
 // sortiere: Funktion(spalte) macht die Überschriften klickbar.
 export function ticketTabelle(tickets, {
   kompakt = false, bezugszeit = jetzt(), sortierung = null, richtung = "auf", sortiere = null,
@@ -242,26 +244,27 @@ export function ticketTabelle(tickets, {
 
   const zelle = {
     sla: (t) => h("td", { class: "spalte-sla" }, slaAmpel(t, "kurz", bezugszeit), slaSchiene(t, bezugszeit)),
-    nr: (t) => h("td", { class: "nr" }, h("a", { href: `#/ticket/${t.id}` }, ticketNr(t.id))),
-    betreff: (t) => h("td", { class: "betreff", title: t.titel },
+    nr: (t) => h("td", { class: "nr spalte-nr" }, h("a", { href: `#/ticket/${t.id}` }, ticketNr(t.id))),
+    betreff: (t) => h("td", { class: "betreff spalte-betreff", title: t.titel },
       h("span", { class: "betreff-titel" },
         h("a", { href: `#/ticket/${t.id}`, class: "betreff-nr" }, ticketNr(t.id)), t.titel, spamBadge(t)),
       kompakt ? h("span", { class: "betreff-kunde" }, kundeName(t.kunde),
         t.status === "antwort_erhalten" ? h("span", { class: "status-inline" }, "Antwort erhalten") : null,
         t.ki?.ursachen?.length ? h("span", { class: "loesung-bekannt", title: "Die KI hat einen ähnlichen gelösten Fall gefunden" },
-          "✦ Lösung bekannt") : null) : null),
+          "✦ Lösung bekannt") : null)
+        : h("span", { class: "betreff-kunde kunde-ersatz" }, kundeName(t.kunde))),
     kunde: (t) => h("td", { class: "gedimmt spalte-kunde", title: kundeName(t.kunde) }, kundeName(t.kunde)),
-    kategorie: (t) => h("td", {}, t.ki?.kategorie
+    kategorie: (t) => h("td", { class: "spalte-kategorie" }, t.ki?.kategorie
       ? h("span", { class: "kategorie", title: "Kategorie von der KI" }, t.ki.kategorie, h("span", { class: "ki-zeichen-klein" }, " ✦"))
       : h("span", { class: "gedimmt" }, "–")),
-    status: (t) => h("td", {}, statusBadge(t.status)),
-    prioritaet: (t) => h("td", {}, istImSpamfilter(t) ? "–" : ticketPrioBadge(t)),
-    bearbeiter: (t) => h("td", {}, t.zugewiesen_an ? anzeigeName(t.zugewiesen_an) : h("span", { class: "gedimmt" }, "–")),
+    status: (t) => h("td", { class: "spalte-status" }, statusBadge(t.status)),
+    prioritaet: (t) => h("td", { class: "spalte-prioritaet" }, istImSpamfilter(t) ? "–" : ticketPrioBadge(t)),
+    bearbeiter: (t) => h("td", { class: "spalte-bearbeiter" }, t.zugewiesen_an ? anzeigeName(t.zugewiesen_an) : h("span", { class: "gedimmt" }, "–")),
     alter: (t) => h("td", { class: "gedimmt spalte-alter", title: t.erstellt_am },
       zeit(t.erstellt_am) ? dauer((bezugszeit - zeit(t.erstellt_am)) / 60000) : "–"),
     wartezeit: (t) => {
       const warten = wartezeit(t, bezugszeit);
-      return h("td", { class: "gedimmt", title: warten ? `Wartezeit auf ${warten.auf}` : null },
+      return h("td", { class: "gedimmt spalte-wartezeit", title: warten ? `Wartezeit auf ${warten.auf}` : null },
         warten ? dauer(warten.minuten) : "–");
     },
   };
