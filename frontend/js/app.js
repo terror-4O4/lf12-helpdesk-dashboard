@@ -68,6 +68,37 @@ function zaehleHoch(ziel) {
   }
 }
 
+// Beim Neuzeichnen derselben Ansicht (alle 10 s, neue Tickets) bleiben Listen dort,
+// wo man hingescrollt hat. Zuordnung über Tag, Klasse und Reihenfolge.
+function scrollStellen(wurzel) {
+  const stellen = [];
+  const zaehler = new Map();
+  for (const el of wurzel.querySelectorAll("*")) {
+    const schluessel = `${el.tagName}.${el.getAttribute("class") ?? ""}`;
+    const nr = zaehler.get(schluessel) ?? 0;
+    zaehler.set(schluessel, nr + 1);
+    stellen.push({ el, schluessel, nr });
+  }
+  return stellen;
+}
+
+function merkeScroll(ziel) {
+  const stand = scrollStellen(ziel)
+    .filter(({ el }) => el.scrollTop || el.scrollLeft)
+    .map(({ el, schluessel, nr }) => ({ schluessel, nr, top: el.scrollTop, left: el.scrollLeft }));
+  return { seite: ziel.scrollTop, stand };
+}
+
+function setzeScrollZurueck(ziel, { seite, stand }) {
+  ziel.scrollTop = seite;
+  if (!stand.length) return;
+  const neu = new Map(scrollStellen(ziel).map(({ el, schluessel, nr }) => [`${schluessel}#${nr}`, el]));
+  for (const { schluessel, nr, top, left } of stand) {
+    const el = neu.get(`${schluessel}#${nr}`);
+    if (el) { el.scrollTop = top; el.scrollLeft = left; }
+  }
+}
+
 function darfAnsichtAktualisieren() {
   return ["uebersicht", "spam", "ki"].includes(leseAdresse().name)
     && !document.activeElement?.closest("#inhalt :focus, #mitarbeiter, #assistent")
@@ -101,12 +132,14 @@ async function zeichnen({ neuLaden = true, imHintergrund = false } = {}) {
     const schluessel = `${adresse.name}/${adresse.teile.join("/")}`;
     const auftritt = !imHintergrund && schluessel !== letzteAnsicht;
     letzteAnsicht = schluessel;
+    const scrollStand = auftritt ? null : merkeScroll(ziel);
     document.body.dataset.ansicht = adresse.name;
     ziel.classList.toggle("auftritt", auftritt);
     leeren(ziel);
     const titel = await ansicht.zeige(ziel, adresse);
     setzeTitel(titel || ansicht.titel);
     if (auftritt) zaehleHoch(ziel);
+    else setzeScrollZurueck(ziel, scrollStand);
   } catch (fehler) {
     if (imHintergrund) return;
     leeren(ziel);

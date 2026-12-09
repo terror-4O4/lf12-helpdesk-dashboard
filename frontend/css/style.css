@@ -506,6 +506,8 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 .tabelle { width: 100%; border-collapse: separate; border-spacing: 0; }
 .tabelle th {
   position: sticky; top: 0; z-index: 1;
+  /* deckt nach oben ab, falls Safari den klebenden Kopf beim Scrollen kurz zu tief setzt */
+  box-shadow: 0 -0.75rem 0 var(--flaeche);
   text-align: left; font-weight: 500; font-size: 0.8125rem; color: var(--text-3);
   padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--rand); white-space: nowrap;
   background: var(--flaeche);
@@ -1101,13 +1103,13 @@ details[open] > summary::before { transform: rotate(45deg); }
 /* --- Auftritt: nur beim Wechsel in eine Ansicht, nicht beim Hintergrund-Abgleich ---- */
 @keyframes einblenden { from { opacity: 0; transform: translateY(0.375rem); } }
 @keyframes wachsen { from { transform: scaleX(0); } }
-.inhalt.auftritt > * { animation: einblenden 380ms var(--weich) both; }
+.inhalt.auftritt > * { animation: einblenden 380ms var(--weich) backwards; }
 .inhalt.auftritt > :nth-child(2) { animation-delay: 50ms; }
 .inhalt.auftritt > :nth-child(3) { animation-delay: 100ms; }
 .inhalt.auftritt > :nth-child(4) { animation-delay: 150ms; }
 .inhalt.auftritt .stapel-teil, .inhalt.auftritt .messer-wert,
-.inhalt.auftritt .schiene-wert, .inhalt.auftritt .aehnlich-wert { animation: wachsen 700ms var(--weich) both 200ms; }
-.inhalt.auftritt .bereich-queue tbody tr { animation: einblenden 360ms var(--weich) both; }
+.inhalt.auftritt .schiene-wert, .inhalt.auftritt .aehnlich-wert { animation: wachsen 700ms var(--weich) backwards 200ms; }
+.inhalt.auftritt .bereich-queue tbody tr { animation: einblenden 360ms var(--weich) backwards; }
 .inhalt.auftritt .bereich-queue tbody tr:nth-child(1) { animation-delay: 140ms; }
 .inhalt.auftritt .bereich-queue tbody tr:nth-child(2) { animation-delay: 170ms; }
 .inhalt.auftritt .bereich-queue tbody tr:nth-child(3) { animation-delay: 200ms; }
