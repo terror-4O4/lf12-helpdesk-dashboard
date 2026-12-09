@@ -1,17 +1,19 @@
-// Übersicht: Kennzahlen, Handlungsbedarf, eigene Tickets, KI-Assistent direkt zum Fragen.
-// Ziel laut Antrag: alles Wichtige auf einen Blick, ohne Scrollen.
+// Übersicht in einer festen Lesereihenfolge:
+// 1. Was brennt? (Lage: eine Leitzahl und ein Satz)
+// 2. Was mache ich als Nächstes? (Handlungsbedarf, groß)
+// 3. Wie hilft die KI? (schnell lösbare Tickets mit bekannter Lösung, Frage an die KI in der Kopfzeile)
+// Statistik zur KI steht auf der eigenen Seite "KI-Qualität".
 
 import { api } from "../api.js";
 import { PRIORITAET, STATUS } from "../config.js";
 import {
-  alter, fuege, h, hatHandlungsbedarf, istOffen, istImSpamfilter, jetzt, kiMarke, leeren, nachDringlichkeit, sla,
+  alter, fuege, h, hatHandlungsbedarf, istOffen, istImSpamfilter, jetzt, kiMarke, nachDringlichkeit, sla,
   slaAmpel, spamOffen, stapelBalken, stil, ticketNr, ticketPrioBadge,
 } from "../hilfen.js";
 import {
   anzeigeName, kundeName, meldung, neuZeichnen, ticketErsetzen, zustand,
 } from "../zustand.js";
 import { ticketTabelle } from "./tickets.js";
-import { BEISPIELE_START, FAEHIGKEITEN_KURZ, frageAnAssistent } from "./assistent.js";
 
 export function zeigeUebersicht(ziel) {
   const alle = zustand.tickets;
@@ -20,13 +22,11 @@ export function zeigeUebersicht(ziel) {
   const handlungsbedarf = offen
     .filter(hatHandlungsbedarf)
     .sort((a, b) => nachDringlichkeit(a, b, bezugszeit));
-  const unbewertet = offen.filter((t) => !t.ki?.prioritaet);
+  const unbewertet = offen.filter((t) => !t.ki?.prioritaet && !t.ki_bewertung_laeuft);
+  const loesbar = handlungsbedarf.filter((t) => t.ki?.ursachen?.length);
 
-  // Lageleiste: Kennzahlen und Prioritätsverteilung in einem Lagebild
   fuege(ziel,
-    h("section", { class: "lage", "aria-label": "Lagebild" },
-      kennzahlen(alle, offen, bezugszeit),
-      prioVerteilung(offen)),
+    lage(alle, offen, handlungsbedarf, loesbar, unbewertet, bezugszeit),
     h("div", { class: "raster-uebersicht" },
       h("section", { class: "karte karte-haupt bereich-queue", "aria-labelledby": "t-handlung" },
         h("div", { class: "karte-kopf" },
@@ -36,32 +36,62 @@ export function zeigeUebersicht(ziel) {
         handlungsbedarf.length
           ? ticketTabelle(handlungsbedarf, { kompakt: true, bezugszeit })
           : h("p", { class: "leer" }, "Alles erledigt. Gerade wartet kein Ticket auf eine Reaktion.")),
-      kiImBetrieb(alle, unbewertet),
-      meineTickets(offen, bezugszeit),
-      assistentKarte()),
+      h("div", { class: "bereich-rechts" },
+        schnellLoesbar(loesbar),
+        meineTickets(offen, bezugszeit))),
   );
 }
 
-// --- Kennzahlen -----------------------------------------------------------
-function kennzahlen(alle, offen, bezugszeit) {
-  const kachel = (titel, wert, link, art = "") =>
-    h("a", { class: `kachel ${art}${wert ? "" : " kachel-null"}`, href: link },
-      h("span", { class: "kachel-wert" }, String(wert)),
-      h("span", { class: "kachel-titel" }, titel));
-
-  const zaehle = (fn) => offen.filter(fn).length;
-  const slaRot = zaehle((t) => sla(t, bezugszeit).zustand === "rot");
-  const sehrHoch = zaehle((t) => t.prioritaet === "sehr_hoch");
+// --- 1. Lage: eine Leitzahl, ein Satz, die Prioritäten als dünner Balken --------------
+function lage(alle, offen, handlungsbedarf, loesbar, unbewertet, bezugszeit) {
+  const ueberSla = offen.filter((t) => sla(t, bezugszeit).zustand === "rot").length;
+  const zaehle = (status) => offen.filter((t) => t.status === status).length;
   const spam = alle.filter(spamOffen).length;
+  const link = (href, text) => h("a", { href, class: "lage-link" }, text);
 
-  return h("div", { class: "kacheln" },
-    kachel("Neu", zaehle((t) => t.status === "neu"), "#/tickets?status=neu"),
-    kachel("Antwort erhalten", zaehle((t) => t.status === "antwort_erhalten"), "#/tickets?status=antwort_erhalten"),
-    kachel("In Bearbeitung", zaehle((t) => t.status === "in_bearbeitung"), "#/tickets?status=in_bearbeitung"),
-    kachel(PRIORITAET.sehr_hoch, sehrHoch, "#/tickets?prioritaet=sehr_hoch", sehrHoch ? "kachel-warn" : ""),
-    kachel("SLA überschritten", slaRot, "#/tickets?sla=rot", slaRot ? "kachel-rot" : ""),
-    kachel("Spam / Werbung", spam, "#/spam"),
-  );
+  const satz = h("p", { class: "lage-satz" },
+    link("#/tickets?status=offen", `${offen.length} offene Tickets`), ", davon ",
+    link("#/tickets?status=neu", `${zaehle("neu")} neu`), " und ",
+    link("#/tickets?status=antwort_erhalten", `${zaehle("antwort_erhalten")} mit Kundenantwort`), ". ",
+    loesbar.length
+      ? h("span", { class: "lage-ki" }, kiMarke(`Für ${loesbar.length} kennt die KI schon eine Lösung.`), " ")
+      : null,
+    spam ? [link("#/spam", spam === 1 ? "1 Spamverdacht" : `${spam} Spamverdachte`),
+      spam === 1 ? " wartet auf deine Entscheidung." : " warten auf deine Entscheidung."] : null);
+
+  return h("section", { class: "lage", "aria-label": "Lage" },
+    h("a", { class: `lage-leitzahl${ueberSla ? " ist-rot" : ""}`, href: "#/tickets?sla=rot" },
+      h("span", { class: "lage-zahl" }, String(ueberSla)),
+      h("span", { class: "lage-zahl-text" }, ueberSla ? "über der Reaktionszeit (SLA)" : "Alle Tickets in der Reaktionszeit")),
+    h("div", { class: "lage-mitte" },
+      satz,
+      unbewertet.length ? hinweisUnbewertet(unbewertet) : null),
+    prioVerteilung(offen));
+}
+
+// --- 3. Schnell lösbar: Tickets mit bekannter Lösung aus einem früheren Fall ------------
+function schnellLoesbar(liste) {
+  const karte = h("section", { class: "karte karte-ki bereich-loesbar", "aria-labelledby": "t-loesbar" },
+    h("div", { class: "karte-kopf" },
+      h("h2", { id: "t-loesbar" }, kiMarke("Schnell lösbar"), h("span", { class: "karte-zahl" }, String(liste.length))),
+      h("span", { class: "hinweis" }, "Lösung aus einem gelösten Fall")));
+  if (!liste.length) {
+    karte.append(h("p", { class: "leer" },
+      "Noch keine bekannte Lösung. Sobald die KI zu einem offenen Ticket einen ähnlichen gelösten Fall findet, steht es hier."));
+    return karte;
+  }
+  const kurz = (text, max = 110) => (text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, "")} …` : text);
+  karte.append(h("ul", { class: "liste-kurz liste-loesbar" }, liste.map((t) => {
+    const u = t.ki.ursachen[0];
+    return h("li", {},
+      h("a", { href: `#/ticket/${t.id}`, class: "zeile-link" },
+        h("span", { class: "nr" }, ticketNr(t.id)),
+        h("span", { class: "titel-kurz" }, t.titel),
+        ticketPrioBadge(t)),
+      h("span", { class: "unterzeile" },
+        h("strong", {}, u.fremdkunde ? "Anderer Kunde: " : `Wie ${ticketNr(u.tickets[0])}: `), kurz(u.loesungsweg)));
+  })));
+  return karte;
 }
 
 // --- Offene Tickets nach Priorität ------------------------------------------
@@ -83,7 +113,7 @@ function prioVerteilung(offen) {
 
 // --- KI im Betrieb ---------------------------------------------------------
 // Live aus den Tickets: Wie oft übernimmt der Support die KI-Vorschläge?
-function kiImBetrieb(alle, unbewertet = []) {
+export function kiImBetrieb(alle, unbewertet = []) {
   const bewertet = alle.filter((t) => t.ki?.prioritaet);
   const ohneSpam = bewertet.filter((t) => !t.ki.spam);
   const korrigiert = ohneSpam.filter((t) => t.prioritaet_quelle === "manuell" && t.prioritaet !== t.ki.prioritaet);
@@ -127,7 +157,7 @@ function kiImBetrieb(alle, unbewertet = []) {
 }
 
 // --- Noch nicht bewertete Tickets -----------------------------------------
-function hinweisUnbewertet(liste, mitzaehlen = () => {}) {
+export function hinweisUnbewertet(liste, mitzaehlen = () => {}) {
   const text = h("span", { class: "ki-bewerten-text" },
     `${liste.length} noch nicht bewertet`);
   const knopf = h("button", { class: "knopf knopf-ki" }, "✦ Jetzt bewerten");
@@ -147,7 +177,12 @@ function hinweisUnbewertet(liste, mitzaehlen = () => {}) {
       text.textContent = `#${t.id} ${t.titel}`;
       try {
         await api.analysieren(t.id);
-        ticketErsetzen(await api.ticket(t.id));
+        let aktuell = await api.ticket(t.id);
+        if (!spamOffen(aktuell)) {
+          await api.loesungsvorschlag(t.id);
+          aktuell = await api.ticket(t.id);
+        }
+        ticketErsetzen(aktuell);
       } catch (e) {
         fehler += 1;
         if (fehler === 1) meldung(`#${t.id}: ${e.message}`, "fehler");
@@ -191,37 +226,4 @@ function meineTickets(offen, bezugszeit) {
         ticketPrioBadge(t)),
       h("span", { class: "unterzeile" }, `${kundeName(t.kunde)}, ${STATUS[t.status]}, ${alter(t.erstellt_am, bezugszeit)}`)))));
   return karte;
-}
-
-// --- KI-Assistent direkt in der Übersicht --------------------------------------
-// Der wichtigste Nutzen für den Support steht dort, wo man zuerst hinschaut:
-// Frage eintippen oder Beispiel anklicken, die Antwort erscheint rechts im Assistenten.
-function assistentKarte() {
-  const eingabe = h("input", {
-    type: "text", maxlength: 500, placeholder: "z. B. Outlook startet nicht. Was prüfe ich?",
-    "aria-label": "Frage an den KI-Assistenten",
-  });
-  const formular = h("form", { class: "assistent-schnell" }, eingabe,
-    h("button", { class: "knopf knopf-ki", type: "submit" }, "✦ Fragen"));
-  formular.addEventListener("submit", (ev) => {
-    ev.preventDefault();
-    const frage = eingabe.value.trim();
-    if (!frage) {
-      eingabe.focus();
-      return;
-    }
-    eingabe.value = "";
-    frageAnAssistent(frage);
-  });
-
-  return h("section", { class: "karte karte-ki bereich-assistent", "aria-labelledby": "t-assistent" },
-    h("div", { class: "karte-kopf" },
-      h("h2", { id: "t-assistent" }, kiMarke("KI-Assistent")),
-      h("span", { class: "hinweis", title: "Die Anfrage geht nur an den lokalen KI-Server" }, "läuft lokal")),
-    h("ul", { class: "nutzen-liste" }, FAEHIGKEITEN_KURZ.map((text) => h("li", {}, text))),
-    formular,
-    h("div", { class: "vorschlaege-reihe" },
-      BEISPIELE_START.map((frage) => h("button", {
-        class: "knopf-chip", type: "button", onclick: () => frageAnAssistent(frage),
-      }, frage))));
 }

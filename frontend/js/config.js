@@ -56,3 +56,17 @@ export const STATUS_ABFRAGE_MS = 30000;
 export const NEUE_TICKETS_ABFRAGE_MS = 10000;
 // Maximale Länge einer Frage an /api/ki/frage (Grenze im Backend)
 export const MAX_FRAGE = 2000;
+
+// Messergebnisse aus den Tests mit dem echten Modell (Gemma 4 26B-A4B, lokal), für die Seite KI-Qualität.
+// Quelle: docs/test-und-demo.md und das Testprotokoll. Bei neuen Messungen hier nachtragen.
+export const MESSUNGEN = {
+  stand: "Gemma 4 26B-A4B, gemessen am 01.12.2026 (T23 bis T25)",
+  werte: [
+    { name: "Priorität, Kategorie und Spam richtig (30 Referenztickets)", richtig: 89, von: 90 },
+    { name: "Priorität und Kategorie bei neuen Prüftickets", richtig: 59, von: 60 },
+    { name: "Spam und Phishing erkannt", richtig: 30, von: 30 },
+    { name: "Passender gelöster Fall gefunden (RAG, Abnahme)", richtig: 12, von: 12 },
+    { name: "Fundstelle in der Kundenakte", richtig: 11, von: 11 },
+    { name: "Robustheit: Unsinn, Angriffe, Prompt-Injection", richtig: 37, von: 37 },
+  ],
+};

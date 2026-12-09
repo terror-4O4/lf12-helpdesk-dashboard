@@ -13,7 +13,8 @@ import { zeigeTickets } from "./ansichten/tickets.js";
 import { zeigeTicket } from "./ansichten/ticket.js";
 import { zeigeSpam } from "./ansichten/spam.js";
 import { oeffneNeuesTicket } from "./ansichten/neues-ticket.js";
-import { aktualisiereAssistent, initAssistent } from "./ansichten/assistent.js";
+import { aktualisiereAssistent, frageAnAssistent, initAssistent, oeffneAssistent } from "./ansichten/assistent.js";
+import { zeigeKiQualitaet } from "./ansichten/ki-qualitaet.js";
 import { initTodos, oeffneTodos, zeichneTodos } from "./ansichten/todos.js";
 import { initTheme } from "./theme.js";
 
@@ -22,6 +23,7 @@ const ANSICHTEN = {
   tickets: { titel: "Tickets", zeige: zeigeTickets },
   ticket: { titel: "Ticket", zeige: zeigeTicket, nav: "tickets" },
   spam: { titel: "Spam / Werbung", zeige: zeigeSpam },
+  ki: { titel: "KI-Qualität", zeige: zeigeKiQualitaet },
 };
 
 // "#/tickets?status=neu" -> { name: "tickets", teile: [], abfrage: URLSearchParams }
@@ -51,7 +53,7 @@ const wenigBewegung = window.matchMedia("(prefers-reduced-motion: reduce)");
 // Kennzahlen zählen beim Öffnen der Übersicht kurz hoch
 function zaehleHoch(ziel) {
   if (wenigBewegung.matches) return;
-  for (const el of ziel.querySelectorAll(".kachel-wert, .ki-zahlen strong")) {
+  for (const el of ziel.querySelectorAll(".lage-zahl, .ki-zahlen strong")) {
     const ende = Number(el.textContent);
     if (!Number.isFinite(ende) || ende <= 0) continue;
     const start = performance.now();
@@ -67,7 +69,7 @@ function zaehleHoch(ziel) {
 }
 
 function darfAnsichtAktualisieren() {
-  return ["uebersicht", "spam"].includes(leseAdresse().name)
+  return ["uebersicht", "spam", "ki"].includes(leseAdresse().name)
     && !document.activeElement?.closest("#inhalt :focus, #mitarbeiter, #assistent")
     && !document.querySelector("dialog[open], #inhalt button:disabled");
 }
@@ -194,6 +196,17 @@ function start() {
 
   document.getElementById("neues-ticket").addEventListener("click", oeffneNeuesTicket);
   document.getElementById("todos-oeffnen").addEventListener("click", oeffneTodos);
+  // Frage an die KI aus der Kopfzeile: im Ticket mit dem Ticket als Kontext, sonst allgemein
+  document.getElementById("ki-frage").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const feld = document.getElementById("ki-frage-text");
+    const frage = feld.value.trim();
+    feld.value = "";
+    const ticket = ticketFuerAssistent();
+    if (!frage) oeffneAssistent(ticket || null);
+    else if (ticket) { oeffneAssistent(ticket, frage); document.querySelector("#assistent form")?.requestSubmit(); }
+    else frageAnAssistent(frage);
+  });
   document.getElementById("mitarbeiter").addEventListener("change", (e) => {
     mitarbeiterSetzen(e.target.value);
     zeichneTodos();

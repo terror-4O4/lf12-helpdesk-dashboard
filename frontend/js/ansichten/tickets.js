@@ -228,11 +228,11 @@ export function ticketTabelle(tickets, {
   kompakt = false, bezugszeit = jetzt(), sortierung = null, richtung = "auf", sortiere = null,
 } = {}) {
   const spalten = kompakt
-    ? ["sla", "betreff", "status", "prioritaet", "wartezeit"]
+    ? ["sla", "betreff", "prioritaet"]
     : ["sla", "betreff", "kunde", "kategorie", "status", "prioritaet", "bearbeiter", "alter", "wartezeit"];
 
   const kopfzelle = (s) => {
-    const titel = kompakt && s === "betreff" ? "Ticket und Kunde" : SPALTEN[s].titel;
+    const titel = kompakt && s === "betreff" ? "Ticket und Kunde" : kompakt && s === "sla" ? "Dringlichkeit" : SPALTEN[s].titel;
     if (!sortiere) return h("th", { scope: "col", class: `kopf-${s}` }, titel);
     const aktiv = sortierung === s;
     return h("th", { scope: "col", class: `kopf-${s}`, "aria-sort": aktiv ? (richtung === "auf" ? "ascending" : "descending") : "none" },

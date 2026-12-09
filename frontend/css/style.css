@@ -298,19 +298,14 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 
 .raster-uebersicht {
   display: grid; gap: var(--luecke);
-  grid-template-columns: minmax(0, 1.75fr) minmax(19rem, 1fr);
-  grid-template-rows: max-content minmax(7rem, 1fr) max-content;
-  grid-template-areas: "queue ki" "queue meine" "queue assistent";
-  flex: 1 1 0 !important; min-height: 28rem;
-}
-@container inhalt (max-width: 80rem) {
-  .raster-uebersicht { grid-template-columns: minmax(0, 1.9fr) minmax(17.5rem, 1fr); }
+  grid-template-columns: minmax(0, 2fr) minmax(19rem, 1fr);
+  grid-template-areas: "queue rechts";
+  flex: 1 1 0 !important; min-height: 24rem;
 }
 /* Handlungsbedarf schmal: Statusspalte sparen, "Antwort erhalten" steht dann am Kunden */
 .bereich-queue { container: queue / inline-size; }
-.status-inline { display: none; margin-left: 0.5rem; color: var(--tuerkis); font-weight: 600; }
+.status-inline { display: inline; margin-left: 0.5rem; color: var(--tuerkis); font-weight: 600; }
 @container queue (max-width: 50rem) {
-  .tabelle-kompakt th:nth-child(3), .tabelle-kompakt td:nth-child(3) { display: none; }
   .status-inline { display: inline; }
 }
 /* Handy: jede Zeile als kleine Karte, Betreff in voller Breite */
@@ -327,87 +322,80 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
   .tabelle-kompakt td.betreff { grid-area: betreff; width: auto; max-width: none; min-width: 0; }
   .tabelle-kompakt td.spalte-sla { grid-area: sla; width: auto; display: flex; align-items: center; gap: 0.625rem; }
   .tabelle-kompakt td.spalte-sla .schiene { margin-top: 0; width: 4rem; }
-  .tabelle-kompakt td:nth-child(4) { grid-area: prio; }
-  .tabelle-kompakt td:nth-child(5) { display: none; }
+  .tabelle-kompakt td:nth-child(3) { grid-area: prio; }
 }
 .bereich-queue { grid-area: queue; }
-.bereich-ki { grid-area: ki; }
-.bereich-meine { grid-area: meine; }
-.bereich-assistent { grid-area: assistent; }
-.raster-uebersicht > .karte { min-height: 0; display: flex; flex-direction: column; }
-/* KI-Karte und Assistent haben feste Inhaltshöhe und dürfen nicht gestaucht werden */
-.raster-uebersicht > .bereich-ki, .raster-uebersicht > .bereich-assistent { min-height: min-content; }
-.raster-uebersicht .tabelle-huelle, .bereich-meine .liste-kurz { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.bereich-rechts { grid-area: rechts; display: flex; flex-direction: column; gap: var(--luecke); min-height: 0; }
+.raster-uebersicht > .karte, .bereich-rechts > .karte { min-height: 0; display: flex; flex-direction: column; }
+.bereich-rechts > .karte { flex: 1 1 0; }
+.raster-uebersicht .tabelle-huelle, .bereich-rechts .liste-kurz { flex: 1 1 auto; min-height: 0; overflow: auto; }
 .bereich-queue .tabelle-huelle { margin: 0 -1.25rem -1.125rem; padding: 0 1.25rem; }
-
-/* Große Monitore: drei Spalten */
+/* Große Monitore: rechte Spalte etwas breiter */
 @container inhalt (min-width: 92rem) {
-  .raster-uebersicht {
-    grid-template-columns: minmax(0, 1.9fr) minmax(18rem, 1fr) minmax(18rem, 1fr);
-    grid-template-rows: max-content minmax(0, 1fr);
-    grid-template-areas: "queue meine ki" "queue meine assistent";
-  }
-  .raster-uebersicht > .bereich-ki, .raster-uebersicht > .bereich-assistent { align-self: start; }
+  .raster-uebersicht { grid-template-columns: minmax(0, 1.8fr) minmax(22rem, 1fr); }
 }
-/* Schmal (Tablet, Assistent offen auf kleinem Laptop, Handy): untereinander, Seite scrollt */
+/* Schmal: untereinander, Seite scrollt */
 @container inhalt (max-width: 54rem) {
-  .raster-uebersicht {
-    grid-template-columns: minmax(0, 1fr); grid-template-rows: none;
-    grid-template-areas: "queue" "assistent" "ki" "meine";
-    flex: none !important; min-height: 0;
-  }
-  .raster-uebersicht > .karte { display: block; }
+  .raster-uebersicht { grid-template-columns: minmax(0, 1fr); grid-template-areas: "queue" "rechts"; flex: none !important; min-height: 0; }
+  .raster-uebersicht > .karte, .bereich-rechts > .karte { display: block; }
 }
-/* Niedrige Fenster: lieber die Seite scrollen als winzige Listen */
 @media (max-height: 640px) {
-  .raster-uebersicht { flex: none !important; min-height: 0; grid-template-rows: auto; }
-  .raster-uebersicht .tabelle-huelle, .bereich-meine .liste-kurz { overflow: visible; }
+  .raster-uebersicht { flex: none !important; min-height: 0; }
+  .raster-uebersicht .tabelle-huelle, .bereich-rechts .liste-kurz { overflow: visible; }
 }
 
-/* Lageleiste: ein Lagebild statt vieler Kacheln */
+/* Lage: eine Leitzahl (SLA überschritten), ein Satz, die Prioritäten als dünner Balken */
 .lage {
-  background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--radius-gross);
-  overflow: hidden;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(15rem, 22rem); align-items: center; gap: 0.75rem 1.75rem;
+  padding: 1rem 1.25rem; background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--radius-gross);
 }
-.kacheln { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.kachel {
-  position: relative;
-  display: flex; flex-direction: column; gap: 0.125rem;
-  padding: 0.875rem 1.125rem 0.8125rem;
-  color: var(--text); text-decoration: none;
-  transition: background var(--schnell);
+.lage-leitzahl { display: flex; align-items: baseline; gap: 0.75rem; color: var(--text); text-decoration: none; padding-right: 1.75rem; border-right: 1px solid var(--rand); }
+.lage-zahl { font-size: 3.25rem; line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-feature-settings: "tnum" 0; }
+.lage-zahl-text { max-width: 9rem; font-size: 0.875rem; line-height: 1.3; color: var(--text-2); }
+.lage-leitzahl.ist-rot .lage-zahl { color: var(--rot); }
+.lage-leitzahl:hover .lage-zahl-text { color: var(--text); text-decoration: underline; }
+.lage-mitte { display: grid; gap: 0.625rem; min-width: 0; }
+.lage-satz { font-size: 1.0625rem; line-height: 1.5; }
+.lage-link { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--rand-stark); text-underline-offset: 0.2em; }
+.lage-link:hover { text-decoration-color: currentColor; }
+.lage-ki { white-space: normal; }
+.lage-ki .ki-marke { font-weight: 600; }
+.lage .verteilung { display: grid; gap: 0.5rem; padding: 0; border: none; background: none; }
+.lage .verteilung .stapel { flex: none; }
+.lage .ki-bewerten { margin: 0; }
+@container inhalt (max-width: 70rem) {
+  .lage { grid-template-columns: auto minmax(0, 1fr); }
+  .lage .verteilung { grid-column: 1 / -1; }
 }
-.kachel + .kachel { border-left: 1px solid var(--rand); }
-.kachel:hover { background: var(--flaeche-2); }
-.kachel-wert { font-size: 2rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
-.kachel-titel { font-size: 0.8125rem; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kachel-rot .kachel-wert { color: var(--rot); }
-.kachel-rot::after, .kachel-warn::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--rot);
+@container inhalt (max-width: 40rem) {
+  .lage { grid-template-columns: minmax(0, 1fr); }
+  .lage-leitzahl { border-right: none; padding-right: 0; }
 }
-.kachel-warn::after { background: var(--orange); }
-.kachel-null .kachel-wert { color: var(--text-3); }
-/* Kleiner Signalpunkt bei überschrittener SLA: die einzige Dauerbewegung */
-.kachel-rot .kachel-titel::before {
-  content: ""; display: inline-block; width: 0.45rem; height: 0.45rem; margin-right: 0.4rem; vertical-align: 0.08em;
-  border-radius: 50%; background: var(--rot); animation: signal 2.4s ease-in-out infinite;
+.ki-seite-bewerten { margin-bottom: var(--luecke); }
+
+/* Schnell lösbar */
+.liste-loesbar .unterzeile strong { color: var(--ki); font-weight: 600; }
+
+/* KI-Qualität */
+.raster-ki { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--luecke); align-items: start; }
+.messliste { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.875rem; }
+.messliste li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.375rem 1rem; align-items: baseline; }
+.mess-name { color: var(--text-2); font-size: 0.9375rem; }
+.mess-wert { grid-row: 1; grid-column: 2; font-weight: 600; font-variant-numeric: tabular-nums; }
+.messliste .messer { grid-column: 1 / -1; }
+
+/* Frage an die KI in der Kopfzeile, wie eine Suche */
+.ki-frage {
+  flex: 1 1 18rem; max-width: 38rem; display: flex; align-items: center; gap: 0.5rem; margin: 0 1rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.875rem; border-radius: 999px; background: var(--ki-hg); border: 1px solid var(--ki-rand);
 }
-@keyframes signal {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--rot) 45%, transparent); }
-  50% { box-shadow: 0 0 0 0.3rem transparent; }
-}
-@container inhalt (max-width: 46rem) {
-  .kacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .kachel:nth-child(4) { border-left: none; }
-  .kachel:nth-child(n + 4) { border-top: 1px solid var(--rand); }
-}
-@container inhalt (max-width: 28rem) {
-  .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kachel:nth-child(odd) { border-left: none; }
-  .kachel:nth-child(4) { border-left: 1px solid var(--rand); }
-  .kachel:nth-child(n + 3) { border-top: 1px solid var(--rand); }
-  .kachel-wert { font-size: 1.625rem; }
-}
+.ki-frage:focus-within { border-color: var(--ki); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ki-kraeftig) 22%, transparent); }
+.ki-frage-zeichen { color: var(--ki); font-weight: 700; }
+.ki-frage input { flex: 1; min-width: 0; border: none; background: transparent; color: var(--text); font: inherit; font-size: 0.9375rem; padding: 0.375rem 0; outline: none; }
+.ki-frage input::placeholder { color: var(--text-3); }
+.ki-frage .knopf { border-radius: 999px; height: 2rem; }
+@media (max-width: 1100px) { .ki-frage .knopf { display: none; } }
+@media (max-width: 760px) { .ki-frage { order: 3; flex-basis: 100%; max-width: none; margin: 0.25rem 0 0; } }
 
 /* Prioritätsverteilung = unterer Rand der Lageleiste */
 .verteilung {
@@ -1228,3 +1216,6 @@ details.signal > summary.signal-knopf::before { content: none; }
   .theme-wahl { position: static; }
   .theme-feld { top: calc(100% + 0.25rem); left: 0.75rem; right: 0.75rem; width: auto; }
 }
+
+/* Assistent offen: die Frage läuft im Assistenten weiter, die Kopfzeile bleibt luftig */
+body.assistent-offen .ki-frage { display: none; }

@@ -239,12 +239,12 @@ test("das Board ordnet Tickets nach Status, zeigt leere Spalten und verlinkt jed
   assert.deepEqual(nurGeschlossen.map((s) => kopf(s)[0]), ["Geschlossen"]);
 });
 
-test("der Handlungsbedarf zeigt nur die Wartezeit, die SLA steht als Text in der Zeile", (t) => {
+test("der Handlungsbedarf hat drei Spalten, die Dringlichkeit steht als Text in der Zeile", (t) => {
   testDokument(t);
   const wrapper = ticketTabelle([ticket({ prioritaet: "hoch", seit: 170 })], { kompakt: true, bezugszeit: jetztImTest });
   const [thead, tbody] = wrapper.children[0].children;
   assert.deepEqual(thead.children[0].children.map((el) => el.textContent),
-    ["SLA", "Ticket und Kunde", "Status", "Priorität", "Wartezeit"]);
+    ["Dringlichkeit", "Ticket und Kunde", "Priorität"]);
   assert.equal(tbody.children[0].children[0].textContent, "+50 Min.");
 });
 
