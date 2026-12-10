@@ -31,7 +31,7 @@ from fastapi_offline import FastAPIOffline
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.types import Scope
 
-from backend import antwortentwurf, datenschutz, doku, eingang, ereignisse, gespraech, lagebericht, loesungsweg, ports, rag, rueckfragen, ticketentwurf, ticketfragen, ticketliste, wiki
+from backend import antwortentwurf, datenschutz, doku, eingang, ereignisse, fremdsprache, gespraech, lagebericht, loesungsweg, ports, rag, rueckfragen, ticketentwurf, ticketfragen, ticketliste, wiki
 from backend.adapter.json_dateien import JsonTicketQuelle
 from backend.adapter.markdown_doku import MarkdownDokuQuelle
 from backend.adapter.sqlite_db import SqliteTicketQuelle
@@ -90,6 +90,7 @@ KI_LAGEBERICHT = _schalter("KI_LAGEBERICHT")
 KI_ANTWORTENTWURF = _schalter("KI_ANTWORTENTWURF")
 KI_FEHLENDE_ANGABEN = _schalter("KI_FEHLENDE_ANGABEN")
 KI_LOESUNGSWEG = _schalter("KI_LOESUNGSWEG")
+KI_FREMDSPRACHE = _schalter("KI_FREMDSPRACHE")
 if TICKET_SPEICHER not in ("json", "sqlite"):
     sys.exit(f"ABBRUCH: TICKET_SPEICHER={TICKET_SPEICHER!r} ist unbekannt. Erlaubt: json, sqlite")
 
@@ -526,7 +527,8 @@ def status(modelldetails: bool = False):
 def ki_funktionen() -> dict:
     """Welche KI-Funktionen per Schalter in der .env eingeschaltet sind."""
     return {"lagebericht": KI_LAGEBERICHT, "antwortentwurf": KI_ANTWORTENTWURF,
-            "fehlende_angaben": KI_FEHLENDE_ANGABEN, "loesungsweg": KI_LOESUNGSWEG}
+            "fehlende_angaben": KI_FEHLENDE_ANGABEN, "loesungsweg": KI_LOESUNGSWEG,
+            "fremdsprache": KI_FREMDSPRACHE}
 
 
 # --- Lagebericht ---------------------------------------------------------
@@ -602,6 +604,46 @@ def loesungsweg_formulieren(eingabe: Stichpunkte):
             "dauer_ms": round((time.perf_counter() - start) * 1000)}
 
 
+# --- Fremdsprachige Tickets: Übersetzung ins Deutsche ---------------------
+
+_uebersetzungen: dict[tuple, dict] = {}
+_uebersetzungen_sperre = Lock()
+
+
+@app.post("/api/tickets/{ticket_id}/uebersetzung", tags=["Tickets", "KI"])
+def uebersetzung(ticket_id: int):
+    """Erkennt die Sprache (ohne KI) und übersetzt fremdsprachige Tickets ins Deutsche.
+    Gleicher Text ergibt die zwischengespeicherte Übersetzung. Gespeichert wird nichts."""
+    if not KI_FREMDSPRACHE:
+        return {"aktiv": False}
+    t = finde_ticket(lade_tickets(), ticket_id)
+    sprache = fremdsprache.erkenne_sprache(rueckfragen.ticket_text(t))
+    basis = {"aktiv": True, "sprache": sprache, "sprache_name": fremdsprache.SPRACHEN[sprache]}
+    if sprache == "de":
+        return basis
+    if KI_MOCK:
+        return {**basis, "modus": "mock", "hinweis": "Im Mock-Modus gibt es keine Übersetzung."}
+    schluessel = (ticket_id, t.get("titel"), t.get("beschreibung"))
+    with _uebersetzungen_sperre:
+        if schluessel in _uebersetzungen:
+            return _uebersetzungen[schluessel]
+    start = time.perf_counter()
+    try:
+        ergebnis, tokens = fremdsprache.uebersetzen(t, sprache, frage_llama)
+    except HTTPException as fehler:
+        return {**basis, "modus": "fehler", "hinweis": f"KI nicht erreichbar ({fehler.detail})."}
+    if ergebnis is None:
+        return {**basis, "modus": "fehler",
+                "hinweis": "Die Übersetzung hat die Prüfung nicht bestanden (Zahlen oder Codes weichen ab). Bitte das Original lesen."}
+    antwort = {**basis, **ergebnis, "modus": "llama", "tokens": tokens,
+               "dauer_ms": round((time.perf_counter() - start) * 1000)}
+    with _uebersetzungen_sperre:
+        if len(_uebersetzungen) >= 100:
+            _uebersetzungen.pop(next(iter(_uebersetzungen)))
+        _uebersetzungen[schluessel] = antwort
+    return antwort
+
+
 # --- Antwortentwurf mit fehlenden Angaben ---------------------------------
 
 class EntwurfWunsch(BaseModel):
@@ -640,6 +682,24 @@ def antwortentwurf_erstellen(ticket_id: int, wunsch: EntwurfWunsch | None = None
         hinweise.append(f"KI nicht erreichbar ({fehler.detail}), Text ohne KI.")
     if e["modus"] == "vorlage" and not hinweise:
         hinweise.append("Der KI-Text hat die Prüfung nicht bestanden, daher die Vorlage ohne KI.")
+
+    # Fremdsprache (O): deutscher Entwurf bleibt als Kontrollfassung, der Kunde bekommt seine Sprache
+    e["sprache"] = fremdsprache.erkenne_sprache(rueckfragen.ticket_text(t)) if KI_FREMDSPRACHE else "de"
+    if e["sprache"] != "de":
+        uebersetzt = None
+        if modell is None:
+            hinweise.append("Im Mock-Modus keine Übersetzung, Entwurf auf Deutsch.")
+        else:
+            try:
+                uebersetzt, _ = fremdsprache.antwort_uebersetzen(e["mittelteil"], e["rueckfragen"], e["sprache"], modell)
+            except HTTPException:
+                uebersetzt = None
+            if uebersetzt is None:
+                hinweise.append("Übersetzung in die Kundensprache nicht möglich, Entwurf auf Deutsch.")
+        if uebersetzt:
+            e["kontrolle"] = e["text"]
+            e["text"] = fremdsprache.zusammensetzen(e["sprache"], (kunde or {}).get("ansprechpartner"),
+                                                    uebersetzt["mittelteil"], uebersetzt["rueckfragen"], name)
     return {"aktiv": True, **e, "fehlende_angaben": pruefung, "hinweis": " ".join(hinweise) or None,
             "dauer_ms": round((time.perf_counter() - start) * 1000)}
 

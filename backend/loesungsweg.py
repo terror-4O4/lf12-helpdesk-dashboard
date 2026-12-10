@@ -56,7 +56,7 @@ _GENAU = re.compile(r"[\w.:/\\-]*\d[\w.:/\\-]*|[A-Za-z]:\\[^\s,;]*|(?:/[\w.-]+){
 _AUFZAEHLUNG = re.compile(r"^\s*(?:[-*•–]|\d+[.)])\s*")
 
 
-def _genaue_angaben(text: str) -> set[str]:
+def genaue_angaben(text: str) -> set[str]:
     return {m.group(0).strip(".:,;-").lower() for m in _GENAU.finditer(text) if m.group(0).strip(".:,;-")}
 
 
@@ -66,13 +66,13 @@ def nichts_ergaenzt(vorschlag: str, stichpunkte: str, ursache: str = "") -> bool
     if len(vorschlag) > 2 * len(stichpunkte) + 200:
         return False
     quelle = f"{stichpunkte}\n{ursache}".lower()
-    return all(angabe in quelle for angabe in _genaue_angaben(vorschlag))
+    return all(angabe in quelle for angabe in genaue_angaben(vorschlag))
 
 
 def nichts_verloren(vorschlag: str, stichpunkte: str) -> bool:
     """Jede Zahl, Adresse, jeder Pfad und jedes Kürzel aus den Stichpunkten steht auch im Vorschlag."""
     ziel = vorschlag.lower()
-    return all(angabe in ziel for angabe in _genaue_angaben(stichpunkte))
+    return all(angabe in ziel for angabe in genaue_angaben(stichpunkte))
 
 
 def zeilen(stichpunkte: str) -> list[str]:

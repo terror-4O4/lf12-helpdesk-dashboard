@@ -42,7 +42,8 @@ export function zeigeTicket(ziel, { teile, abfrage }) {
           imFilter ? null : ticketPrioBadge(t),
           slaAmpel(t, true, bezugszeit),
           warten ? h("span", { class: "hinweis" }, `Wartezeit auf ${warten.auf}: ${dauer(warten.minuten)}`) : null,
-          spamBadge(t))),
+          spamBadge(t),
+          h("span", { id: "sprach-abzeichen", class: "sprach-abzeichen" }))),
       aktionen?.leiste),
     imFilter ? null : aufEinenBlick(t),
     h("div", { class: "raster-detail" },
@@ -61,6 +62,7 @@ export function zeigeTicket(ziel, { teile, abfrage }) {
         imFilter ? null : [kiFaelle(t), kundeKarte(t)])),
   );
   if (t.ki_bewertung_laeuft) warteAufBewertung(t.id);
+  zeigeUebersetzung(t);
   return `Ticket ${ticketNr(t.id)}`;
 }
 
@@ -141,6 +143,7 @@ function beschreibung(t, bezugszeit) {
       h("h3", {}, "Nachricht"),
       h("span", { class: "hinweis" }, `${kundeName(t.kunde)} · ${formatZeit(t.erstellt_am)} (${alter(t.erstellt_am, bezugszeit)})`)),
     h("p", { class: "nachricht" }, t.beschreibung),
+    h("div", { id: "uebersetzung", class: "uebersetzung-platz", "aria-live": "polite" }),
     t.ursache || t.loesungsweg
       ? h("div", { class: "loesung" },
         t.ursache ? [h("h4", {}, "Ursache"), h("p", {}, t.ursache)] : null,
@@ -446,6 +449,46 @@ function kiBlock(t) {
   return karte;
 }
 
+// --- Fremdsprache (O): Sprache erkennt das Backend ohne KI, Übersetzung durch die KI ---------
+// Original bleibt stehen, die Übersetzung kommt darunter. Gleicher Text: Zwischenspeicher.
+const uebersetzungen = new Map();
+
+function zeigeUebersetzung(t) {
+  if (zustand.kiStatus?.funktionen?.fremdsprache === false) return;
+  const schluessel = `${t.id}|${t.titel}|${t.beschreibung}`;
+  const fuellen = (u) => {
+    const abzeichen = document.getElementById("sprach-abzeichen");
+    const platz = document.getElementById("uebersetzung");
+    if (!u?.aktiv || u.sprache === "de" || !platz) return;
+    abzeichen?.replaceChildren(h("span", { class: "badge", title: "Sprache vom Dashboard erkannt (ohne KI)" }, u.sprache_name));
+    platz.replaceChildren();
+    if (u.modus === "llama") {
+      platz.className = "uebersetzung-platz uebersetzung ist-ki";
+      fuege(platz,
+        h("span", { class: "vorschlag-titel" }, kiMarke(`Übersetzung aus dem ${u.sprache_name}en`)),
+        h("p", { class: "uebersetzung-betreff" }, u.titel),
+        h("p", { class: "nachricht" }, u.beschreibung),
+        h("p", { class: "klein gedimmt" }, "Maschinell übersetzt. Im Zweifel gilt das Original oben."));
+    } else if (u.hinweis) {
+      platz.className = "uebersetzung-platz uebersetzung";
+      fuege(platz, h("p", { class: "feld-hinweis" }, `${u.sprache_name}: ${u.hinweis}`));
+    }
+  };
+  // Eine Anfrage je Text: Sprache und Übersetzung kommen zusammen (deutsche Tickets ohne KI-Aufruf)
+  const bekannt = uebersetzungen.get(schluessel);
+  if (bekannt) {
+    fuellen(bekannt);
+    return;
+  }
+  uebersetzungen.set(schluessel, { laeuft: true });
+  api.uebersetzung(t.id).then((u) => {
+    // Fehler nicht merken, damit es beim nächsten Öffnen erneut versucht wird
+    if (u.modus === "fehler") uebersetzungen.delete(schluessel);
+    else uebersetzungen.set(schluessel, u);
+    fuellen(u);
+  }).catch(() => uebersetzungen.delete(schluessel));
+}
+
 // --- Rechts: Antwort an den Kunden (A mit fehlenden Angaben E) ---------------
 // Anrede, Rückfragen und Signatur setzt die Anwendung, die KI nur den Mittelteil
 // (backend/antwortentwurf.py). Nichts wird gespeichert oder gesendet. Der letzte Entwurf
@@ -480,7 +523,11 @@ function antwortKarte(t) {
         h("span", { class: "checkliste-titel" }, `Angaben laut Checkliste ${fa.kategorie}`),
         h("ul", {}, fa.punkte.map((p) => h("li", { class: p.genannt ? "ist-genannt" : "fehlt" },
           p.genannt ? h("span", { "aria-label": "genannt" }, "✓ ") : h("span", {}, "fehlt: "), p.punkt)))) : null,
+      e.kontrolle ? h("span", { class: "vorschlag-titel" }, `Entwurf auf ${{ en: "Englisch", fr: "Französisch" }[e.sprache] || e.sprache}`) : null,
       feld,
+      e.kontrolle ? h("details", { class: "kontrollfassung" },
+        h("summary", {}, "Deutsche Kontrollfassung"),
+        h("p", { class: "vorschlag-text" }, e.kontrolle)) : null,
       h("div", { class: "knopfreihe" }, kopieren, knopf),
       h("p", { class: "klein gedimmt" },
         e.modus === "vorlage" ? "Ohne KI erstellt. " : e.modus === "mock" ? "Beispieltext ohne Sprachmodell (KI_MOCK). " : "",

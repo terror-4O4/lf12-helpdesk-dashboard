@@ -136,5 +136,26 @@
     "erstellt_am": "2026-11-19T11:21:00",
     "titel": "Ihr Banner im regionalen Azubi-Newsletter",
     "beschreibung": "Guten Tag, wir bieten Ihnen einen Anzeigenplatz in der Dezemberausgabe unseres Azubi-Newsletters für 180 Euro an. Reservieren Sie Ihren Platz bis Freitag und senden Sie uns Ihr Firmenlogo für die Veröffentlichung."
+  },
+  {
+    "id": 1041,
+    "kunde": "logistik",
+    "erstellt_am": "2026-11-19T11:24:00",
+    "titel": "Scanner app closes right after login",
+    "beschreibung": "Hello, since this morning the scanner app on two of our handheld devices in the warehouse closes right after login. We have already restarted both devices. The error message says \"Sync failed (code 0x80070005)\". The other handhelds are working. Our night shift starts at 10 pm, so we need the devices by then. Thank you!"
+  },
+  {
+    "id": 1042,
+    "kunde": "autohaus",
+    "erstellt_am": "2026-11-19T11:26:00",
+    "titel": "Parts catalogue says licence is not valid",
+    "beschreibung": "Hi, I started this week as a service advisor and I cannot open the parts catalogue on my workstation at the service desk. It says that the licence is not valid. On my colleague's computer the catalogue works fine. Could you please check this?"
+  },
+  {
+    "id": 1043,
+    "kunde": "bau",
+    "erstellt_am": "2026-11-19T11:28:00",
+    "titel": "L'imprimante du bureau de chantier n'imprime plus",
+    "beschreibung": "Bonjour, depuis hier après-midi l'imprimante du bureau de chantier n'imprime plus les plans. Les documents restent bloqués dans la file d'attente et l'imprimante affiche « Erreur 49 ». Nous l'avons déjà redémarrée. Merci de votre aide."
   }
 ]
