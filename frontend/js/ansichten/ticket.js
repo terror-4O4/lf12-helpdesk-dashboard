@@ -186,8 +186,16 @@ function bearbeiten(t) {
     }
     speichern.disabled = true;
     try {
-      ticketErsetzen(await api.ticketAendern(t.id, aenderung));
-      meldung(text, "erfolg");
+      const neu = await api.ticketAendern(t.id, aenderung);
+      ticketErsetzen(neu);
+      if (aenderung.status === "geschlossen") {
+        // Abschluss bekommt den Haken (zustand.js), und es steht dabei, wohin der Lösungsweg geht
+        meldung(neu.loesungsweg && neu.spam_entscheidung !== "spam"
+          ? `${ticketNr(t.id)} geschlossen, Lösungsweg ist in der Wissensbasis`
+          : `${ticketNr(t.id)} geschlossen`, "erledigt");
+      } else {
+        meldung(text, "erfolg");
+      }
       neuZeichnen();
     } catch (e) {
       meldung(e.message, "fehler");

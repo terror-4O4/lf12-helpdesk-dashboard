@@ -11,12 +11,14 @@
 // Listeneinträge brauchen dafür ein data-key (z. B. "t1017" für eine Tabellenzeile).
 // Bei "Bewegung reduzieren" bleibt nur das Wiederherstellen der Scrollstände.
 
+import { zustand } from "./zustand.js";
+
 export const wenigBewegung = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)") ?? { matches: true };
 
 const AUSKLANG = "cubic-bezier(0.16, 1, 0.3, 1)";
 const ZAHLEN = ".lage-zahl, .karte-zahl, .chip-zahl, .ki-zahlen strong";
 // Klassen, die nur während einer Animation gesetzt sind, zählen nicht zum Wiedererkennen
-const FLUECHTIG = new Set(["rein", "geht", "gezaehlt", "zahl-tick", "ist-neu", "ist-gescrollt", "hat-mehr"]);
+const FLUECHTIG = new Set(["rein", "geht", "gezaehlt", "zahl-tick", "ist-neu", "ist-gescrollt", "hat-mehr", "fliegt"]);
 
 // --- 1. Auftritt ---------------------------------------------------------------------
 
@@ -187,7 +189,7 @@ function eintraegeAbgleichen(ziel, alt) {
   // können. Von hinten nach vorn, so findet auch ein Block aus mehreren seinen Platz.
   const gehen = [];
   for (const [key, a] of [...alt].reverse()) {
-    if (jetzt.has(key)) continue;
+    if (jetzt.has(key) || a.el.classList.contains("fliegt")) continue; // Fliegendes macht die View Transition
     const danach = a.nach && jetzt.get(a.nach);
     const davor = a.vor && jetzt.get(a.vor);
     const anker = danach ?? davor;
@@ -207,7 +209,8 @@ function eintraegeAbgleichen(ziel, alt) {
     if (el.classList.contains("geht")) continue;
     const a = alt.get(key);
     if (!a) {
-      einblenden(el, Math.min(neuNr++, 8) * 40);
+      if (el.classList.contains("fliegt")) nachfedern(el, "rein"); // landet per View Transition, nur kurz aufleuchten
+      else einblenden(el, Math.min(neuNr++, 8) * 40);
       continue;
     }
     const { x, y } = lageInListe(el);
@@ -251,6 +254,36 @@ async function hinausgleiten(gehen) {
     if (Math.abs(a.x - x) > 1 || Math.abs(a.y - y) > 1) {
       bewege(el, [{ transform: `translate(${a.x - x}px, ${a.y - y}px)` }, { transform: "none" }],
         { duration: 420, easing: AUSKLANG });
+    }
+  }
+}
+
+// --- 3. Flug von einer Liste in eine andere ------------------------------------------
+// Beim Übernehmen fliegt die Zeile aus dem Handlungsbedarf zu "Meine Tickets". Das macht die
+// View Transition des Browsers: Quelle und Ziel tragen denselben view-transition-name, der
+// Browser bewegt das Bild der Zeile über alle Kartengrenzen hinweg an den neuen Platz.
+// Ohne View Transitions oder bei "Bewegung reduzieren" wird einfach neu gezeichnet.
+export const flugName = (id) => `flug-${id}`;
+
+export async function mitFlug(id, quelle, aktualisieren) {
+  if (!document.startViewTransition || wenigBewegung.matches || !quelle?.isConnected) {
+    await aktualisieren();
+    return;
+  }
+  quelle.classList.add("fliegt");
+  quelle.style.setProperty("view-transition-name", flugName(id));
+  quelle.style.setProperty("view-transition-class", "flug");
+  zustand.flug = id;
+  try {
+    await document.startViewTransition(() => aktualisieren()).finished;
+  } catch {
+    // abgebrochen (z. B. Ansicht gewechselt): der neue Stand ist trotzdem gezeichnet
+  } finally {
+    zustand.flug = null;
+    for (const el of document.querySelectorAll(".fliegt")) {
+      el.classList.remove("fliegt");
+      el.style.removeProperty("view-transition-name");
+      el.style.removeProperty("view-transition-class");
     }
   }
 }

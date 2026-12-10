@@ -527,6 +527,8 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 
 /* --- Tabelle ----------------------------------------------------------------- */
 .tabelle-huelle { overflow-x: auto; }
+/* j/k (tastatur.js) holt Einträge ins Bild: nicht unter den klebenden Kopf, nicht ins Ausblenden unten */
+:is(.tabelle-huelle, .liste-kurz, .board-karten) { scroll-padding-block: 2.75rem 2.5rem; }
 .tabelle { width: 100%; border-collapse: separate; border-spacing: 0; }
 .tabelle th {
   position: sticky; top: 0; z-index: 1;
@@ -562,6 +564,23 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 .tabelle tbody tr:is(:hover, :focus-within) td:first-child::before,
 .tabelle tbody tr:is(:hover, :focus-within) td:last-child::after { opacity: 1; transform: none; }
 .tabelle tbody tr:focus-within { background: var(--flaeche-2); }
+/* Schnellaktion am Zeilenende (Übernehmen): liegt über dem Ende der Betreffzelle und erscheint
+   mit Zeiger oder Fokus. Ein Verlauf links davon lässt den Betreff weich auslaufen. */
+.tabelle .zeile-aktion {
+  display: var(--zeiger, none); position: absolute; right: calc(100% + 0.25rem); top: 50%;
+  padding: 0.25rem 0.625rem; font-size: 0.8125rem;
+  opacity: 0; pointer-events: none; transform: translate(0.25rem, -50%);
+  transition: opacity var(--schnell), transform var(--mittel) var(--weich);
+}
+.tabelle .zeile-aktion::before {
+  content: ""; position: absolute; right: 100%; top: -0.5rem; bottom: -0.5rem; width: 2.5rem; pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--flaeche-2));
+}
+.tabelle tbody tr:is(:hover, :focus-within) .zeile-aktion { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
+.tabelle tbody tr .zeile-aktion:active:not(:disabled) { transform: translate(0, -50%) scale(0.97); }
+
+/* Flug beim Übernehmen (bewegung.js): die Zeile gleitet als Bild zu "Meine Tickets" */
+::view-transition-group(*.flug) { animation-duration: 600ms; animation-timing-function: var(--ausklang); }
 .tabelle tbody tr:last-child td { border-bottom: none; }
 
 /* Scrollkanten (scrollkanten.js): Kopf wirft erst beim Scrollen einen Schatten, unten
@@ -1161,6 +1180,26 @@ details[open] > summary::before { transform: rotate(45deg); }
 .meldung-fehler { background: var(--rot); color: #fff; }
 .meldung-erfolg::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--gruen); flex: none; }
 .meldung-link { color: inherit; font-weight: 600; }
+/* Ticket geschlossen: grüner Kreis federt auf, danach zeichnet sich der Haken von links nach rechts.
+   Ohne Animation (Bewegung reduzieren) steht der fertige Haken einfach da. */
+.meldung-erledigt { padding-left: 0.625rem; }
+.haken {
+  position: relative; flex: none; width: 1.375rem; height: 1.375rem; border-radius: 50%;
+  background: var(--gruen); animation: haken-kreis 420ms var(--feder) backwards;
+}
+.haken::after {
+  content: ""; position: absolute; left: 0.4375rem; top: 0.25rem; width: 0.375rem; height: 0.6875rem;
+  border: solid var(--leiste); border-width: 0 0.15625rem 0.15625rem 0; transform: rotate(45deg);
+  animation: haken-zeichnen 360ms var(--ausklang) 220ms backwards;
+}
+@keyframes haken-kreis { from { transform: scale(0.3); opacity: 0; } }
+/* vor der Drehung ist der kurze Strich die Unterkante, der lange die rechte Kante:
+   erst unten von links nach rechts freilegen, dann die rechte Kante von unten nach oben */
+@keyframes haken-zeichnen {
+  0% { clip-path: inset(80% 100% 0 0); }
+  40% { clip-path: inset(80% 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
 .meldung-zu { margin-left: auto; background: none; border: none; color: inherit; font-size: 1.125rem; cursor: pointer; opacity: 0.75; padding: 0.1rem 0.4rem; border-radius: 0.3rem; }
 .meldung-zu:hover { opacity: 1; background: rgb(255 255 255 / 12%); }
 

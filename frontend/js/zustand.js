@@ -11,6 +11,7 @@ export const zustand = {
   kunden: [],
   kiStatus: null,
   mitarbeiter: mitarbeiterAusAdresse() ?? bekannt(lokalLesen("mitarbeiter", "")),
+  flug: null, // Ticket, das gerade von einer Liste in eine andere fliegt (bewegung.js)
 };
 
 // Für die Demo: /?jetzt=…&mitarbeiter=marlon wählt gleich einen Mitarbeiter aus.
@@ -101,7 +102,7 @@ export function setzeZeichner(fn) {
   zeichner = fn;
 }
 export function neuZeichnen() {
-  zeichner();
+  return zeichner();
 }
 
 // --- Browser-Speicher -----------------------------------------------------
@@ -130,6 +131,8 @@ export function meldung(text, art = "info", aktion = null) {
   const el = h(
     "div",
     { class: `meldung meldung-${art}`, role: art === "fehler" ? "alert" : "status" },
+    // "erledigt" (Ticket geschlossen): ein Haken, der sich zeichnet, statt des grünen Punkts
+    art === "erledigt" ? h("span", { class: "haken", "aria-hidden": "true" }) : null,
     h("span", {}, text),
     aktion ? h("a", { href: aktion.href, class: "meldung-link" }, aktion.text) : null,
     h("button", { class: "meldung-zu", "aria-label": "Schließen", onclick: () => el.remove() }, "×"),

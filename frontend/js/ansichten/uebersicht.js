@@ -14,6 +14,7 @@ import {
   anzeigeName, kundeName, meldung, mitarbeiterListe, neuZeichnen, ticketErsetzen, zustand,
 } from "../zustand.js";
 import { ticketTabelle } from "./tickets.js";
+import { flugName, mitFlug } from "../bewegung.js";
 
 export function zeigeUebersicht(ziel) {
   const alle = zustand.tickets;
@@ -39,7 +40,7 @@ export function zeigeUebersicht(ziel) {
           h("h2", { id: "t-handlung" }, "Handlungsbedarf", zahlMarke(handlungsbedarf.length)),
           h("span", { class: "hinweis" }, "Neu und Antwort erhalten, dringendste zuerst")),
         handlungsbedarf.length
-          ? ticketTabelle(handlungsbedarf, { kompakt: true, bezugszeit })
+          ? ticketTabelle(handlungsbedarf, { kompakt: true, bezugszeit, zeilenAktion: uebernehmenKnopf })
           : h("p", { class: "leer" }, "Alles erledigt. Gerade wartet kein Ticket auf eine Reaktion.")),
       h("div", { class: "bereich-rechts" }, rechts)),
   );
@@ -248,12 +249,50 @@ function meineTickets(offen, bezugszeit) {
   }
 
   karte.append(h("ul", { class: "liste-kurz" },
-    meine.map((t) => h("li", { "data-key": `m${t.id}` },
+    meine.map((t) => fliegtHierher(t.id, h("li", { "data-key": `m${t.id}` },
       h("a", { href: `#/ticket/${t.id}`, class: "zeile-link" },
         slaAmpel(t, false, bezugszeit),
         h("span", { class: "nr" }, ticketNr(t.id)),
         h("span", { class: "titel-kurz" }, t.titel),
         ticketPrioBadge(t)),
-      h("span", { class: "unterzeile" }, `${kundeName(t.kunde)}, ${STATUS[t.status]}, ${alter(t.erstellt_am, bezugszeit)}`)))));
+      h("span", { class: "unterzeile" }, `${kundeName(t.kunde)}, ${STATUS[t.status]}, ${alter(t.erstellt_am, bezugszeit)}`))))));
   return karte;
+}
+
+// Ziel eines Flugs: trägt denselben view-transition-name wie die Zeile, aus der es kommt
+function fliegtHierher(id, el) {
+  if (zustand.flug !== id) return el;
+  el.classList.add("fliegt");
+  el.style.setProperty("view-transition-name", flugName(id));
+  el.style.setProperty("view-transition-class", "flug");
+  return el;
+}
+
+// --- Übernehmen direkt aus dem Handlungsbedarf -------------------------------------
+// Wie "Übernehmen" im Ticket: mir zuweisen, neue Tickets gleich "In Bearbeitung" (stoppt
+// die SLA). Die Zeile fliegt dabei sichtbar zu "Meine Tickets" (bewegung.js).
+function uebernehmenKnopf(t) {
+  const ich = zustand.mitarbeiter;
+  if (!ich || t.zugewiesen_an === ich) return null;
+  const knopf = h("button", {
+    type: "button", class: "knopf zeile-aktion",
+    title: "Mir zuweisen, neue Tickets gehen auf In Bearbeitung",
+    "aria-label": `Ticket ${ticketNr(t.id)} übernehmen`,
+  }, "Übernehmen");
+  knopf.addEventListener("click", () => uebernehmen(t, knopf));
+  return knopf;
+}
+
+async function uebernehmen(t, knopf) {
+  knopf.disabled = true;
+  const aenderung = { zugewiesen_an: zustand.mitarbeiter };
+  if (t.status === "neu") aenderung.status = "in_bearbeitung";
+  try {
+    ticketErsetzen(await api.ticketAendern(t.id, aenderung));
+    await mitFlug(t.id, knopf.closest("tr"), () => neuZeichnen());
+    meldung(`Ticket ${ticketNr(t.id)} übernommen`, "erfolg");
+  } catch (e) {
+    meldung(e.message, "fehler");
+    knopf.disabled = false;
+  }
 }

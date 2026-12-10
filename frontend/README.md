@@ -81,6 +81,9 @@ Gesteuert wird das über Container Queries auf den Inhaltsbereich (`container: i
 - Abgleich im Hintergrund (alle 10 s) ohne Ruckeln: Scrollstände bleiben, nur Änderungen bewegen sich. Neue Tickets gleiten ein und leuchten kurz in der Akzentfarbe auf, erledigte gleiten hinaus, die übrigen rücken weich nach, geänderte Zahlen zählen zum neuen Wert und der Prioritätsbalken verteilt sich um. Dafür tragen Listeneinträge ein `data-key`
 - Beim ersten Laden ein Skelett in der Form der Übersicht (in `index.html`), es erscheint erst nach 150 ms, damit bei schnellem Laden nichts aufblitzt
 - Scrollbare Listen zeigen, wo es weitergeht: Der Tabellenkopf wirft erst beim Scrollen einen Schatten, unten blendet die Liste aus, solange noch etwas kommt (`js/scrollkanten.js`). Eine Zeile unter der Maus oder mit Fokus bekommt links eine Akzentkante und rechts einen Pfeil
+- Übernehmen direkt im Handlungsbedarf: Der Knopf erscheint am Zeilenende beim Überfahren oder mit Fokus. Die Zeile fliegt dann per View Transition zu „Meine Tickets“ (`mitFlug` in `js/bewegung.js`). Browser ohne View Transitions zeichnen einfach neu
+- Beim Schließen eines Tickets zeigt die Meldung einen Haken, der sich zeichnet, und sagt, ob der Lösungsweg in die Wissensbasis geht
+- Tastatur: `j` und `k` springen zum nächsten oder vorigen Eintrag (Zeilen, Listen rechts, Spamkarten), Enter öffnet. Beim Tippen in Feldern und bei offenem Dialog sind die Tasten frei
 - Gesteuert von `js/bewegung.js` mit den Klassen `auftritt` und `auftritt-start` am Inhaltsbereich, die Zeitpunkte stehen in `css/style.css`
 - Rückmeldung auf Aktionen: Assistent gleitet herein, Dialog und Meldungen blenden ein, Fortschrittsbalken und „Tickets bewertet“ zählen beim Bewerten live mit, Knöpfe und Filter reagieren auf Klick
 - Nur `transform`, `opacity`, kurz `filter` beim Start und Breiten von Balken, damit es auch auf älteren Laptops flüssig bleibt. Bei Tabellen bewegen sich die Zellen, nicht die ganze Zeile
@@ -167,6 +170,7 @@ Einstellungen in [`js/config.js`](js/config.js).
 | `js/app.js` | Navigation und Kopfzeile |
 | `js/bewegung.js` | Startanimation und weicher Abgleich beim Neuzeichnen |
 | `js/scrollkanten.js` | Kopfschatten und Ausblenden an scrollbaren Listen |
+| `js/tastatur.js` | Blättern mit j und k, Fokus bleibt beim Neuzeichnen erhalten |
 | `js/signal.js` | Signal bei neuen Tickets: Randleuchten, Töne, Glocke |
 | `js/ansichten/*.js` | Eine Datei pro Ansicht |
 

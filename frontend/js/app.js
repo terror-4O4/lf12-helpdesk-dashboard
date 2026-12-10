@@ -19,6 +19,7 @@ import { initTodos, oeffneTodos, zeichneTodos } from "./ansichten/todos.js";
 import { initTheme } from "./theme.js";
 import { merkeZustand, staffeln, uebergang, zaehleHoch } from "./bewegung.js";
 import { aktualisiereScrollKanten, initScrollKanten } from "./scrollkanten.js";
+import { fokusZurueck, initTastatur, merkeFokus } from "./tastatur.js";
 
 const ANSICHTEN = {
   uebersicht: { titel: "Übersicht", zeige: zeigeUebersicht },
@@ -86,6 +87,7 @@ async function zeichnen({ neuLaden = true, imHintergrund = false } = {}) {
     const start = auftritt && letzteAnsicht === null;
     letzteAnsicht = schluessel;
     const vorher = auftritt ? null : merkeZustand(ziel);
+    const fokus = auftritt ? null : merkeFokus(ziel);
     document.body.dataset.ansicht = adresse.name;
     ziel.classList.toggle("auftritt", auftritt);
     ziel.classList.toggle("auftritt-start", start);
@@ -97,6 +99,7 @@ async function zeichnen({ neuLaden = true, imHintergrund = false } = {}) {
       zaehleHoch(ziel, start ? { dauer: 900, verzoegerung: 150 } : {});
     } else {
       uebergang(ziel, vorher)?.then(() => aktualisiereScrollKanten(ziel));
+      fokusZurueck(ziel, fokus);
     }
     aktualisiereScrollKanten(ziel);
   } catch (fehler) {
@@ -215,6 +218,7 @@ function start() {
 
   initTheme();
   initScrollKanten(document.getElementById("inhalt"));
+  initTastatur(document.getElementById("inhalt"));
   initAssistent();
   initTodos();
   synchronisiereAssistent();

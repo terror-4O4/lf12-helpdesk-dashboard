@@ -228,6 +228,7 @@ function filtern(tickets, f, bezugszeit) {
 // sortiere: Funktion(spalte) macht die Überschriften klickbar.
 export function ticketTabelle(tickets, {
   kompakt = false, bezugszeit = jetzt(), sortierung = null, richtung = "auf", sortiere = null,
+  zeilenAktion = null, // (ticket) => Knopf oder null, erscheint beim Überfahren am Zeilenende
 } = {}) {
   const spalten = kompakt
     ? ["sla", "betreff", "prioritaet"]
@@ -275,8 +276,10 @@ export function ticketTabelle(tickets, {
       h("tbody", {}, tickets.map((t) => {
         const klasse = [istImSpamfilter(t) ? "zeile-spam" : "", istFrischNeu(t.id) ? "ist-neu" : ""].filter(Boolean).join(" ");
         const zeile = h("tr", { class: klasse, "data-key": `t${t.id}` }, spalten.map((s) => zelle[s](t)));
+        const aktion = zeilenAktion?.(t);
+        if (aktion) zeile.lastElementChild.append(aktion);
         zeile.addEventListener("click", (ev) => {
-          if (ev.target.closest("a")) return;
+          if (ev.target.closest("a, button")) return;
           location.hash = `#/ticket/${t.id}`;
         });
         return zeile;
