@@ -31,7 +31,7 @@ from fastapi_offline import FastAPIOffline
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.types import Scope
 
-from backend import antwortentwurf, datenschutz, doku, eingang, ereignisse, gespraech, lagebericht, ports, rag, rueckfragen, ticketentwurf, ticketfragen, ticketliste, wiki
+from backend import antwortentwurf, datenschutz, doku, eingang, ereignisse, gespraech, lagebericht, loesungsweg, ports, rag, rueckfragen, ticketentwurf, ticketfragen, ticketliste, wiki
 from backend.adapter.json_dateien import JsonTicketQuelle
 from backend.adapter.markdown_doku import MarkdownDokuQuelle
 from backend.adapter.sqlite_db import SqliteTicketQuelle
@@ -89,6 +89,7 @@ def _schalter(name: str) -> bool:
 KI_LAGEBERICHT = _schalter("KI_LAGEBERICHT")
 KI_ANTWORTENTWURF = _schalter("KI_ANTWORTENTWURF")
 KI_FEHLENDE_ANGABEN = _schalter("KI_FEHLENDE_ANGABEN")
+KI_LOESUNGSWEG = _schalter("KI_LOESUNGSWEG")
 if TICKET_SPEICHER not in ("json", "sqlite"):
     sys.exit(f"ABBRUCH: TICKET_SPEICHER={TICKET_SPEICHER!r} ist unbekannt. Erlaubt: json, sqlite")
 
@@ -525,7 +526,7 @@ def status(modelldetails: bool = False):
 def ki_funktionen() -> dict:
     """Welche KI-Funktionen per Schalter in der .env eingeschaltet sind."""
     return {"lagebericht": KI_LAGEBERICHT, "antwortentwurf": KI_ANTWORTENTWURF,
-            "fehlende_angaben": KI_FEHLENDE_ANGABEN}
+            "fehlende_angaben": KI_FEHLENDE_ANGABEN, "loesungsweg": KI_LOESUNGSWEG}
 
 
 # --- Lagebericht ---------------------------------------------------------
@@ -570,6 +571,35 @@ def lagebericht_erstellen(eingabe: LageFakten):
                 _lageberichte.pop(next(iter(_lageberichte)))
             _lageberichte[schluessel] = ergebnis
     return {**ergebnis, "zwischengespeichert": False}
+
+
+# --- Lösungsweg aus Stichpunkten ------------------------------------------
+
+class Stichpunkte(BaseModel):
+    stichpunkte: str = Field(..., max_length=loesungsweg.MAX_STICHPUNKTE)
+    ursache: str = Field("", max_length=1000)
+
+
+@app.post("/api/loesungsweg/formulieren", tags=["KI"])
+def loesungsweg_formulieren(eingabe: Stichpunkte):
+    """Macht aus Stichpunkten nummerierte Schritte. Die KI ergänzt nichts, gespeichert wird nichts."""
+    if not KI_LOESUNGSWEG:
+        return {"aktiv": False}
+    if not eingabe.stichpunkte.strip():
+        raise HTTPException(422, "Bitte zuerst Stichpunkte eintragen")
+    start = time.perf_counter()
+    hinweis = None
+    try:
+        text, tokens, modus = loesungsweg.formulieren(eingabe.stichpunkte, eingabe.ursache,
+                                                      None if KI_MOCK else frage_llama)
+        if modus == "regeln":
+            hinweis = ("Der KI-Vorschlag hat eine genaue Angabe ergänzt oder weggelassen (Zahl, Adresse, Kürzel), "
+                       "daher nur als Liste formatiert.")
+    except HTTPException as fehler:
+        text, tokens, modus = loesungsweg.nach_regeln(eingabe.stichpunkte), None, "regeln"
+        hinweis = f"KI nicht erreichbar ({fehler.detail}), daher nur als Liste formatiert."
+    return {"aktiv": True, "vorschlag": text, "modus": modus, "hinweis": hinweis, "tokens": tokens,
+            "dauer_ms": round((time.perf_counter() - start) * 1000)}
 
 
 # --- Antwortentwurf mit fehlenden Angaben ---------------------------------

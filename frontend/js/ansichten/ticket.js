@@ -178,6 +178,70 @@ function bearbeiten(t, { abschliessen = false } = {}) {
   });
   loesung.value = t.loesungsweg || "";
 
+  // Lösungsweg aus Stichpunkten (B): Die KI formuliert nur um, das Original bleibt sichtbar
+  // und erst "Speichern" im Ticketkopf speichert (backend/loesungsweg.py)
+  const formulierKnopf = zustand.kiStatus?.funktionen?.loesungsweg === false ? null
+    : h("button", { class: "knopf knopf-ki", type: "button" }, "✦ Aus Stichpunkten formulieren");
+  const vorschlagBox = h("div", { class: "vorschlag-box", "aria-live": "polite" });
+  const zeigeVorschlag = (original, r) => {
+    const ki = r.modus === "llama";
+    const uebernehmen = h("button", { class: "knopf knopf-haupt", type: "button" }, "Übernehmen");
+    const zurueck = h("button", { class: "knopf", type: "button" }, "Rückgängig");
+    const verwerfen = h("button", { class: "knopf", type: "button" }, "Verwerfen");
+    zurueck.hidden = true;
+    uebernehmen.addEventListener("click", () => {
+      loesung.value = r.vorschlag;
+      uebernehmen.hidden = true;
+      zurueck.hidden = false;
+    });
+    zurueck.addEventListener("click", () => {
+      loesung.value = original;
+      zurueck.hidden = true;
+      uebernehmen.hidden = false;
+    });
+    verwerfen.addEventListener("click", () => {
+      if (loesung.value === r.vorschlag) loesung.value = original;
+      vorschlagBox.replaceChildren();
+    });
+    // replaceChildren macht aus null den Text "null", daher über fuege()
+    vorschlagBox.replaceChildren();
+    fuege(vorschlagBox,
+      h("div", { class: "vorschlag-spalten" },
+        h("div", { class: "vorschlag-spalte" },
+          h("span", { class: "vorschlag-titel" }, "Deine Stichpunkte"),
+          h("p", { class: "vorschlag-text" }, original)),
+        h("div", { class: `vorschlag-spalte${ki ? " ist-ki" : ""}` },
+          h("span", { class: "vorschlag-titel" },
+            ki ? kiMarke("Vorschlag") : r.modus === "mock" ? "Als Liste formatiert (KI_MOCK)" : "Als Liste formatiert, ohne KI"),
+          h("p", { class: "vorschlag-text" }, r.vorschlag))),
+      r.hinweis ? h("p", { class: "feld-hinweis" }, r.hinweis) : null,
+      h("div", { class: "knopfreihe" }, uebernehmen, zurueck, verwerfen),
+      h("p", { class: "klein gedimmt" }, "Gespeichert wird erst mit „Speichern“ oben im Ticketkopf."));
+  };
+  formulierKnopf?.addEventListener("click", async () => {
+    const original = loesung.value;
+    if (!original.trim()) {
+      meldung("Bitte zuerst Stichpunkte in das Feld Lösungsweg schreiben.", "fehler");
+      loesung.focus();
+      return;
+    }
+    formulierKnopf.disabled = true;
+    formulierKnopf.textContent = "KI formuliert …";
+    try {
+      const r = await api.loesungswegFormulieren(original, ursache.value);
+      if (!r.aktiv) {
+        formulierKnopf.remove();
+        return;
+      }
+      zeigeVorschlag(original, r);
+    } catch (e) {
+      meldung(e.message, "fehler");
+    } finally {
+      formulierKnopf.disabled = false;
+      formulierKnopf.textContent = "✦ Aus Stichpunkten formulieren";
+    }
+  });
+
   const speichern = h("button", { class: "knopf knopf-haupt", type: "submit" }, "Speichern");
   const mir = zustand.mitarbeiter && zustand.mitarbeiter !== t.zugewiesen_an
     ? h("button", { class: "knopf", type: "button", title: "Mir zuweisen, neue Tickets gehen auf In Bearbeitung" }, "Übernehmen")
@@ -219,6 +283,8 @@ function bearbeiten(t, { abschliessen = false } = {}) {
       h("span", { class: "hinweis" }, "zum Schließen nötig")),
     h("label", { for: "f-ursache" }, "Ursache", ursache),
     h("label", { for: "f-loesung" }, "Lösungsweg", loesung),
+    formulierKnopf ? h("div", { class: "knopfreihe" }, formulierKnopf) : null,
+    vorschlagBox,
     h("p", { class: "feld-hinweis" },
       "Beim Schließen wird der Lösungsweg in die Wissensbasis übernommen. Bitte Zugangsdaten weglassen. "
       + "Gespeichert wird mit „Speichern“ oben im Ticketkopf."));
@@ -408,7 +474,8 @@ function antwortKarte(t) {
       }
     });
     const fa = e.fehlende_angaben;
-    inhalt.replaceChildren(
+    inhalt.replaceChildren();
+    fuege(inhalt,
       fa?.punkte?.length ? h("div", { class: "checkliste" },
         h("span", { class: "checkliste-titel" }, `Angaben laut Checkliste ${fa.kategorie}`),
         h("ul", {}, fa.punkte.map((p) => h("li", { class: p.genannt ? "ist-genannt" : "fehlt" },
