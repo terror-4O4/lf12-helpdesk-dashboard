@@ -1,0 +1,44 @@
+{
+  "_hinweis": "Checkliste je Kategorie für fehlende Angaben (E). punkt = Anzeige im Dashboard, rueckfrage = Text im Antwortentwurf, stichworte = Regel ohne KI (regulärer Ausdruck, Groß- und Kleinschreibung egal).",
+  "Allgemein": [
+    {"id": "betroffen", "punkt": "betroffener Nutzer oder Gerät", "rueckfrage": "Welcher Mitarbeiter oder welches Gerät ist betroffen?", "stichworte": "\\b(herr|frau|kolleg\\w*|mitarbeiter\\w*|pc|rechner|notebook|laptop|gerät|arbeitsplatz|empfang|büro|lager)\\b"},
+    {"id": "seit_wann", "punkt": "seit wann", "rueckfrage": "Seit wann tritt das Problem auf?", "stichworte": "\\b(seit|heute|gestern|morgen|früh|vormittag|nachmittag|montag|dienstag|mittwoch|donnerstag|freitag|woche|update|\\d{1,2}[.:]\\d{2})\\b"},
+    {"id": "fehlermeldung", "punkt": "Fehlermeldung", "rueckfrage": "Erscheint eine Fehlermeldung? Wenn ja, wie lautet sie genau (gern als Bildschirmfoto)?", "stichworte": "\\b(fehler\\w*|meldung|error|code|hinweis|zeigt|erscheint)\\b"}
+  ],
+  "Software": [
+    {"id": "programm", "punkt": "Programm und Version", "rueckfrage": "Um welches Programm handelt es sich, und in welcher Version?", "stichworte": "\\b(outlook|word|excel|teams|datev|programm|software|anwendung|app|version|\\w+\\.exe)\\b"},
+    {"id": "fehlermeldung", "punkt": "Fehlermeldung", "rueckfrage": "Erscheint eine Fehlermeldung? Wenn ja, wie lautet sie genau (gern als Bildschirmfoto)?", "stichworte": "\\b(fehler\\w*|meldung|error|code|stürzt|absturz|schließt sich)\\b"},
+    {"id": "seit_wann", "punkt": "seit wann", "rueckfrage": "Seit wann tritt das Problem auf, und wurde vorher etwas installiert oder aktualisiert?", "stichworte": "\\b(seit|heute|gestern|früh|update|aktualisier\\w*|installier\\w*)\\b"},
+    {"id": "betroffen", "punkt": "nur ein Arbeitsplatz oder mehrere", "rueckfrage": "Tritt das Problem nur an einem Arbeitsplatz auf oder bei mehreren Kollegen?", "stichworte": "\\b(alle|mehrere|nur (bei|an|ein)|kolleg\\w*|arbeitsplätze|herr|frau|einzeln\\w*)\\b"}
+  ],
+  "Hardware": [
+    {"id": "geraet", "punkt": "Gerät und Modell", "rueckfrage": "Um welches Gerät handelt es sich (Hersteller und Modell, falls bekannt)?", "stichworte": "\\b(pc|rechner|notebook|laptop|monitor|bildschirm|maus|tastatur|dock\\w*|kartenleser\\w*|netzteil|scanner|modell|thinkpad|dell|hp|lenovo)\\b"},
+    {"id": "verhalten", "punkt": "was genau passiert", "rueckfrage": "Was genau passiert, wenn Sie das Gerät benutzen (zum Beispiel kein Bild, Geräusche, Lämpchen)?", "stichworte": "\\b(startet|bootet|bild|schwarz|piept|geräusch|leuchtet|lampe|lämpchen|reagiert|flackert|geht nicht an|aus)\\b"},
+    {"id": "seit_wann", "punkt": "seit wann", "rueckfrage": "Seit wann tritt das Problem auf?", "stichworte": "\\b(seit|heute|gestern|früh|plötzlich)\\b"}
+  ],
+  "Netzwerk": [
+    {"id": "verbindung", "punkt": "welche Verbindung", "rueckfrage": "Welche Verbindung ist betroffen: Internet, WLAN, VPN oder der Zugriff auf den Server?", "stichworte": "\\b(internet|wlan|wifi|vpn|server|netzwerk|laufwerk|lan|kabel|router)\\b"},
+    {"id": "umfang", "punkt": "einer oder alle betroffen", "rueckfrage": "Ist nur ein Gerät betroffen oder haben alle im Büro das Problem?", "stichworte": "\\b(alle|mehrere|nur (bei|an|ein)|ganze\\w*|kolleg\\w*|niemand)\\b"},
+    {"id": "seit_wann", "punkt": "seit wann", "rueckfrage": "Seit wann besteht das Problem, und ist es dauerhaft oder bricht die Verbindung nur zeitweise ab?", "stichworte": "\\b(seit|heute|gestern|früh|immer wieder|zeitweise|ständig|bricht ab)\\b"}
+  ],
+  "Drucker": [
+    {"id": "geraet", "punkt": "welcher Drucker", "rueckfrage": "Welcher Drucker ist betroffen (Standort oder Bezeichnung)?", "stichworte": "\\b(drucker\\w*|multifunktion\\w*|kopierer|etikettendrucker|brother|kyocera|hp|canon|lager|empfang|büro)\\b"},
+    {"id": "fehlermeldung", "punkt": "Anzeige am Gerät", "rueckfrage": "Zeigt der Drucker oder der PC eine Meldung an? Wenn ja, welche?", "stichworte": "\\b(fehler\\w*|meldung|anzeige|display|blinkt|papierstau|toner|offline|warteschlange)\\b"},
+    {"id": "umfang", "punkt": "von allen PCs oder einem", "rueckfrage": "Tritt das Problem nur an einem PC auf oder druckt niemand mehr auf diesem Gerät?", "stichworte": "\\b(alle|mehrere|niemand|nur (bei|an|ein|von)|kolleg\\w*)\\b"}
+  ],
+  "Benutzerkonto": [
+    {"id": "konto", "punkt": "betroffenes Benutzerkonto", "rueckfrage": "Welches Benutzerkonto ist betroffen (Name des Mitarbeiters, kein Passwort)?", "stichworte": "\\b(herr|frau|konto|benutzer\\w*|account|kolleg\\w*|mitarbeiter\\w*|neue[rn]?)\\b"},
+    {"id": "fehlermeldung", "punkt": "Meldung bei der Anmeldung", "rueckfrage": "Welche Meldung erscheint bei der Anmeldung?", "stichworte": "\\b(fehler\\w*|meldung|gesperrt|falsch|abgelaufen|mfa|code|authenticator)\\b"},
+    {"id": "dienst", "punkt": "wo die Anmeldung scheitert", "rueckfrage": "Wo scheitert die Anmeldung: am PC, in Microsoft 365, im VPN oder in einem bestimmten Programm?", "stichworte": "\\b(windows|pc|rechner|microsoft|m365|365|outlook|teams|vpn|portal|programm|datev)\\b"}
+  ],
+  "E-Mail": [
+    {"id": "postfach", "punkt": "betroffenes Postfach", "rueckfrage": "Welches Postfach ist betroffen (persönlich oder gemeinsam genutzt)?", "stichworte": "\\b(postfach|herr|frau|info@|kolleg\\w*|gemeinsam\\w*|sammel\\w*|@)\\b"},
+    {"id": "richtung", "punkt": "senden, empfangen oder beides", "rueckfrage": "Betrifft es das Senden, das Empfangen oder beides?", "stichworte": "\\b(send\\w*|empfang\\w*|kommt nicht an|kommen nicht an|ausgang|eingang|zustell\\w*|unzustellbar)\\b"},
+    {"id": "fehlermeldung", "punkt": "Fehlermeldung oder Rückläufer", "rueckfrage": "Gibt es eine Fehlermeldung oder eine Rückläufer-Mail? Wenn ja, wie lautet sie?", "stichworte": "\\b(fehler\\w*|meldung|rückläufer|unzustellbar|voll|speicher\\w*|nicht zugestellt)\\b"}
+  ],
+  "Sonstiges": [
+    {"id": "anliegen", "punkt": "worum es genau geht", "rueckfrage": "Worum genau geht es, und was soll am Ende erledigt sein?", "stichworte": "\\b(umzug|termin|angebot|planung|bestell\\w*|rechnung|vertrag|einricht\\w*|neue[rn]?)\\b"},
+    {"id": "termin", "punkt": "gewünschter Termin", "rueckfrage": "Bis wann soll das erledigt sein, oder gibt es einen Wunschtermin?", "stichworte": "\\b(bis|termin|datum|montag|dienstag|mittwoch|donnerstag|freitag|woche|monat|\\d{1,2}\\.\\d{1,2}\\.?)\\b"},
+    {"id": "ansprechpartner", "punkt": "Ansprechpartner vor Ort", "rueckfrage": "Wer ist vor Ort unser Ansprechpartner?", "stichworte": "\\b(herr|frau|ansprechpartner\\w*|ich|mich|kolleg\\w*)\\b"}
+  ]
+}

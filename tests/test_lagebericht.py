@@ -92,7 +92,7 @@ class EndpunktTest(unittest.TestCase):
         self.assertFalse(neu["zwischengespeichert"])
 
     def test_schalter_aus(self):
-        with patch.object(app, "KI_LAGEBERICHT", False):
+        with patch.object(app, "KI_LAGEBERICHT", False), patch.object(app, "KI_MOCK", True):
             self.assertEqual(self.client.post("/api/lagebericht", json=FAKTEN).json(), {"aktiv": False})
             self.assertFalse(self.client.get("/api/status").json()["funktionen"]["lagebericht"])
 

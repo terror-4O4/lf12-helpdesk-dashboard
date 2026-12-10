@@ -31,7 +31,7 @@ from fastapi_offline import FastAPIOffline
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.types import Scope
 
-from backend import datenschutz, doku, eingang, ereignisse, gespraech, lagebericht, ports, rag, ticketentwurf, ticketfragen, ticketliste, wiki
+from backend import antwortentwurf, datenschutz, doku, eingang, ereignisse, gespraech, lagebericht, ports, rag, rueckfragen, ticketentwurf, ticketfragen, ticketliste, wiki
 from backend.adapter.json_dateien import JsonTicketQuelle
 from backend.adapter.markdown_doku import MarkdownDokuQuelle
 from backend.adapter.sqlite_db import SqliteTicketQuelle
@@ -87,6 +87,8 @@ def _schalter(name: str) -> bool:
 
 
 KI_LAGEBERICHT = _schalter("KI_LAGEBERICHT")
+KI_ANTWORTENTWURF = _schalter("KI_ANTWORTENTWURF")
+KI_FEHLENDE_ANGABEN = _schalter("KI_FEHLENDE_ANGABEN")
 if TICKET_SPEICHER not in ("json", "sqlite"):
     sys.exit(f"ABBRUCH: TICKET_SPEICHER={TICKET_SPEICHER!r} ist unbekannt. Erlaubt: json, sqlite")
 
@@ -522,7 +524,8 @@ def status(modelldetails: bool = False):
 
 def ki_funktionen() -> dict:
     """Welche KI-Funktionen per Schalter in der .env eingeschaltet sind."""
-    return {"lagebericht": KI_LAGEBERICHT}
+    return {"lagebericht": KI_LAGEBERICHT, "antwortentwurf": KI_ANTWORTENTWURF,
+            "fehlende_angaben": KI_FEHLENDE_ANGABEN}
 
 
 # --- Lagebericht ---------------------------------------------------------
@@ -567,6 +570,48 @@ def lagebericht_erstellen(eingabe: LageFakten):
                 _lageberichte.pop(next(iter(_lageberichte)))
             _lageberichte[schluessel] = ergebnis
     return {**ergebnis, "zwischengespeichert": False}
+
+
+# --- Antwortentwurf mit fehlenden Angaben ---------------------------------
+
+class EntwurfWunsch(BaseModel):
+    mitarbeiter: str | None = Field(None, max_length=40, description="Anzeigename für die Signatur, geht nicht an das Modell")
+
+
+@app.post("/api/tickets/{ticket_id}/antwortentwurf", tags=["Tickets", "KI"])
+def antwortentwurf_erstellen(ticket_id: int, wunsch: EntwurfWunsch | None = None):
+    """Entwurf einer Antwort an den Kunden. Fehlende Angaben (Checkliste je Kategorie) werden
+    als Rückfragen angehängt. Gespeichert oder gesendet wird nichts."""
+    if not KI_ANTWORTENTWURF:
+        return {"aktiv": False}
+    start = time.perf_counter()
+    t = finde_ticket(lade_tickets(), ticket_id)
+    if t.get("spam_entscheidung") == "spam" or (t.get("ki") or {}).get("kategorie") == "Spam":
+        raise HTTPException(422, "Für Spam gibt es keinen Antwortentwurf")
+    kunde = next((k for k in lade_kunden() if k["kunde"] == t.get("kunde")), None)
+    modell = None if KI_MOCK else frage_llama
+    hinweise = []
+
+    pruefung = None
+    if KI_FEHLENDE_ANGABEN and t.get("status") != "geschlossen":
+        try:
+            pruefung = rueckfragen.pruefe(t, modell)
+        except HTTPException as fehler:
+            pruefung = rueckfragen.pruefe(t, None)
+            hinweise.append(f"Checkliste ohne KI geprüft ({fehler.detail}).")
+    fragen = pruefung["rueckfragen"] if pruefung else []
+
+    name = (wunsch.mitarbeiter if wunsch else None) or None
+    try:
+        e = antwortentwurf.entwurf(t, kunde, fragen, name, modell)
+    except HTTPException as fehler:
+        e = antwortentwurf.entwurf(t, kunde, fragen, name, None)
+        e["modus"] = "vorlage"
+        hinweise.append(f"KI nicht erreichbar ({fehler.detail}), Text ohne KI.")
+    if e["modus"] == "vorlage" and not hinweise:
+        hinweise.append("Der KI-Text hat die Prüfung nicht bestanden, daher die Vorlage ohne KI.")
+    return {"aktiv": True, **e, "fehlende_angaben": pruefung, "hinweis": " ".join(hinweise) or None,
+            "dauer_ms": round((time.perf_counter() - start) * 1000)}
 
 
 # --- Tickets -------------------------------------------------------------

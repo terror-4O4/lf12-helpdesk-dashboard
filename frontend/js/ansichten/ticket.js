@@ -54,6 +54,7 @@ export function zeigeTicket(ziel, { teile, abfrage }) {
           t.spam_entscheidung === "spam" ? h("p", {}, "Vom Support als Spam bestätigt.") : null,
           spamAktionen(t)) : null,
         kiBlock(t),
+        imFilter ? null : antwortKarte(t),
         t.regelhinweise?.length ? h("section", { class: "karte" },
           h("h3", {}, "Regelhinweise"),
           h("ul", {}, t.regelhinweise.map(text => h("li", {}, text)))) : null,
@@ -376,6 +377,74 @@ function kiBlock(t) {
     h("div", { class: "knopfreihe" }, t.spam_entscheidung === "spam" ? null : knopf, chat),
     h("p", { class: "klein gedimmt" }, "KI-Vorschläge können falsch sein. Entscheidung immer durch einen Mitarbeiter."),
   );
+  return karte;
+}
+
+// --- Rechts: Antwort an den Kunden (A mit fehlenden Angaben E) ---------------
+// Anrede, Rückfragen und Signatur setzt die Anwendung, die KI nur den Mittelteil
+// (backend/antwortentwurf.py). Nichts wird gespeichert oder gesendet. Der letzte Entwurf
+// bleibt nur in diesem Tab, damit er beim Neuzeichnen nicht verloren geht.
+const entwuerfe = new Map();
+
+function antwortKarte(t) {
+  if (zustand.kiStatus?.funktionen?.antwortentwurf === false) return null;
+  const karte = h("section", { class: "karte karte-ki karte-antwort", "aria-labelledby": "t-antwort" },
+    h("div", { class: "karte-kopf" }, h("h3", { id: "t-antwort" }, kiMarke("Antwort an den Kunden"))));
+  const inhalt = h("div", { class: "antwort-inhalt", "aria-live": "polite" });
+  const knopf = h("button", { class: "knopf knopf-ki", type: "button" }, "✦ Antwort entwerfen");
+
+  const zeigen = (e) => {
+    const feld = h("textarea", { class: "antwort-text", rows: 12, "aria-label": "Entwurf der Antwort an den Kunden" });
+    feld.value = e.text;
+    feld.addEventListener("input", () => { e.text = feld.value; });
+    const kopieren = h("button", { class: "knopf", type: "button" }, "Kopieren");
+    kopieren.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(feld.value);
+        meldung("Entwurf kopiert", "erfolg");
+      } catch {
+        feld.select();
+        meldung("Kopieren nicht erlaubt. Text ist markiert, bitte mit Cmd+C kopieren.", "fehler");
+      }
+    });
+    const fa = e.fehlende_angaben;
+    inhalt.replaceChildren(
+      fa?.punkte?.length ? h("div", { class: "checkliste" },
+        h("span", { class: "checkliste-titel" }, `Angaben laut Checkliste ${fa.kategorie}`),
+        h("ul", {}, fa.punkte.map((p) => h("li", { class: p.genannt ? "ist-genannt" : "fehlt" },
+          p.genannt ? h("span", { "aria-label": "genannt" }, "✓ ") : h("span", {}, "fehlt: "), p.punkt)))) : null,
+      feld,
+      h("div", { class: "knopfreihe" }, kopieren, knopf),
+      h("p", { class: "klein gedimmt" },
+        e.modus === "vorlage" ? "Ohne KI erstellt. " : e.modus === "mock" ? "Beispieltext ohne Sprachmodell (KI_MOCK). " : "",
+        e.hinweis ? `${e.hinweis} ` : "",
+        "Nur ein Entwurf: bitte prüfen und anpassen. Gespeichert oder gesendet wird nichts."));
+    knopf.textContent = "✦ Neu entwerfen";
+  };
+
+  knopf.addEventListener("click", async () => {
+    knopf.disabled = true;
+    knopf.textContent = "KI schreibt …";
+    try {
+      const e = await api.antwortentwurf(t.id, zustand.mitarbeiter ? anzeigeName(zustand.mitarbeiter) : null);
+      if (!e.aktiv) {
+        karte.remove();
+        return;
+      }
+      entwuerfe.set(t.id, e);
+      zeigen(e);
+    } catch (fehler) {
+      meldung(fehler.message, "fehler");
+      knopf.textContent = entwuerfe.has(t.id) ? "✦ Neu entwerfen" : "✦ Antwort entwerfen";
+    } finally {
+      knopf.disabled = false;
+    }
+  });
+
+  if (entwuerfe.has(t.id)) zeigen(entwuerfe.get(t.id));
+  else inhalt.append(h("p", { class: "leer" }, "Entwurf einer Antwort mit Rückfragen zu fehlenden Angaben."),
+    h("div", { class: "knopfreihe" }, knopf));
+  karte.append(inhalt);
   return karte;
 }
 

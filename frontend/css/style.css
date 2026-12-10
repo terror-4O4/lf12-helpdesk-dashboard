@@ -425,6 +425,13 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 }
 .lagebericht-knopf:hover:not(:disabled) { text-decoration-color: currentColor; }
 .lagebericht-knopf:disabled { color: var(--text-3); cursor: default; text-decoration: none; }
+.antwort-inhalt { display: grid; gap: 0.75rem; }
+.antwort-text { width: 100%; font: inherit; font-size: 0.9375rem; line-height: 1.5; resize: vertical; }
+.checkliste { display: grid; gap: 0.375rem; font-size: 0.875rem; }
+.checkliste-titel { color: var(--text-2); }
+.checkliste ul { display: flex; flex-wrap: wrap; gap: 0.375rem 1rem; margin: 0; padding: 0; list-style: none; }
+.checkliste .ist-genannt { color: var(--text-3); }
+.checkliste .fehlt { color: var(--text); font-weight: 600; }
 .lage .verteilung { display: grid; gap: 0.5rem; padding: 0; border: none; background: none; }
 .lage .verteilung .stapel { flex: none; }
 .lage .ki-bewerten { margin: 0; }
