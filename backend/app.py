@@ -31,7 +31,7 @@ from fastapi_offline import FastAPIOffline
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.types import Scope
 
-from backend import datenschutz, doku, eingang, ereignisse, gespraech, ports, rag, ticketentwurf, ticketfragen, ticketliste, wiki
+from backend import datenschutz, doku, eingang, ereignisse, gespraech, lagebericht, ports, rag, ticketentwurf, ticketfragen, ticketliste, wiki
 from backend.adapter.json_dateien import JsonTicketQuelle
 from backend.adapter.markdown_doku import MarkdownDokuQuelle
 from backend.adapter.sqlite_db import SqliteTicketQuelle
@@ -80,6 +80,13 @@ TAILSCALE_NETZ = ipaddress.ip_network("100.64.0.0/10")
 AUTO_BEWERTUNG = os.getenv("AUTO_BEWERTUNG", "true").strip().lower() == "true"
 
 TICKET_SPEICHER = os.getenv("TICKET_SPEICHER", "").strip().lower() or "sqlite"
+
+# KI-Funktionen einzeln abschaltbar (true/false in der .env)
+def _schalter(name: str) -> bool:
+    return os.getenv(name, "true").strip().lower() == "true"
+
+
+KI_LAGEBERICHT = _schalter("KI_LAGEBERICHT")
 if TICKET_SPEICHER not in ("json", "sqlite"):
     sys.exit(f"ABBRUCH: TICKET_SPEICHER={TICKET_SPEICHER!r} ist unbekannt. Erlaubt: json, sqlite")
 
@@ -478,7 +485,8 @@ def status(modelldetails: bool = False):
     """Zeigt, ob das Backend läuft und ob die KI erreichbar ist."""
     if KI_MOCK:
         return {"backend": "ok", "ki_modus": "mock", "ki_erreichbar": None,
-                "embedding_erreichbar": None, "auto_bewertung": AUTO_BEWERTUNG}
+                "embedding_erreichbar": None, "auto_bewertung": AUTO_BEWERTUNG,
+                "funktionen": ki_funktionen()}
 
     def gesund(url: str) -> bool:
         try:
@@ -488,7 +496,7 @@ def status(modelldetails: bool = False):
 
     ergebnis = {"backend": "ok", "ki_modus": "llama", "ki_erreichbar": gesund(LLAMA_URL),
                 "ki_modell": LLAMA_MODEL or None, "embedding_erreichbar": gesund(EMBED_URL),
-                "auto_bewertung": AUTO_BEWERTUNG}
+                "auto_bewertung": AUTO_BEWERTUNG, "funktionen": ki_funktionen()}
     if BERATUNG_URL:
         ergebnis.update(beratung_erreichbar=gesund(BERATUNG_URL), beratung_modell=BERATUNG_MODEL or None)
     if modelldetails:
@@ -510,6 +518,55 @@ def status(modelldetails: bool = False):
             except (httpx.HTTPError, ValueError):
                 continue
     return ergebnis
+
+
+def ki_funktionen() -> dict:
+    """Welche KI-Funktionen per Schalter in der .env eingeschaltet sind."""
+    return {"lagebericht": KI_LAGEBERICHT}
+
+
+# --- Lagebericht ---------------------------------------------------------
+
+class LageFakten(BaseModel):
+    """Zahlen, die das Dashboard selbst gezählt hat (siehe lagebericht.py)."""
+    model_config = ConfigDict(extra="allow")
+    neu_formulieren: bool = False
+
+
+_lageberichte: dict[str, dict] = {}
+_lageberichte_sperre = Lock()
+
+
+@app.post("/api/lagebericht", tags=["KI"])
+def lagebericht_erstellen(eingabe: LageFakten):
+    """Kurzer Lagebericht für die Übersicht. Gleiche Zahlen ergeben den zwischengespeicherten Text,
+    neu_formulieren erzwingt einen neuen."""
+    if not KI_LAGEBERICHT:
+        return {"aktiv": False}
+    start = time.perf_counter()
+    fakten = lagebericht.bereinige(eingabe.model_dump(exclude={"neu_formulieren"}))
+    schluessel = json.dumps(fakten, sort_keys=True)
+    with _lageberichte_sperre:
+        gespeichert = _lageberichte.get(schluessel)
+    if gespeichert and not eingabe.neu_formulieren:
+        return {**gespeichert, "zwischengespeichert": True}
+
+    hinweis = None
+    try:
+        text, tokens, modus = lagebericht.bericht(fakten, None if KI_MOCK else frage_llama)
+        if modus == "vorlage":
+            hinweis = "Die KI-Antwort passte nicht zu den Zahlen, daher die Zusammenfassung ohne KI."
+    except HTTPException as fehler:
+        text, tokens, modus = lagebericht.nach_vorlage(fakten), None, "vorlage"
+        hinweis = f"KI nicht erreichbar ({fehler.detail}), daher die Zusammenfassung ohne KI."
+    ergebnis = {"aktiv": True, **text, "modus": modus, "hinweis": hinweis, "tokens": tokens,
+                "dauer_ms": round((time.perf_counter() - start) * 1000)}
+    if modus != "vorlage":
+        with _lageberichte_sperre:
+            if len(_lageberichte) >= 50:
+                _lageberichte.pop(next(iter(_lageberichte)))
+            _lageberichte[schluessel] = ergebnis
+    return {**ergebnis, "zwischengespeichert": False}
 
 
 # --- Tickets -------------------------------------------------------------

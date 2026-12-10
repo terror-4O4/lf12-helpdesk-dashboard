@@ -537,3 +537,26 @@ test("Spam-Karte: Einschätzung, Nachricht, Begründung und Entscheidung in fest
     ["spam-kopf", "spam-titel", "spam-absender", "spam-abschnitt", "spam-abschnitt spam-grund", "knopfreihe"]);
   assert.match(karte.children[4].textContent, /Fordert Zugangsdaten an/);
 });
+
+test("der Lagebericht bekommt nur gezählte Zahlen, keine Texte und keine Namen", async () => {
+  const { lageFakten } = await import("../frontend/js/ansichten/uebersicht.js");
+  const vorher = zustand.mitarbeiter;
+  zustand.mitarbeiter = "marlon";
+  try {
+    const offen = [
+      { ...ticket({ id: 1, status: "neu", seit: 400 }), kunde: "bau", zugewiesen_an: "marlon", ki: { kategorie: "Netzwerk" } },
+      { ...ticket({ id: 2, status: "antwort_erhalten", prioritaet: "mittel" }), kunde: "bau", ki: { kategorie: "Netzwerk" } },
+      { ...ticket({ id: 3, status: "in_bearbeitung", prioritaet: "niedrig" }), kunde: "praxis" },
+    ];
+    const f = lageFakten(offen, [offen[0]], [], 1, 1, jetztImTest);
+    assert.deepEqual([f.offen, f.neu, f.mit_kundenantwort, f.loesbar, f.spamverdacht], [3, 1, 1, 1, 1]);
+    assert.deepEqual(f.prioritaet, { sehr_hoch: 1, hoch: 0, mittel: 1, niedrig: 1 });
+    assert.equal(f.kunden[0].offen, 2);
+    assert.deepEqual(f.kategorien, [{ name: "Netzwerk", offen: 2 }]);
+    assert.deepEqual(f.meine, { offen: 1, ueber_sla: 1, mit_kundenantwort: 0 });
+    assert.ok(!JSON.stringify(f).includes("Beispielticket"));
+    assert.ok(!JSON.stringify(f).includes("marlon"));
+  } finally {
+    zustand.mitarbeiter = vorher;
+  }
+});

@@ -33,7 +33,7 @@ export function zeigeUebersicht(ziel) {
 
   fuege(ziel,
     zustand.mitarbeiter ? null : anmeldeLeiste(),
-    lage(alle, offen, handlungsbedarf, loesbar, unbewertet, bezugszeit),
+    lage(alle, offen, handlungsbedarf, loesbar, unbewertet, bezugszeit, ziel.classList.contains("auftritt")),
     h("div", { class: `raster-uebersicht${rechtsLeer ? " rechts-kompakt" : ""}` },
       h("section", { class: "karte karte-haupt bereich-queue", "aria-labelledby": "t-handlung" },
         h("div", { class: "karte-kopf" },
@@ -47,7 +47,7 @@ export function zeigeUebersicht(ziel) {
 }
 
 // --- 1. Lage: eine Leitzahl, ein Satz, die Prioritäten als dünner Balken --------------
-function lage(alle, offen, handlungsbedarf, loesbar, unbewertet, bezugszeit) {
+function lage(alle, offen, handlungsbedarf, loesbar, unbewertet, bezugszeit, oeffnen = false) {
   const ueberSla = offen.filter((t) => sla(t, bezugszeit).zustand === "rot").length;
   const zaehle = (status) => offen.filter((t) => t.status === status).length;
   const spam = alle.filter(spamOffen).length;
@@ -73,8 +73,113 @@ function lage(alle, offen, handlungsbedarf, loesbar, unbewertet, bezugszeit) {
       h("span", { class: "lage-zahl-text" }, ueberSla ? "über der Reaktionszeit (SLA)" : "Alle Tickets in der Reaktionszeit")),
     h("div", { class: "lage-mitte" },
       satz,
+      lageberichtZeile(lageFakten(offen, loesbar, unbewertet, spam, ueberSla, bezugszeit), oeffnen),
       unbewertet.length ? hinweisUnbewertet(unbewertet) : null),
     prioVerteilung(offen));
+}
+
+// --- Lagebericht (C): Das Dashboard zählt, die KI formuliert nur (backend/lagebericht.py) ---
+// Zwischenspeicher: Gleiche Zahlen zeigen den letzten Text. Neu gefragt wird nur beim Öffnen
+// der Übersicht oder per Knopf, nicht beim automatischen Aktualisieren im Hintergrund.
+const bericht = { schluessel: null, fakten: null, daten: null, stand: null, laeuft: false, aus: false, fehler: null };
+
+function zaehleNach(liste, name) {
+  const anzahl = new Map();
+  for (const t of liste) {
+    const n = name(t);
+    if (n) anzahl.set(n, (anzahl.get(n) || 0) + 1);
+  }
+  return [...anzahl].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, offen]) => ({ name: n, offen }));
+}
+
+// Nur Zahlen gehen an das Backend: keine Tickettexte, keine Mitarbeiternamen
+export function lageFakten(offen, loesbar, unbewertet, spam, ueberSla, bezugszeit = jetzt()) {
+  const zaehle = (liste, status) => liste.filter((t) => t.status === status).length;
+  const ich = zustand.mitarbeiter;
+  const meine = ich ? offen.filter((t) => t.zugewiesen_an === ich) : null;
+  return {
+    offen: offen.length,
+    neu: zaehle(offen, "neu"),
+    mit_kundenantwort: zaehle(offen, "antwort_erhalten"),
+    ueber_sla: ueberSla,
+    loesbar: loesbar.length,
+    spamverdacht: spam,
+    unbewertet: unbewertet.length,
+    prioritaet: Object.fromEntries(["sehr_hoch", "hoch", "mittel", "niedrig"]
+      .map((p) => [p, offen.filter((t) => t.prioritaet === p).length])),
+    kunden: zaehleNach(offen, (t) => t.kunde && kundeName(t.kunde)),
+    kategorien: zaehleNach(offen, (t) => t.ki?.kategorie),
+    meine: meine && {
+      offen: meine.length,
+      ueber_sla: meine.filter((t) => sla(t, bezugszeit).zustand === "rot").length,
+      mit_kundenantwort: zaehle(meine, "antwort_erhalten"),
+    },
+  };
+}
+
+function lageberichtZeile(fakten, oeffnen) {
+  if (bericht.aus) return null;
+  const el = h("div", { class: "lagebericht", id: "lagebericht", "aria-live": "polite" });
+  const schluessel = JSON.stringify(fakten);
+  bericht.fakten = fakten;
+  const neuFragen = !bericht.laeuft && bericht.schluessel !== schluessel && (oeffnen || !bericht.daten);
+  if (neuFragen) holeBericht(fakten, schluessel, false);
+  fuelleBericht(el);
+  return el;
+}
+
+async function holeBericht(fakten, schluessel, neu) {
+  bericht.laeuft = true;
+  bericht.fehler = null;
+  const vorher = document.getElementById("lagebericht");
+  if (vorher) fuelleBericht(vorher);
+  try {
+    const d = await api.lagebericht({ ...fakten, neu_formulieren: neu });
+    if (!d.aktiv) {
+      bericht.aus = true;
+      document.getElementById("lagebericht")?.remove();
+      return;
+    }
+    Object.assign(bericht, { schluessel, daten: d, stand: jetzt() });
+  } catch (fehler) {
+    bericht.fehler = fehler.message;
+  } finally {
+    bericht.laeuft = false;
+    const el = document.getElementById("lagebericht");
+    if (el) fuelleBericht(el);
+  }
+}
+
+function fuelleBericht(el) {
+  el.replaceChildren();
+  const d = bericht.daten;
+  if (!d) {
+    if (bericht.laeuft) {
+      el.append(h("span", { class: "laden-block", "aria-hidden": "true" }),
+        h("span", { class: "laden-block laden-kurz", "aria-hidden": "true" }),
+        h("span", { class: "nur-sr" }, "Lagebericht wird formuliert"));
+    } else if (bericht.fehler) {
+      el.append(h("p", { class: "lagebericht-fuss" }, `Lagebericht nicht verfügbar: ${bericht.fehler}`));
+    }
+    return;
+  }
+  const ki = d.modus !== "vorlage";
+  el.classList.toggle("ist-ki", ki);
+  const uhr = bericht.stand?.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  el.append(
+    h("p", { class: "lagebericht-text" },
+      ki ? h("span", { class: "ki-marke", title: "Von der KI formuliert, gezählt hat das Dashboard" }, "✦ ") : null,
+      d.gesamt,
+      d.meine ? [" ", h("span", { class: "lagebericht-meine" }, d.meine)] : null),
+    h("p", { class: "lagebericht-fuss" },
+      uhr ? `Stand ${uhr}` : null,
+      d.modus === "mock" ? " · Beispieltext (KI_MOCK)" : null,
+      d.hinweis ? ` · ${d.hinweis}` : null,
+      " ",
+      h("button", {
+        type: "button", class: "lagebericht-knopf", disabled: bericht.laeuft,
+        onclick: () => bericht.fakten && holeBericht(bericht.fakten, JSON.stringify(bericht.fakten), true),
+      }, bericht.laeuft ? "Wird formuliert …" : "Neu formulieren")));
 }
 
 // --- 3. Schnell lösbar: Tickets mit bekannter Lösung aus einem früheren Fall ------------

@@ -48,6 +48,7 @@ function fehlertext(inhalt) {
 
 export const api = {
   status: () => anfrage("GET", "/api/status?modelldetails=true"),
+  lagebericht: (fakten) => anfrage("POST", "/api/lagebericht", fakten),
   tickets: () => anfrage("GET", "/api/tickets"),
   ticket: (id) => anfrage("GET", `/api/tickets/${id}`),
   ticketAnlegen: (daten) => anfrage("POST", "/api/tickets", daten),
