@@ -31,7 +31,7 @@ from fastapi_offline import FastAPIOffline
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.types import Scope
 
-from backend import antwortentwurf, datenschutz, doku, eingang, ereignisse, fremdsprache, gespraech, lagebericht, loesungsweg, rueckmeldung, ports, rag, rueckfragen, ticketentwurf, ticketfragen, ticketliste, wiki
+from backend import antwortentwurf, datenschutz, doku, eingang, ereignisse, fremdsprache, gespraech, kurzfassung, lagebericht, loesungsweg, rueckmeldung, ports, rag, rueckfragen, ticketentwurf, ticketfragen, ticketliste, wiki
 from backend.adapter.json_dateien import JsonTicketQuelle
 from backend.adapter.markdown_doku import MarkdownDokuQuelle
 from backend.adapter.sqlite_db import SqliteTicketQuelle
@@ -93,6 +93,8 @@ KI_FEHLENDE_ANGABEN = _schalter("KI_FEHLENDE_ANGABEN")
 KI_LOESUNGSWEG = _schalter("KI_LOESUNGSWEG")
 KI_FREMDSPRACHE = _schalter("KI_FREMDSPRACHE")
 KI_DAUMEN = _schalter("KI_DAUMEN")
+KI_KURZFASSUNG = _schalter("KI_KURZFASSUNG")
+KURZFASSUNG_AB = int(os.getenv("KURZFASSUNG_AB", "800"))  # ab so vielen Zeichen gilt eine Nachricht als lang
 if TICKET_SPEICHER not in ("json", "sqlite"):
     sys.exit(f"ABBRUCH: TICKET_SPEICHER={TICKET_SPEICHER!r} ist unbekannt. Erlaubt: json, sqlite")
 
@@ -530,7 +532,8 @@ def ki_funktionen() -> dict:
     """Welche KI-Funktionen per Schalter in der .env eingeschaltet sind."""
     return {"lagebericht": KI_LAGEBERICHT, "antwortentwurf": KI_ANTWORTENTWURF,
             "fehlende_angaben": KI_FEHLENDE_ANGABEN, "loesungsweg": KI_LOESUNGSWEG,
-            "fremdsprache": KI_FREMDSPRACHE, "daumen": KI_DAUMEN}
+            "fremdsprache": KI_FREMDSPRACHE, "daumen": KI_DAUMEN,
+            "kurzfassung": KI_KURZFASSUNG}
 
 
 # --- Lagebericht ---------------------------------------------------------
@@ -583,7 +586,7 @@ class Rueckmeldung(BaseModel):
     """Nur diese Felder, kein Text und kein Name (siehe backend/rueckmeldung.py)."""
     model_config = ConfigDict(extra="forbid")
     kennung: str = Field(..., pattern=r"^[a-z0-9-]{8,40}$")
-    funktion: Literal["bewertung", "faelle", "antwort", "loesungsweg", "lagebericht"]
+    funktion: Literal["bewertung", "faelle", "antwort", "loesungsweg", "lagebericht", "kurzfassung"]
     wert: Literal[-1, 0, 1]
     modus: Literal["llama", "mock", "vorlage", "regeln"] | None = None
     ticket_id: int | None = None
@@ -674,6 +677,42 @@ def uebersetzung(ticket_id: int):
             _uebersetzungen.pop(next(iter(_uebersetzungen)))
         _uebersetzungen[schluessel] = antwort
     return antwort
+
+
+# --- Kurzfassung langer Nachrichten -----------------------------------------
+
+@app.post("/api/tickets/{ticket_id}/kurzfassung", tags=["Tickets", "KI"])
+def kurzfassung_holen(ticket_id: int):
+    """Kurzfassung für Nachrichten ab KURZFASSUNG_AB Zeichen. Einmal erzeugt, im Ticket gespeichert
+    (Feld kurzfassung mit Prüfwert der Nachricht). Mock und Fehlschläge werden nicht gespeichert."""
+    if not KI_KURZFASSUNG:
+        return {"aktiv": False}
+    t = finde_ticket(lade_tickets(), ticket_id)
+    beschreibung = t.get("beschreibung") or ""
+    basis = {"aktiv": True, "lang": kurzfassung.ist_lang(beschreibung, KURZFASSUNG_AB), "zeichen": len(beschreibung)}
+    if not basis["lang"]:
+        return basis
+    if kurzfassung.gueltig(t.get("kurzfassung"), beschreibung):
+        return {**basis, **t["kurzfassung"], "gespeichert": True}
+    if KI_MOCK:
+        eintrag, _ = kurzfassung.erzeugen(t, None)
+        return {**basis, **eintrag, "gespeichert": False}
+    kunde = next((k for k in lade_kunden() if k["kunde"] == t.get("kunde")), None)
+    namen = tuple(n for n in [(kunde or {}).get("ansprechpartner")] if n)
+    start = time.perf_counter()
+    try:
+        eintrag, tokens = kurzfassung.erzeugen(t, frage_llama, namen)
+    except HTTPException as fehler:
+        return {**basis, "modus": "vorlage", "hinweis": f"KI nicht erreichbar ({fehler.detail})."}
+    if eintrag is None:
+        return {**basis, "modus": "vorlage",
+                "hinweis": "Die Kurzfassung hat die Prüfung nicht bestanden. Bitte die ganze Nachricht lesen."}
+    with ticket_aktualisierung() as liste:
+        ziel = finde_ticket(liste, ticket_id)
+        if ziel.get("beschreibung") == beschreibung:
+            ziel["kurzfassung"] = eintrag
+    return {**basis, **eintrag, "gespeichert": True, "tokens": tokens,
+            "dauer_ms": round((time.perf_counter() - start) * 1000)}
 
 
 # --- Antwortentwurf mit fehlenden Angaben ---------------------------------

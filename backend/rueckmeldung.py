@@ -20,6 +20,7 @@ FUNKTIONEN = {
     "antwort": "Antwortentwurf",
     "loesungsweg": "Lösungsweg aus Stichpunkten",
     "lagebericht": "Lagebericht",
+    "kurzfassung": "Kurzfassung langer Nachrichten",
 }
 MODI = ("llama", "mock", "vorlage", "regeln")
 

@@ -64,6 +64,7 @@ export function zeigeTicket(ziel, { teile, abfrage }) {
   );
   if (t.ki_bewertung_laeuft) warteAufBewertung(t.id);
   zeigeUebersetzung(t);
+  zeigeKurzfassung(t);
   return `Ticket ${ticketNr(t.id)}`;
 }
 
@@ -143,6 +144,7 @@ function beschreibung(t, bezugszeit) {
     h("div", { class: "karte-kopf" },
       h("h3", {}, "Nachricht"),
       h("span", { class: "hinweis" }, `${kundeName(t.kunde)} · ${formatZeit(t.erstellt_am)} (${alter(t.erstellt_am, bezugszeit)})`)),
+    h("div", { id: "kurzfassung", class: "kurzfassung-platz", "aria-live": "polite" }),
     h("p", { class: "nachricht" }, t.beschreibung),
     h("div", { id: "uebersetzung", class: "uebersetzung-platz", "aria-live": "polite" }),
     t.ursache || t.loesungsweg
@@ -494,6 +496,60 @@ function zeigeUebersetzung(t) {
     else uebersetzungen.set(schluessel, u);
     fuellen(u);
   }).catch(() => uebersetzungen.delete(schluessel));
+}
+
+// --- Kurzfassung langer Nachrichten (F) ---------------------------------------
+// Ob eine Nachricht lang ist, entscheidet das Backend (KURZFASSUNG_AB). Kurze Nachrichten
+// fragen erst gar nicht nach. Einmal erzeugt, liegt die Kurzfassung im Ticket.
+const KURZFASSUNG_ANFRAGE_AB = 400;
+const kurzfassungen = new Map();
+
+function zeigeKurzfassung(t) {
+  if (zustand.kiStatus?.funktionen?.kurzfassung === false) return;
+  if ((t.beschreibung || "").length < KURZFASSUNG_ANFRAGE_AB) return;
+  const schluessel = `${t.id}|${t.beschreibung}`;
+  const fuellen = (k) => {
+    const platz = document.getElementById("kurzfassung");
+    if (!platz) return;
+    platz.replaceChildren();
+    platz.className = "kurzfassung-platz";
+    if (k?.laeuft) {
+      platz.className = "kurzfassung-platz kurzfassung ist-ki";
+      fuege(platz, h("span", { class: "vorschlag-titel" }, kiMarke("Kurzfassung wird erstellt …")));
+      return;
+    }
+    if (!k?.aktiv || !k.lang) return;
+    const zeichen = `Lange Nachricht, ${k.zeichen.toLocaleString("de-DE")} Zeichen.`;
+    if (k.modus === "llama" || k.modus === "mock") {
+      const demo = k.modus === "mock";
+      platz.className = demo ? "kurzfassung-platz kurzfassung" : "kurzfassung-platz kurzfassung ist-ki";
+      fuege(platz,
+        h("div", { class: "kurzfassung-kopf" },
+          h("span", { class: "vorschlag-titel" }, demo ? "Demo-Kurzfassung (ohne Sprachmodell)" : kiMarke("Kurzfassung")),
+          demo ? null : daumen("kurzfassung", { ticketId: t.id, modus: k.modus, schluessel: k.erzeugt_am })),
+        h("ul", { class: "kurzfassung-liste" }, k.stichpunkte.map((s) => h("li", {}, s))),
+        h("p", { class: "klein gedimmt" }, `${zeichen} Im Zweifel gilt die Nachricht unten.`));
+    } else {
+      platz.className = "kurzfassung-platz kurzfassung";
+      fuege(platz, h("p", { class: "feld-hinweis" }, `${zeichen} ${k.hinweis || ""}`.trim()));
+    }
+  };
+  const bekannt = kurzfassungen.get(schluessel);
+  if (bekannt) {
+    fuellen(bekannt);
+    return;
+  }
+  kurzfassungen.set(schluessel, { laeuft: true });
+  fuellen({ laeuft: true });
+  api.kurzfassung(t.id).then((k) => {
+    // Fehlschläge nicht merken, damit es beim nächsten Öffnen erneut versucht wird
+    if (k.modus === "vorlage") kurzfassungen.delete(schluessel);
+    else kurzfassungen.set(schluessel, k);
+    fuellen(k);
+  }).catch(() => {
+    kurzfassungen.delete(schluessel);
+    fuellen(null);
+  });
 }
 
 // --- Rechts: Antwort an den Kunden (A mit fehlenden Angaben E) ---------------

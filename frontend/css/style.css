@@ -456,6 +456,11 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 .uebersetzung.ist-ki { border-color: var(--ki-rand); background: var(--ki-hg); }
 .uebersetzung-betreff { margin: 0; font-weight: 600; color: var(--text); }
 .uebersetzung .nachricht { margin: 0; }
+.kurzfassung { display: grid; gap: 0.375rem; margin-bottom: 0.75rem; padding: 0.625rem 0.75rem; border: 1px solid var(--rand); border-radius: 0.5rem; }
+.kurzfassung.ist-ki { border-color: var(--ki-rand); background: var(--ki-hg); }
+.kurzfassung-kopf { display: flex; align-items: center; gap: 0.5rem; }
+.kurzfassung-liste { margin: 0; padding-left: 1.125rem; display: grid; gap: 0.25rem; color: var(--text); }
+.kurzfassung .klein, .kurzfassung .feld-hinweis { margin: 0; }
 .kontrollfassung summary { cursor: pointer; font-size: 0.875rem; color: var(--text-2); }
 .kontrollfassung .vorschlag-text { margin-top: 0.5rem; }
 .lage .verteilung { display: grid; gap: 0.5rem; padding: 0; border: none; background: none; }

@@ -157,5 +157,19 @@
     "erstellt_am": "2026-11-19T11:28:00",
     "titel": "L'imprimante du bureau de chantier n'imprime plus",
     "beschreibung": "Bonjour, depuis hier après-midi l'imprimante du bureau de chantier n'imprime plus les plans. Les documents restent bloqués dans la file d'attente et l'imprimante affiche « Erreur 49 ». Nous l'avons déjà redémarrée. Merci de votre aide."
+  },
+  {
+    "id": 1044,
+    "kunde": "steuerbuero",
+    "erstellt_am": "2026-11-19T10:52:00",
+    "titel": "Drucken auf den Netzwerkdrucker geht seit dem Update nicht mehr",
+    "beschreibung": "Guten Morgen, ich muss leider etwas ausholen, weil ich nicht genau weiß, was davon wichtig ist. Seit Montag können wir an drei von unseren fünf Arbeitsplätzen nicht mehr auf den großen Drucker im Flur drucken. Am Freitag davor hat Windows abends Updates installiert, das haben wir gesehen, weil die Rechner beim Herunterfahren lange gebraucht haben. Ob das zusammenhängt, wissen wir nicht. Wenn man druckt, kommt die Meldung „Vorgang konnte nicht abgeschlossen werden (Fehler 0x0000011b)“. Die beiden anderen Arbeitsplätze drucken ganz normal, das sind die neueren Rechner am Empfang. Wir haben die betroffenen Rechner schon neu gestartet und den Drucker einmal aus- und wieder eingeschaltet, das hat nichts geändert. Eine Kollegin hat versucht, den Drucker neu hinzuzufügen, dabei kam dieselbe Fehlermeldung. Im Moment drucken wir alles über den Empfang, das geht, ist aber umständlich, weil dort ständig Mandanten stehen. Bis zum 15.12. müssen viele Jahresabschlüsse raus und dann wird es bei uns richtig voll. Es wäre schön, wenn sich jemand das bald ansehen könnte, gern auch per Fernwartung. Vielen Dank und viele Grüße"
+  },
+  {
+    "id": 1045,
+    "kunde": "praxis",
+    "erstellt_am": "2026-11-19T11:05:00",
+    "titel": "Praxissoftware sehr langsam, Kartenterminal hängt",
+    "beschreibung": "Hallo zusammen, seit gestern ist bei uns in der Praxis die Praxissoftware extrem langsam, vor allem morgens zwischen 8 und 10 Uhr, wenn viele Patienten kommen. Das Öffnen einer Patientenakte dauert teilweise über 30 Sekunden, vorher ging das sofort. Außerdem hängt das Kartenterminal an der Anmeldung beim Einlesen der Versichertenkarte, manchmal kommt nach einer Weile die Meldung „Konnektor nicht erreichbar“, manchmal passiert einfach gar nichts. Wenn wir das Terminal abstecken und wieder anstecken, geht es meistens für ein paar Patienten wieder. Am Dienstag hat der Hersteller ein Update auf Version 4.2 eingespielt, das war aber schon vorgestern und gestern Vormittag lief noch alles. Die beiden Behandlungszimmer sind auch langsam, aber nicht ganz so schlimm. Wir haben schon alle Rechner neu gestartet. Das Wartezimmer ist voll und wir müssen Karten im Moment teilweise per Hand erfassen. Bitte melden Sie sich schnell, am besten telefonisch. Rückruf gern unter 0611 123456. Danke!"
   }
 ]

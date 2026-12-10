@@ -51,6 +51,7 @@ export const api = {
   lagebericht: (fakten) => anfrage("POST", "/api/lagebericht", fakten),
   rueckmeldung: (daten) => anfrage("POST", "/api/rueckmeldung", daten),
   rueckmeldungen: () => anfrage("GET", "/api/rueckmeldungen"),
+  kurzfassung: (id) => anfrage("POST", `/api/tickets/${id}/kurzfassung`),
   uebersetzung: (id) => anfrage("POST", `/api/tickets/${id}/uebersetzung`),
   loesungswegFormulieren: (stichpunkte, ursache) => anfrage("POST", "/api/loesungsweg/formulieren", { stichpunkte, ursache }),
   antwortentwurf: (id, mitarbeiter) => anfrage("POST", `/api/tickets/${id}/antwortentwurf`, { mitarbeiter }),
