@@ -78,15 +78,17 @@ function lage(alle, offen, handlungsbedarf, loesbar, unbewertet, bezugszeit) {
 
 // --- 3. Schnell lösbar: Tickets mit bekannter Lösung aus einem früheren Fall ------------
 function schnellLoesbar(liste) {
+  // Leer: kompakt in einer Kopfzeile und einem Satz, ohne "0" und ohne KI-Fläche
+  const leer = !liste.length;
   const karte = h("section", {
-    class: `karte karte-ki bereich-loesbar${liste.length ? "" : " ist-leer"}`, "aria-labelledby": "t-loesbar",
+    class: `karte karte-ki bereich-loesbar${leer ? " ist-leer" : ""}`, "aria-labelledby": "t-loesbar",
   },
     h("div", { class: "karte-kopf" },
-      h("h2", { id: "t-loesbar" }, kiMarke("Schnell lösbar"), zahlMarke(liste.length)),
-      h("span", { class: "hinweis" }, "Lösung aus einem gelösten Fall")));
-  if (!liste.length) {
+      h("h2", { id: "t-loesbar" }, kiMarke("Schnell lösbar"), leer ? null : zahlMarke(liste.length)),
+      h("span", { class: "hinweis" }, leer ? "Noch keine bekannte Lösung" : "Lösung aus einem gelösten Fall")));
+  if (leer) {
     karte.append(h("p", { class: "leer" },
-      "Noch keine bekannte Lösung. Findet die KI zu einem offenen Ticket einen ähnlichen gelösten Fall, steht es hier."));
+      "Erscheint, sobald die KI zu einem offenen Ticket einen ähnlichen gelösten Fall findet."));
     return karte;
   }
   const kurz = (text, max = 110) => (text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, "")} …` : text);

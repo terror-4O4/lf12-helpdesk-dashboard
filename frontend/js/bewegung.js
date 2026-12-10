@@ -16,7 +16,7 @@ export const wenigBewegung = globalThis.matchMedia?.("(prefers-reduced-motion: r
 const AUSKLANG = "cubic-bezier(0.16, 1, 0.3, 1)";
 const ZAHLEN = ".lage-zahl, .karte-zahl, .chip-zahl, .ki-zahlen strong";
 // Klassen, die nur während einer Animation gesetzt sind, zählen nicht zum Wiedererkennen
-const FLUECHTIG = new Set(["rein", "geht", "gezaehlt", "zahl-tick", "ist-neu"]);
+const FLUECHTIG = new Set(["rein", "geht", "gezaehlt", "zahl-tick", "ist-neu", "ist-gescrollt", "hat-mehr"]);
 
 // --- 1. Auftritt ---------------------------------------------------------------------
 
@@ -149,7 +149,7 @@ export function uebergang(ziel, vorher) {
 
   zahlenAbgleichen(alle, vorher.zahlen);
   stapelAbgleichen(ziel, vorher.stapel);
-  eintraegeAbgleichen(ziel, vorher.eintraege);
+  return eintraegeAbgleichen(ziel, vorher.eintraege);
 }
 
 function zahlenAbgleichen(alle, alteZahlen) {
@@ -224,7 +224,8 @@ function eintraegeAbgleichen(ziel, alt) {
     });
   }
 
-  if (gehen.length) hinausgleiten(gehen);
+  // Promise, damit app.js danach die Scrollkanten neu prüfen kann
+  return gehen.length ? hinausgleiten(gehen) : null;
 }
 
 function einblenden(el, verzoegerung) {

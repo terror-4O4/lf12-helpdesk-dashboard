@@ -18,6 +18,7 @@ import { zeigeKiQualitaet } from "./ansichten/ki-qualitaet.js";
 import { initTodos, oeffneTodos, zeichneTodos } from "./ansichten/todos.js";
 import { initTheme } from "./theme.js";
 import { merkeZustand, staffeln, uebergang, zaehleHoch } from "./bewegung.js";
+import { aktualisiereScrollKanten, initScrollKanten } from "./scrollkanten.js";
 
 const ANSICHTEN = {
   uebersicht: { titel: "Übersicht", zeige: zeigeUebersicht },
@@ -95,8 +96,9 @@ async function zeichnen({ neuLaden = true, imHintergrund = false } = {}) {
       staffeln(ziel);
       zaehleHoch(ziel, start ? { dauer: 900, verzoegerung: 150 } : {});
     } else {
-      uebergang(ziel, vorher);
+      uebergang(ziel, vorher)?.then(() => aktualisiereScrollKanten(ziel));
     }
+    aktualisiereScrollKanten(ziel);
   } catch (fehler) {
     if (imHintergrund) return;
     leeren(ziel);
@@ -212,6 +214,7 @@ function start() {
   }
 
   initTheme();
+  initScrollKanten(document.getElementById("inhalt"));
   initAssistent();
   initTodos();
   synchronisiereAssistent();

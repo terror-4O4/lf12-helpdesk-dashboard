@@ -79,6 +79,8 @@ Gesteuert wird das über Container Queries auf den Inhaltsbereich (`container: i
 - Startanimation beim Laden der Seite (gut eine Sekunde): Die Karten steigen gestaffelt aus der Unschärfe auf, die Leitzahl zählt hoch und federt nach (rot mit einem einzelnen Lichtreflex), der Prioritätsbalken füllt sich Segment für Segment, danach fallen die Zeilen nacheinander ein und ihre SLA-Balken laufen voll. Seitenleiste und Kopfzeile stehen sofort, man kann gleich klicken
 - Beim Wechsel in eine andere Ansicht nur ein kurzes Einblenden (240 ms), damit es im Alltag nicht stört
 - Abgleich im Hintergrund (alle 10 s) ohne Ruckeln: Scrollstände bleiben, nur Änderungen bewegen sich. Neue Tickets gleiten ein und leuchten kurz in der Akzentfarbe auf, erledigte gleiten hinaus, die übrigen rücken weich nach, geänderte Zahlen zählen zum neuen Wert und der Prioritätsbalken verteilt sich um. Dafür tragen Listeneinträge ein `data-key`
+- Beim ersten Laden ein Skelett in der Form der Übersicht (in `index.html`), es erscheint erst nach 150 ms, damit bei schnellem Laden nichts aufblitzt
+- Scrollbare Listen zeigen, wo es weitergeht: Der Tabellenkopf wirft erst beim Scrollen einen Schatten, unten blendet die Liste aus, solange noch etwas kommt (`js/scrollkanten.js`). Eine Zeile unter der Maus oder mit Fokus bekommt links eine Akzentkante und rechts einen Pfeil
 - Gesteuert von `js/bewegung.js` mit den Klassen `auftritt` und `auftritt-start` am Inhaltsbereich, die Zeitpunkte stehen in `css/style.css`
 - Rückmeldung auf Aktionen: Assistent gleitet herein, Dialog und Meldungen blenden ein, Fortschrittsbalken und „Tickets bewertet“ zählen beim Bewerten live mit, Knöpfe und Filter reagieren auf Klick
 - Nur `transform`, `opacity`, kurz `filter` beim Start und Breiten von Balken, damit es auch auf älteren Laptops flüssig bleibt. Bei Tabellen bewegen sich die Zellen, nicht die ganze Zeile
@@ -164,6 +166,7 @@ Einstellungen in [`js/config.js`](js/config.js).
 | `js/zustand.js` | Geladene Daten, Mitarbeiter, Meldungen |
 | `js/app.js` | Navigation und Kopfzeile |
 | `js/bewegung.js` | Startanimation und weicher Abgleich beim Neuzeichnen |
+| `js/scrollkanten.js` | Kopfschatten und Ausblenden an scrollbaren Listen |
 | `js/signal.js` | Signal bei neuen Tickets: Randleuchten, Töne, Glocke |
 | `js/ansichten/*.js` | Eine Datei pro Ansicht |
 

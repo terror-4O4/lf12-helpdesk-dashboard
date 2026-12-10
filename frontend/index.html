@@ -87,7 +87,29 @@
     </header>
 
     <main class="inhalt" id="inhalt" tabindex="-1">
-      <div class="laden" aria-label="Lade Daten"><span></span><span></span><span></span></div>
+      <!-- Skelett beim ersten Laden, ersetzt durch die erste Ansicht (app.js) -->
+      <div class="laden" role="status" aria-label="Lade Daten">
+        <div class="laden-lage">
+          <span class="laden-block laden-zahl"></span>
+          <span class="laden-text"><span class="laden-block"></span><span class="laden-block laden-kurz"></span></span>
+          <span class="laden-block laden-balken"></span>
+        </div>
+        <div class="laden-raster">
+          <div class="laden-karte">
+            <span class="laden-block laden-titel"></span>
+            <span class="laden-block laden-zeile"></span>
+            <span class="laden-block laden-zeile"></span>
+            <span class="laden-block laden-zeile"></span>
+            <span class="laden-block laden-zeile"></span>
+            <span class="laden-block laden-zeile"></span>
+            <span class="laden-block laden-zeile"></span>
+          </div>
+          <div class="laden-rechts">
+            <div class="laden-karte"><span class="laden-block laden-titel"></span><span class="laden-block laden-zeile laden-kurz"></span></div>
+            <div class="laden-karte"><span class="laden-block laden-titel"></span><span class="laden-block laden-zeile"></span><span class="laden-block laden-zeile"></span></div>
+          </div>
+        </div>
+      </div>
     </main>
   </div>
 

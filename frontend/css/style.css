@@ -259,15 +259,32 @@ body.assistent-offen .rahmen { margin-right: var(--assistent-breite); }
 }
 .inhalt:focus { outline: none; }
 
-/* Platzhalter beim ersten Laden */
-.laden { display: grid; gap: var(--luecke); }
-.laden span {
-  display: block; height: 6.25rem; border-radius: var(--radius-gross);
-  background: linear-gradient(90deg, var(--flaeche) 0%, var(--flaeche-2) 50%, var(--flaeche) 100%) 0 0 / 200% 100%;
-  animation: schimmer 1.4s linear infinite;
+/* Skelett beim ersten Laden in der Form der Übersicht. Es erscheint erst nach 150 ms, damit
+   bei schnellem Laden nichts aufblitzt. Ein gemeinsamer Lichtschimmer läuft über alle Blöcke
+   (background-attachment: fixed). Danach steigen die echten Karten auf (bewegung.js). */
+@keyframes laden-zeigen { from { opacity: 0; } }
+.laden { display: flex; flex-direction: column; gap: var(--luecke); min-height: 100%; animation: laden-zeigen 300ms ease 150ms backwards; }
+.laden-lage, .laden-karte { background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--radius-gross); padding: 1.125rem 1.25rem; }
+.laden-lage { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.55fr); align-items: center; gap: 1.75rem; }
+.laden-text { display: grid; gap: 0.625rem; }
+.laden-raster { flex: 1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(19rem, 1fr); gap: var(--luecke); min-height: 22rem; }
+.laden-rechts { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--luecke); }
+.laden-karte { display: flex; flex-direction: column; gap: 0.875rem; }
+.laden-block {
+  display: block; height: 0.75rem; border-radius: 0.375rem;
+  background: linear-gradient(100deg, var(--flaeche-2) 40%, var(--flaeche-3) 50%, var(--flaeche-2) 60%) fixed 0 0 / 200% 100%;
+  animation: schimmer 1.6s linear infinite;
 }
-.laden span:nth-child(2) { height: 2.75rem; }
-.laden span:nth-child(3) { height: 22rem; }
+.laden-zahl { width: 4.5rem; height: 3.25rem; border-radius: 0.5rem; }
+.laden-kurz { width: 60%; }
+.laden-balken { height: 0.5rem; }
+.laden-titel { width: 9rem; height: 1rem; margin-bottom: 0.25rem; }
+.laden-zeile { height: 2.25rem; }
+@container inhalt (max-width: 54rem) {
+  .laden-lage { grid-template-columns: auto minmax(0, 1fr); }
+  .laden-balken, .laden-rechts { display: none; }
+  .laden-raster { grid-template-columns: minmax(0, 1fr); }
+}
 @keyframes schimmer { to { background-position: -200% 0; } }
 
 /* --- Karten ---------------------------------------------------------------- */
@@ -343,6 +360,11 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 .raster-uebersicht .tabelle-huelle, .bereich-rechts .liste-kurz { flex: 1 1 auto; min-height: 0; overflow: auto; }
 /* Leere Karten rechts schrumpfen auf ihren Inhalt, die gefüllte bekommt den Platz */
 .bereich-rechts > .karte.ist-leer { flex: none; }
+/* Leere Karten rechts kompakt: Kopfzeile und ein kleiner Satz, ruhige Fläche statt KI-Verlauf */
+.bereich-rechts > .karte.ist-leer { padding-block: 0.875rem; }
+.bereich-rechts > .karte.ist-leer .karte-kopf { margin-bottom: 0.25rem; }
+.bereich-rechts > .karte.ist-leer .leer { margin: 0; font-size: 0.8125rem; line-height: 1.45; }
+.bereich-rechts > .karte-ki.ist-leer { background: var(--flaeche); border-color: var(--rand); }
 /* Beide rechten Karten leer: Handlungsbedarf über die ganze Breite, die zwei Karten als Leiste darunter */
 .raster-uebersicht.rechts-kompakt {
   grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "queue" "rechts";
@@ -519,7 +541,47 @@ body[data-ansicht="uebersicht"] .inhalt > * { flex: none; }
 .tabelle tbody tr { cursor: pointer; transition: background var(--schnell); }
 .tabelle tbody tr:hover { background: var(--flaeche-2); }
 .tabelle tbody tr:hover .betreff-titel { color: var(--akzent); }
+/* Zeile unter der Maus oder mit Fokus: Akzentkante links, Pfeil rechts ("öffnet das Ticket").
+   Beides sitzt im Rand neben der Tabelle. --zeiger schaltet es nur ein, wo dieser Rand da ist,
+   also nicht in der Kartenansicht für schmale Fenster. */
+@container queue (width > 30rem) { .tabelle { --zeiger: block; } }
+@container liste (width > 36rem) { .tabelle { --zeiger: block; } }
+.tabelle tbody td:first-child, .tabelle tbody td:last-child { position: relative; }
+.tabelle tbody td:first-child::before {
+  content: ""; display: var(--zeiger, none); position: absolute; left: -0.6875rem; top: 24%; bottom: 24%; width: 3px;
+  border-radius: 3px; background: var(--akzent); opacity: 0; transform: scaleY(0.3);
+  transition: transform var(--mittel) var(--feder), opacity var(--schnell);
+}
+.tabelle tbody td:last-child::after {
+  --pfeil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5'/%3E%3C/svg%3E");
+  content: ""; display: var(--zeiger, none); position: absolute; right: -1rem; top: 50%; width: 0.75rem; height: 0.75rem; margin-top: -0.375rem;
+  background-color: var(--akzent); -webkit-mask: var(--pfeil) center / contain no-repeat; mask: var(--pfeil) center / contain no-repeat;
+  opacity: 0; transform: translateX(-0.375rem);
+  transition: transform var(--mittel) var(--weich), opacity var(--schnell);
+}
+.tabelle tbody tr:is(:hover, :focus-within) td:first-child::before,
+.tabelle tbody tr:is(:hover, :focus-within) td:last-child::after { opacity: 1; transform: none; }
+.tabelle tbody tr:focus-within { background: var(--flaeche-2); }
 .tabelle tbody tr:last-child td { border-bottom: none; }
+
+/* Scrollkanten (scrollkanten.js): Kopf wirft erst beim Scrollen einen Schatten, unten
+   blendet die Liste aus, solange noch etwas kommt. Listen ohne Kopf blenden auch oben aus. */
+.tabelle th { transition: box-shadow var(--mittel) var(--weich); }
+.ist-gescrollt > .tabelle th {
+  box-shadow: 0 -0.75rem 0 var(--flaeche), 0 0.5rem 0.75rem -0.625rem color-mix(in srgb, var(--text) 30%, transparent);
+}
+.hat-mehr {
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to bottom, black calc(100% - 2.5rem), transparent);
+}
+:is(.liste-kurz, .board-karten).ist-gescrollt {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 1.5rem);
+  mask-image: linear-gradient(to bottom, transparent, black 1.5rem);
+}
+:is(.liste-kurz, .board-karten).ist-gescrollt.hat-mehr {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 1.5rem, black calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 1.5rem, black calc(100% - 2.5rem), transparent);
+}
 .betreff-nr { color: var(--text-3); text-decoration: none; font-weight: 400; margin-right: 0.5rem; }
 .tabelle .nr a { color: var(--text-2); text-decoration: none; }
 .tabelle .betreff { min-width: 9rem; max-width: 0; width: 100%; }
@@ -735,8 +797,8 @@ body[data-ansicht="tickets"] .inhalt { display: flex; flex-direction: column; }
 
 /* --- Kurze Listen -------------------------------------------------------------- */
 .liste-kurz { list-style: none; margin: 0 -0.5rem; padding: 0; display: grid; align-content: start; gap: 0.125rem; }
-.liste-kurz li { padding: 0.5rem; border-radius: var(--radius-klein); min-width: 0; transition: background var(--schnell); }
-.liste-kurz li:hover { background: var(--flaeche-2); }
+.liste-kurz li { padding: 0.5rem; border-radius: var(--radius-klein); min-width: 0; transition: background var(--schnell), box-shadow var(--schnell); }
+.liste-kurz li:is(:hover, :focus-within) { background: var(--flaeche-2); box-shadow: inset 3px 0 0 var(--akzent); }
 .zeile-link { display: flex; align-items: center; gap: 0.5rem; color: var(--text); text-decoration: none; }
 .titel-kurz { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
 .zeile-link:hover .titel-kurz { color: var(--akzent); }
