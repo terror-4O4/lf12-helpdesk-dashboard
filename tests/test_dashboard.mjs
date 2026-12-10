@@ -560,3 +560,25 @@ test("der Lagebericht bekommt nur gezählte Zahlen, keine Texte und keine Namen"
     zustand.mitarbeiter = vorher;
   }
 });
+
+test("Daumen schicken nur Kennung, Funktion, Wert, Modus und Ticketnummer", async (t) => {
+  testDokument(t);
+  const gesendet = [];
+  browserGlobal(t, "fetch", async (pfad, optionen) => {
+    gesendet.push([pfad, JSON.parse(optionen.body)]);
+    return { ok: true, status: 200, json: async () => ({ aktiv: true, gespeichert: true }) };
+  });
+  const { daumen } = await import("../frontend/js/daumen.js");
+  const gruppe = daumen("antwort", { ticketId: 1002, modus: "unbekannt", schluessel: "Sehr geehrte Frau Muster" });
+  const [hoch, runter] = gruppe.children;
+  await hoch.click();
+  await runter.click();
+  await runter.click();
+  assert.deepEqual(gesendet.map(([, d]) => d.wert), [1, -1, 0]);
+  assert.equal(gesendet[0][0], "/api/rueckmeldung");
+  assert.deepEqual(Object.keys(gesendet[0][1]).sort(), ["funktion", "kennung", "modus", "ticket_id", "wert"]);
+  assert.equal(gesendet[0][1].modus, null);
+  assert.equal(new Set(gesendet.map(([, d]) => d.kennung)).size, 1);
+  assert.ok(!JSON.stringify(gesendet).includes("Muster"));
+  assert.equal(hoch.getAttribute("aria-pressed"), "false");
+});

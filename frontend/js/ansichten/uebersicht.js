@@ -13,6 +13,7 @@ import {
 import {
   anzeigeName, kundeName, meldung, mitarbeiterListe, neuZeichnen, ticketErsetzen, zustand,
 } from "../zustand.js";
+import { daumen } from "../daumen.js";
 import { ticketTabelle } from "./tickets.js";
 import { flugName, mitFlug } from "../bewegung.js";
 
@@ -179,7 +180,8 @@ function fuelleBericht(el) {
       h("button", {
         type: "button", class: "lagebericht-knopf", disabled: bericht.laeuft,
         onclick: () => bericht.fakten && holeBericht(bericht.fakten, JSON.stringify(bericht.fakten), true),
-      }, bericht.laeuft ? "Wird formuliert …" : "Neu formulieren")));
+      }, bericht.laeuft ? "Wird formuliert …" : "Neu formulieren"),
+      d.modus === "vorlage" ? null : daumen("lagebericht", { modus: d.modus, schluessel: `${d.gesamt}|${d.meine}` })));
 }
 
 // --- 3. Schnell lösbar: Tickets mit bekannter Lösung aus einem früheren Fall ------------

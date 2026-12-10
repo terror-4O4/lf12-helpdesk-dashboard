@@ -10,6 +10,7 @@ import {
 import {
   anzeigeName, kundeName, meldung, mitarbeiterListe, neuZeichnen, ticketErsetzen, zustand,
 } from "../zustand.js";
+import { daumen } from "../daumen.js";
 import { oeffneAssistent } from "./assistent.js";
 import { spamAktionen } from "./spam.js";
 
@@ -218,7 +219,8 @@ function bearbeiten(t, { abschliessen = false } = {}) {
             ki ? kiMarke("Vorschlag") : r.modus === "mock" ? "Als Liste formatiert (KI_MOCK)" : "Als Liste formatiert, ohne KI"),
           h("p", { class: "vorschlag-text" }, r.vorschlag))),
       r.hinweis ? h("p", { class: "feld-hinweis" }, r.hinweis) : null,
-      h("div", { class: "knopfreihe" }, uebernehmen, zurueck, verwerfen),
+      h("div", { class: "knopfreihe" }, uebernehmen, zurueck, verwerfen,
+        daumen("loesungsweg", { ticketId: t.id, modus: r.modus, schluessel: `${original}|${r.vorschlag}` })),
       h("p", { class: "klein gedimmt" }, "Gespeichert wird erst mit „Speichern“ oben im Ticketkopf."));
   };
   formulierKnopf?.addEventListener("click", async () => {
@@ -397,9 +399,9 @@ function verlauf(t, bezugszeit) {
 // --- Rechts: KI -----------------------------------------------------------
 function kiBlock(t) {
   const demo = t.ki?.modus === "mock";
-  const karte = h("section", { class: demo ? "karte" : "karte karte-ki", "aria-labelledby": "t-ki" },
-    h("div", { class: "karte-kopf" }, h("h3", { id: "t-ki" },
-      demo ? "Demo-Bewertung (ohne Sprachmodell)" : kiMarke("KI-Einschätzung"))));
+  const kopf = h("div", { class: "karte-kopf" }, h("h3", { id: "t-ki" },
+    demo ? "Demo-Bewertung (ohne Sprachmodell)" : kiMarke("KI-Einschätzung")));
+  const karte = h("section", { class: demo ? "karte" : "karte karte-ki", "aria-labelledby": "t-ki" }, kopf);
   const bewertet = Boolean(t.ki?.prioritaet);
   const knopf = h("button", { class: "knopf knopf-ki" }, bewertet ? "✦ Neu bewerten" : "✦ Jetzt bewerten lassen");
   const chat = istImSpamfilter(t) ? null : h("button", {
@@ -432,6 +434,11 @@ function kiBlock(t) {
 
   const ki = t.ki;
   const abweichung = t.prioritaet_quelle === "manuell" && t.prioritaet !== ki.prioritaet;
+  if (!demo) {
+    fuege(kopf, daumen("bewertung", {
+      ticketId: t.id, modus: ki.modus || "llama", schluessel: `${ki.prioritaet}|${ki.kategorie}|${ki.spam}|${ki.begruendung}`,
+    }));
+  }
 
   fuege(karte,
     h("dl", { class: "werte" },
@@ -528,7 +535,8 @@ function antwortKarte(t) {
       e.kontrolle ? h("details", { class: "kontrollfassung" },
         h("summary", {}, "Deutsche Kontrollfassung"),
         h("p", { class: "vorschlag-text" }, e.kontrolle)) : null,
-      h("div", { class: "knopfreihe" }, kopieren, knopf),
+      h("div", { class: "knopfreihe" }, kopieren, knopf,
+        daumen("antwort", { ticketId: t.id, modus: e.modus, schluessel: `${e.mittelteil}|${e.sprache || "de"}` })),
       h("p", { class: "klein gedimmt" },
         e.modus === "vorlage" ? "Ohne KI erstellt. " : e.modus === "mock" ? "Beispieltext ohne Sprachmodell (KI_MOCK). " : "",
         e.hinweis ? `${e.hinweis} ` : "",
@@ -567,8 +575,8 @@ function kiFaelle(t) {
   const ki = t.ki || {};
   const gesucht = Boolean(ki.loesungsvorschlag || ki.treffer?.length || ki.ursachen?.length);
   const modell = ki.loesungsmodus === "llama";
-  const karte = h("section", { class: modell ? "karte karte-ki" : "karte", "aria-labelledby": "t-faelle" },
-    h("div", { class: "karte-kopf" }, h("h3", { id: "t-faelle" }, kiMarke("Ähnliche gelöste Fälle"))));
+  const kopf = h("div", { class: "karte-kopf" }, h("h3", { id: "t-faelle" }, kiMarke("Ähnliche gelöste Fälle")));
+  const karte = h("section", { class: modell ? "karte karte-ki" : "karte", "aria-labelledby": "t-faelle" }, kopf);
 
   const knopf = h("button", { class: "knopf knopf-ki" }, gesucht ? "✦ Neu suchen" : "✦ Ähnliche Fälle suchen");
   knopf.addEventListener("click", async () => {
@@ -603,6 +611,11 @@ function kiFaelle(t) {
     karte.append(h("p", { class: "feld-hinweis" }, "Für diesen gespeicherten Vorschlag ist die Herkunft nicht hinterlegt."));
   }
 
+  if (ki.ursachen?.length || ki.loesungsvorschlag) {
+    fuege(kopf, daumen("faelle", {
+      ticketId: t.id, modus: ki.loesungsmodus, schluessel: ki.loesungsvorschlag || JSON.stringify(ki.ursachen),
+    }));
+  }
   const aehnlichkeit = Object.fromEntries((ki.treffer || []).map((x) => [x.id, x.aehnlichkeit]));
   const fall = (id) => zustand.tickets.find((x) => x.id === id);
   // Fälle anderer Kunden: kein Betreff, kein Kundenname, kein Link (Datenminimierung)

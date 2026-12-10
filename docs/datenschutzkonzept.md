@@ -54,6 +54,10 @@ Harte Kritik („inakzeptabel“, „sehr unzufrieden“) gilt bewusst **nicht**
 4. **Ticket wird geschlossen.** Vor dem Speichern prüft die Anwendung Ursache und Lösungsweg. Bei Funden erscheint ein Hinweis mit „Geschwärzt speichern“ oder „Unverändert speichern“. Grund: Der Lösungsweg wird für ähnliche Fälle wiederverwendet, auch bei anderen Kunden.
 5. **Ähnlicher Fall bei einem anderen Kunden.** Die Fallsuche (RAG) bevorzugt den eigenen Kunden. Kommt der beste Fall von einem anderen Kunden, zeigt das Dashboard nur Ursache und Lösungsweg, geschwärzt, gekennzeichnet als „anderer Kunde (anonymisiert, ohne Kundendaten)“, ohne Betreff und ohne Link. Der Assistent im Ticket arbeitet zweistufig: erst derselbe Kunde, dann anonymisiert kundenübergreifend.
 
+### Daumen zu KI-Vorschlägen (Stand 10.12.2026)
+
+An KI-Vorschlägen (Einschätzung, ähnliche Fälle, Antwortentwurf, Lösungsweg, Lagebericht) kann der Support Daumen hoch oder runter geben. Gespeichert werden nur Funktion, Wert, Modus, Datum und bei Ticketfunktionen die Ticketnummer, in einer eigenen Datei im Laufzeitordner (`data/laufzeit/rueckmeldungen.json`, nicht im Repo). Kein Text des Vorschlags, kein Freitext und kein Mitarbeitername. Das Backend nimmt andere Felder gar nicht an. Ausgewertet wird nur gezählt je Funktion auf der Seite „KI-Qualität“.
+
 ### Kundenübergreifende Lösungsvorschläge: warum das erlaubt ist
 
 - Der Zweck ist derselbe (IT-Support des Systemhauses), es wird nur das technische Wissen genutzt, nicht die Person dahinter.

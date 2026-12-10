@@ -31,7 +31,7 @@ from fastapi_offline import FastAPIOffline
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.types import Scope
 
-from backend import antwortentwurf, datenschutz, doku, eingang, ereignisse, fremdsprache, gespraech, lagebericht, loesungsweg, ports, rag, rueckfragen, ticketentwurf, ticketfragen, ticketliste, wiki
+from backend import antwortentwurf, datenschutz, doku, eingang, ereignisse, fremdsprache, gespraech, lagebericht, loesungsweg, rueckmeldung, ports, rag, rueckfragen, ticketentwurf, ticketfragen, ticketliste, wiki
 from backend.adapter.json_dateien import JsonTicketQuelle
 from backend.adapter.markdown_doku import MarkdownDokuQuelle
 from backend.adapter.sqlite_db import SqliteTicketQuelle
@@ -43,6 +43,7 @@ DATEN = REPO / "data" / "testdaten"          # Ausgangsdaten, liegen im Repo
 LAUFZEIT = REPO / "data" / "laufzeit"        # Arbeitskopie, NICHT im Repo
 LAUFZEIT_TICKETS = LAUFZEIT / "tickets.json"   # JSON-Speicher; SQLite nutzt denselben Namen mit .sqlite
 LAUFZEIT_WISSENSBASIS = LAUFZEIT / "wissensbasis.json"
+LAUFZEIT_RUECKMELDUNGEN = LAUFZEIT / "rueckmeldungen.json"  # Daumen zu KI-Vorschlägen, ohne Text und Namen
 FRONTEND = REPO / "frontend"
 
 load_dotenv(REPO / ".env")
@@ -91,6 +92,7 @@ KI_ANTWORTENTWURF = _schalter("KI_ANTWORTENTWURF")
 KI_FEHLENDE_ANGABEN = _schalter("KI_FEHLENDE_ANGABEN")
 KI_LOESUNGSWEG = _schalter("KI_LOESUNGSWEG")
 KI_FREMDSPRACHE = _schalter("KI_FREMDSPRACHE")
+KI_DAUMEN = _schalter("KI_DAUMEN")
 if TICKET_SPEICHER not in ("json", "sqlite"):
     sys.exit(f"ABBRUCH: TICKET_SPEICHER={TICKET_SPEICHER!r} ist unbekannt. Erlaubt: json, sqlite")
 
@@ -528,7 +530,7 @@ def ki_funktionen() -> dict:
     """Welche KI-Funktionen per Schalter in der .env eingeschaltet sind."""
     return {"lagebericht": KI_LAGEBERICHT, "antwortentwurf": KI_ANTWORTENTWURF,
             "fehlende_angaben": KI_FEHLENDE_ANGABEN, "loesungsweg": KI_LOESUNGSWEG,
-            "fremdsprache": KI_FREMDSPRACHE}
+            "fremdsprache": KI_FREMDSPRACHE, "daumen": KI_DAUMEN}
 
 
 # --- Lagebericht ---------------------------------------------------------
@@ -573,6 +575,36 @@ def lagebericht_erstellen(eingabe: LageFakten):
                 _lageberichte.pop(next(iter(_lageberichte)))
             _lageberichte[schluessel] = ergebnis
     return {**ergebnis, "zwischengespeichert": False}
+
+
+# --- Daumen zu KI-Vorschlägen ---------------------------------------------
+
+class Rueckmeldung(BaseModel):
+    """Nur diese Felder, kein Text und kein Name (siehe backend/rueckmeldung.py)."""
+    model_config = ConfigDict(extra="forbid")
+    kennung: str = Field(..., pattern=r"^[a-z0-9-]{8,40}$")
+    funktion: Literal["bewertung", "faelle", "antwort", "loesungsweg", "lagebericht"]
+    wert: Literal[-1, 0, 1]
+    modus: Literal["llama", "mock", "vorlage", "regeln"] | None = None
+    ticket_id: int | None = None
+
+
+@app.post("/api/rueckmeldung", tags=["KI"])
+def rueckmeldung_speichern(eingabe: Rueckmeldung):
+    """Daumen hoch (1), runter (-1) oder zurücknehmen (0)."""
+    if not KI_DAUMEN:
+        return {"aktiv": False}
+    rueckmeldung.speichern(LAUFZEIT_RUECKMELDUNGEN, eingabe.kennung, eingabe.funktion, eingabe.wert,
+                           eingabe.modus, eingabe.ticket_id)
+    return {"aktiv": True, "gespeichert": True}
+
+
+@app.get("/api/rueckmeldungen", tags=["KI"])
+def rueckmeldungen():
+    """Gezählte Daumen je Funktion für die Seite KI-Qualität."""
+    if not KI_DAUMEN:
+        return {"aktiv": False}
+    return {"aktiv": True, "funktionen": rueckmeldung.auswertung(LAUFZEIT_RUECKMELDUNGEN)}
 
 
 # --- Lösungsweg aus Stichpunkten ------------------------------------------
