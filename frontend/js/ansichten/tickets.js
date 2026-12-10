@@ -1,7 +1,7 @@
 // Ticketliste mit Filtern. Filter stehen in der Adresse (#/tickets?status=neu),
 // damit die Kacheln der Übersicht direkt gefilterte Listen öffnen können.
 // Zwei Ansichten derselben Liste: Tabelle oder Board (Kanban, Spalten nach Status).
-// Das Board zeigt nur an, den Status ändert man weiter im Ticket.
+// Im Board ändert man den Status per Ziehen in eine andere Spalte (board-ziehen.js).
 
 import { PRIORITAET, STATUS } from "../config.js";
 import {
@@ -9,6 +9,7 @@ import {
   spamBadge, statusBadge, ticketNr, ticketPrioBadge, wartezeit, zahlMarke, zeit,
 } from "../hilfen.js";
 import { anzeigeName, istFrischNeu, kundeName, lokalLesen, lokalSchreiben, mitarbeiterListe, zustand } from "../zustand.js";
+import { ziehenStarten } from "./board-ziehen.js";
 
 const STATUS_RANG = { neu: 6, antwort_erhalten: 5, in_bearbeitung: 4, warten_auf_kunde: 3, geparkt: 2, geschlossen: 1 };
 // Spalten des Boards: links steht, wo der Support handeln muss (dort läuft die SLA)
@@ -147,7 +148,7 @@ export function ticketBoard(tickets, { status = "offen", bezugszeit = jetzt() } 
   const spalten = status === "alle" ? BOARD_SPALTEN
     : status === "offen" ? BOARD_SPALTEN.filter((s) => s !== "geschlossen")
       : BOARD_SPALTEN.filter((s) => s === status);
-  const board = h("div", { class: "board", onpointermove: karteKippen, onpointerout: karteGerade },
+  const board = h("div", { class: "board", onpointermove: karteKippen, onpointerout: karteGerade, onpointerdown: ziehenStarten },
     spalten.map((s) => {
       const karten = tickets.filter((t) => t.status === s);
       return h("section", { class: `board-spalte board-status-${s}`, "aria-label": `${STATUS[s]}, ${karten.length} Tickets` },
@@ -188,7 +189,8 @@ function boardKarte(t, bezugszeit) {
   const spam = istImSpamfilter(t);
   const prio = spam ? "spam" : t.prioritaet || "leer";
   const klasse = `board-karte board-prio-${prio}${spam ? " zeile-spam" : ""}${istFrischNeu(t.id) ? " ist-neu" : ""}`;
-  return h("a", { href: `#/ticket/${t.id}`, class: klasse, title: t.titel, "data-key": `b${t.id}` },
+  // draggable=false: sonst zieht der Browser den Link als Adresse, statt dass board-ziehen.js greift
+  return h("a", { href: `#/ticket/${t.id}`, class: klasse, title: t.titel, "data-key": `b${t.id}`, draggable: "false" },
     h("span", { class: "board-karte-kopf" },
       h("span", { class: "betreff-nr" }, ticketNr(t.id)),
       spam ? spamBadge(t) : ticketPrioBadge(t)),

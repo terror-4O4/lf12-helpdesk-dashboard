@@ -110,7 +110,10 @@ Dieselbe Liste wie die Tabelle, nur als Karten in Spalten nach Status. Suche, Au
 - **Spalten:** Neu, Antwort erhalten, In Bearbeitung, Warten auf Kunde, Geparkt. Links steht, wo der Support handeln muss, denn dort läuft die SLA. Leere Spalten bleiben stehen, damit das Bild gleich bleibt. Bei „Alle inkl. geschlossen“ kommt „Geschlossen“ dazu, bei einem einzelnen Status gibt es nur diese Spalte
 - **Karte:** Nummer, Priorität (bzw. Spam-Verdacht), Betreff, Kunde und Kategorie ✦, SLA mit Schiene, Bearbeiter. Ein Klick öffnet das Ticket
 - **Reihenfolge in der Spalte:** wie in der Liste, also standardmäßig die dringendsten zuerst
-- **Nur Ansicht:** Den Status ändert man weiterhin im Ticket. Ziehen und Ablegen ist bewusst nicht eingebaut, weil ein Ticket nur mit Lösungsweg geschlossen werden darf und sich beim Statuswechsel die SLA ändert (Ausblick)
+- **Status per Ziehen** (`js/ansichten/board-ziehen.js`): Karte mit der Maus greifen und in eine andere Spalte ziehen. Ab 6 px Bewegung hebt sich ein Abbild ab und folgt dem Zeiger, leicht gekippt in Zugrichtung. Erlaubte Spalten bleiben hell, die unter dem Zeiger leuchtet auf. Beim Loslassen wird der Status gespeichert, die Karte gleitet an ihren neuen Platz, und die Meldung bietet „Rückgängig“. Escape oder Loslassen außerhalb einer erlaubten Spalte bringt die Karte zurück, ein einfacher Klick öffnet weiter das Ticket
+  - Ziele sind In Bearbeitung, Warten auf Kunde und Geparkt. „Neu“ setzt niemand zurück, „Antwort erhalten“ setzt die Antwort des Kunden. Wer ein freies Ticket auf In Bearbeitung zieht, übernimmt es
+  - „Geschlossen“ braucht einen Lösungsweg: Dort öffnet sich das Ticket mit vorgewähltem Status und aufgeklapptem Abschlussfeld (`#/ticket/<id>?abschliessen=1`)
+  - Nur Maus und Stift. Auf Touch bleibt Wischen Scrollen, der Status geht dort über das Ticket. Während gezogen wird, wartet das Nachladen neuer Tickets
 - Wird der Platz knapp, scrollt das Board waagerecht und rastet an den Spalten ein; jede Spalte scrollt für sich, die Karten behalten ihre volle Höhe
 - **Hover:** Die Karte hebt sich und kippt leicht zur Maus, ein Lichtkegel folgt der Maus, am Rand läuft ein Licht in der Farbe der Priorität um (sehr hoch rot, hoch orange, mittel blau, niedrig türkis, unbewertet und Spam violett). Die übrigen Karten treten zurück. Nur mit Maus, bei „Bewegung reduzieren“ ohne Kippen und Animation
 
@@ -171,6 +174,7 @@ Einstellungen in [`js/config.js`](js/config.js).
 | `js/bewegung.js` | Startanimation und weicher Abgleich beim Neuzeichnen |
 | `js/scrollkanten.js` | Kopfschatten und Ausblenden an scrollbaren Listen |
 | `js/tastatur.js` | Blättern mit j und k, Fokus bleibt beim Neuzeichnen erhalten |
+| `js/ansichten/board-ziehen.js` | Status im Board per Ziehen ändern, mit Rückgängig |
 | `js/signal.js` | Signal bei neuen Tickets: Randleuchten, Töne, Glocke |
 | `js/ansichten/*.js` | Eine Datei pro Ansicht |
 

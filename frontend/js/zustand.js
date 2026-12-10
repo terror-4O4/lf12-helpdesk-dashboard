@@ -134,9 +134,12 @@ export function meldung(text, art = "info", aktion = null) {
     // "erledigt" (Ticket geschlossen): ein Haken, der sich zeichnet, statt des grünen Punkts
     art === "erledigt" ? h("span", { class: "haken", "aria-hidden": "true" }) : null,
     h("span", {}, text),
-    aktion ? h("a", { href: aktion.href, class: "meldung-link" }, aktion.text) : null,
+    // aktion: { href, text } als Link oder { text, klick } als Knopf (z. B. "Rückgängig")
+    aktion?.klick
+      ? h("button", { type: "button", class: "meldung-link meldung-knopf", onclick: () => { el.remove(); aktion.klick(); } }, aktion.text)
+      : aktion ? h("a", { href: aktion.href, class: "meldung-link" }, aktion.text) : null,
     h("button", { class: "meldung-zu", "aria-label": "Schließen", onclick: () => el.remove() }, "×"),
   );
   bereich.append(el);
-  setTimeout(() => el.remove(), art === "fehler" ? 9000 : 5000);
+  setTimeout(() => el.remove(), art === "fehler" ? 9000 : aktion?.klick ? 8000 : 5000);
 }

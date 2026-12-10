@@ -13,7 +13,7 @@ import {
 import { oeffneAssistent } from "./assistent.js";
 import { spamAktionen } from "./spam.js";
 
-export function zeigeTicket(ziel, { teile }) {
+export function zeigeTicket(ziel, { teile, abfrage }) {
   const id = Number(teile[0]);
   const t = zustand.tickets.find((x) => x.id === id);
   if (!t) {
@@ -28,7 +28,10 @@ export function zeigeTicket(ziel, { teile }) {
   const imFilter = istImSpamfilter(t);
   // Handlungen stehen oben im Ticketkopf (bleibt beim Scrollen sichtbar),
   // Ursache und Lösungsweg als eigene Karte in der linken Spalte
-  const aktionen = imFilter ? null : bearbeiten(t);
+  // ?abschliessen=1 kommt vom Board (Karte auf "Geschlossen" gezogen): gleich mit Abschlussfeld öffnen
+  const abschliessen = abfrage?.get("abschliessen") === "1";
+  if (abschliessen) history.replaceState(null, "", `#/ticket/${t.id}`);
+  const aktionen = imFilter ? null : bearbeiten(t, { abschliessen });
   fuege(ziel,
     h("a", { href: "#/tickets", class: "zurueck" }, "← Alle Tickets"),
     h("div", { class: `ticket-kopf${aktionen ? " mit-aktionen" : ""}` },
@@ -150,7 +153,7 @@ function beschreibung(t, bezugszeit) {
         h("summary", {}, "Nachrichtenaktionen"), spamAktionen(t)) : null);
 }
 
-function bearbeiten(t) {
+function bearbeiten(t, { abschliessen = false } = {}) {
   const status = h("select", { id: "f-status" },
     Object.entries(STATUS).map(([w, txt]) => h("option", { value: w, selected: t.status === w }, txt)));
 
@@ -226,6 +229,15 @@ function bearbeiten(t) {
   status.addEventListener("change", () => {
     if (status.value === "geschlossen") abschlussZeigen();
   });
+  if (abschliessen && t.status !== "geschlossen") {
+    status.value = "geschlossen";
+    abschluss.open = true;
+    // erst wenn die Ansicht steht (app.js setzt beim Adresswechsel den Fokus auf den Inhalt)
+    setTimeout(() => {
+      abschlussZeigen(loesung);
+      loesung.focus({ preventScroll: true });
+    }, 0);
+  }
 
   const formular = h("form", { class: "formular aktionsleiste", id: "f-ticket", "aria-label": "Ticket bearbeiten" },
     h("label", { for: "f-status" }, "Status", status),

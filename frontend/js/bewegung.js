@@ -18,7 +18,7 @@ export const wenigBewegung = globalThis.matchMedia?.("(prefers-reduced-motion: r
 const AUSKLANG = "cubic-bezier(0.16, 1, 0.3, 1)";
 const ZAHLEN = ".lage-zahl, .karte-zahl, .chip-zahl, .ki-zahlen strong";
 // Klassen, die nur während einer Animation gesetzt sind, zählen nicht zum Wiedererkennen
-const FLUECHTIG = new Set(["rein", "geht", "gezaehlt", "zahl-tick", "ist-neu", "ist-gescrollt", "hat-mehr", "fliegt"]);
+const FLUECHTIG = new Set(["rein", "geht", "gezaehlt", "zahl-tick", "ist-neu", "ist-gescrollt", "hat-mehr", "fliegt", "gelandet", "zieht-weg"]);
 
 // --- 1. Auftritt ---------------------------------------------------------------------
 
@@ -95,8 +95,12 @@ function stellen(wurzel) {
 function lageInListe(el) {
   const r = el.getBoundingClientRect();
   const p = el.parentElement.getBoundingClientRect();
-  return { x: r.left - p.left, y: r.top - p.top };
+  return { x: r.left - p.left, y: r.top - p.top, bx: r.left, by: r.top, heim: heimVon(el) };
 }
+
+// Zu welcher Liste ein Eintrag gehört (z. B. Board-Spalte "In Bearbeitung"). Wechselt er die
+// Liste, zählt beim Gleiten die Lage auf dem Bildschirm statt der Lage in der Liste.
+const heimVon = (el) => el.parentElement.parentElement?.className ?? "";
 
 const nachbar = (el, richtung) => el[richtung]?.dataset?.key ?? null;
 
@@ -213,10 +217,13 @@ function eintraegeAbgleichen(ziel, alt) {
       else einblenden(el, Math.min(neuNr++, 8) * 40);
       continue;
     }
-    const { x, y } = lageInListe(el);
-    if (Math.abs(a.x - x) > 1 || Math.abs(a.y - y) > 1) {
-      bewege(el, [{ transform: `translate(${a.x - x}px, ${a.y - y}px)` }, { transform: "none" }],
-        { duration: 520, easing: AUSKLANG });
+    const jetztLage = lageInListe(el);
+    const umgezogen = a.heim !== jetztLage.heim;
+    const dx = umgezogen ? a.bx - jetztLage.bx : a.x - jetztLage.x;
+    const dy = umgezogen ? a.by - jetztLage.by : a.y - jetztLage.y;
+    if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+      bewege(el, [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }],
+        { duration: umgezogen ? 460 : 520, easing: AUSKLANG });
     }
     // SLA-Balken einer Zeile laufen zum neuen Stand
     el.querySelectorAll(".schiene-wert").forEach((b, i) => {

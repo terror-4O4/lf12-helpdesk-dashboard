@@ -809,6 +809,26 @@ body[data-ansicht="tickets"] .inhalt { display: flex; flex-direction: column; }
 .board-sla .schiene { width: 5rem; margin-top: 0.15rem; }
 .board-bearbeiter { white-space: nowrap; margin-left: auto; }
 .board-karte.zeile-spam .board-titel { color: var(--text-2); font-weight: 400; }
+
+/* Ziehen im Board (board-ziehen.js): das Abbild folgt dem Zeiger ohne Verzögerung, die alte
+   Karte bleibt als blasser Platzhalter, gesperrte Spalten treten zurück, das Ziel leuchtet */
+body.zieht, body.zieht * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.board-karte.zieh-abbild {
+  position: fixed; z-index: 60; margin: 0; pointer-events: none; transition: none; scale: 1.03;
+  border-color: var(--glow); box-shadow: var(--schatten-3);
+}
+.board-karte.zieh-abbild.speichert { opacity: 0.8; }
+.board-karte.zieht-weg { opacity: 0.35; filter: saturate(0.4); border-style: dashed; box-shadow: none; transform: none; transition: none; }
+.board.ist-ziehen .board-karte:not(.zieht-weg) { opacity: 1; filter: none; }
+.board-spalte { transition: opacity var(--mittel) var(--weich), background-color var(--schnell), box-shadow var(--schnell); }
+.board.ist-ziehen .board-spalte.ist-gesperrt { opacity: 0.4; }
+.board-spalte.ist-drueber {
+  background-color: color-mix(in srgb, var(--akzent) 9%, var(--flaeche-2));
+  box-shadow: inset 0 0 0 2px var(--akzent);
+}
+/* nach dem Ablegen: kurz ein Akzentring, der ausklingt */
+.board-karte.gelandet { animation: gelandet 900ms var(--ausklang); }
+@keyframes gelandet { from { box-shadow: 0 0 0 3px color-mix(in srgb, var(--akzent) 45%, transparent), var(--schatten-1); } }
 @media (max-height: 640px), (max-width: 760px) {
   .board { flex: none; grid-auto-columns: minmax(15rem, 80%); }
   .board-karten { overflow: visible; }
@@ -1180,6 +1200,8 @@ details[open] > summary::before { transform: rotate(45deg); }
 .meldung-fehler { background: var(--rot); color: #fff; }
 .meldung-erfolg::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--gruen); flex: none; }
 .meldung-link { color: inherit; font-weight: 600; }
+.meldung-knopf { font: inherit; font-weight: 600; background: none; border: none; padding: 0.15rem 0.4rem; border-radius: 0.3rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+.meldung-knopf:hover { background: rgb(255 255 255 / 12%); }
 /* Ticket geschlossen: grüner Kreis federt auf, danach zeichnet sich der Haken von links nach rechts.
    Ohne Animation (Bewegung reduzieren) steht der fertige Haken einfach da. */
 .meldung-erledigt { padding-left: 0.625rem; }

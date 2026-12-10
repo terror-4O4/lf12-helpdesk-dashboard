@@ -233,7 +233,9 @@ function start() {
   setzeNeuMelder((neu) => {
     neueTicketsMelden(neu.filter((t) => !istImSpamfilter(t)));
     // In der Ticketliste die neuen Karten gleich zeigen, wenn niemand gerade tippt
-    if (leseAdresse().name === "tickets" && !document.hidden && !document.activeElement?.closest("#inhalt input, #inhalt select")
+    // Nicht während eine Karte gezogen wird (board-ziehen.js), sonst verschwindet sie unter der Maus
+    if (leseAdresse().name === "tickets" && !document.hidden && !document.body.classList.contains("zieht")
+      && !document.activeElement?.closest("#inhalt input, #inhalt select")
       && !document.querySelector("dialog[open]")) zeichnen({ neuLaden: false });
   });
 
