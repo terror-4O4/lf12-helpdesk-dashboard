@@ -17,6 +17,7 @@ import { aktualisiereAssistent, frageAnAssistent, initAssistent, oeffneAssistent
 import { zeigeKiQualitaet } from "./ansichten/ki-qualitaet.js";
 import { initTodos, oeffneTodos, zeichneTodos } from "./ansichten/todos.js";
 import { initTheme } from "./theme.js";
+import { merkeZustand, staffeln, uebergang, zaehleHoch } from "./bewegung.js";
 
 const ANSICHTEN = {
   uebersicht: { titel: "Übersicht", zeige: zeigeUebersicht },
@@ -47,57 +48,6 @@ function synchronisiereAssistent() {
 let zeichnet = false;
 let nochmal = null; // Wunsch zum Neuzeichnen, während gerade gezeichnet wird
 let letzteAnsicht = null; // für die Auftritt-Animation nur beim Wechsel der Ansicht
-
-const wenigBewegung = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-// Kennzahlen zählen beim Öffnen der Übersicht kurz hoch
-function zaehleHoch(ziel) {
-  if (wenigBewegung.matches) return;
-  for (const el of ziel.querySelectorAll(".lage-zahl, .ki-zahlen strong")) {
-    const ende = Number(el.textContent);
-    if (!Number.isFinite(ende) || ende <= 0) continue;
-    const start = performance.now();
-    const dauer = 650;
-    const schritt = (zeitpunkt) => {
-      const t = Math.min(1, (zeitpunkt - start) / dauer);
-      el.textContent = String(Math.round(ende * (1 - (1 - t) ** 3)));
-      if (t < 1) requestAnimationFrame(schritt);
-    };
-    el.textContent = "0";
-    requestAnimationFrame(schritt);
-  }
-}
-
-// Beim Neuzeichnen derselben Ansicht (alle 10 s, neue Tickets) bleiben Listen dort,
-// wo man hingescrollt hat. Zuordnung über Tag, Klasse und Reihenfolge.
-function scrollStellen(wurzel) {
-  const stellen = [];
-  const zaehler = new Map();
-  for (const el of wurzel.querySelectorAll("*")) {
-    const schluessel = `${el.tagName}.${el.getAttribute("class") ?? ""}`;
-    const nr = zaehler.get(schluessel) ?? 0;
-    zaehler.set(schluessel, nr + 1);
-    stellen.push({ el, schluessel, nr });
-  }
-  return stellen;
-}
-
-function merkeScroll(ziel) {
-  const stand = scrollStellen(ziel)
-    .filter(({ el }) => el.scrollTop || el.scrollLeft)
-    .map(({ el, schluessel, nr }) => ({ schluessel, nr, top: el.scrollTop, left: el.scrollLeft }));
-  return { seite: ziel.scrollTop, stand };
-}
-
-function setzeScrollZurueck(ziel, { seite, stand }) {
-  ziel.scrollTop = seite;
-  if (!stand.length) return;
-  const neu = new Map(scrollStellen(ziel).map(({ el, schluessel, nr }) => [`${schluessel}#${nr}`, el]));
-  for (const { schluessel, nr, top, left } of stand) {
-    const el = neu.get(`${schluessel}#${nr}`);
-    if (el) { el.scrollTop = top; el.scrollLeft = left; }
-  }
-}
 
 function darfAnsichtAktualisieren() {
   return ["uebersicht", "spam", "ki"].includes(leseAdresse().name)
@@ -131,15 +81,22 @@ async function zeichnen({ neuLaden = true, imHintergrund = false } = {}) {
     aktualisiereKopf();
     const schluessel = `${adresse.name}/${adresse.teile.join("/")}`;
     const auftritt = !imHintergrund && schluessel !== letzteAnsicht;
+    // Erstes Zeichnen nach dem Laden: große Startanimation, sonst kurzes Einblenden
+    const start = auftritt && letzteAnsicht === null;
     letzteAnsicht = schluessel;
-    const scrollStand = auftritt ? null : merkeScroll(ziel);
+    const vorher = auftritt ? null : merkeZustand(ziel);
     document.body.dataset.ansicht = adresse.name;
     ziel.classList.toggle("auftritt", auftritt);
+    ziel.classList.toggle("auftritt-start", start);
     leeren(ziel);
     const titel = await ansicht.zeige(ziel, adresse);
     setzeTitel(titel || ansicht.titel);
-    if (auftritt) zaehleHoch(ziel);
-    else setzeScrollZurueck(ziel, scrollStand);
+    if (auftritt) {
+      staffeln(ziel);
+      zaehleHoch(ziel, start ? { dauer: 900, verzoegerung: 150 } : {});
+    } else {
+      uebergang(ziel, vorher);
+    }
   } catch (fehler) {
     if (imHintergrund) return;
     leeren(ziel);

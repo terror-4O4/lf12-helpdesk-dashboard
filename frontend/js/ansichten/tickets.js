@@ -188,7 +188,7 @@ function boardKarte(t, bezugszeit) {
   const spam = istImSpamfilter(t);
   const prio = spam ? "spam" : t.prioritaet || "leer";
   const klasse = `board-karte board-prio-${prio}${spam ? " zeile-spam" : ""}${istFrischNeu(t.id) ? " ist-neu" : ""}`;
-  return h("a", { href: `#/ticket/${t.id}`, class: klasse, title: t.titel },
+  return h("a", { href: `#/ticket/${t.id}`, class: klasse, title: t.titel, "data-key": `b${t.id}` },
     h("span", { class: "board-karte-kopf" },
       h("span", { class: "betreff-nr" }, ticketNr(t.id)),
       spam ? spamBadge(t) : ticketPrioBadge(t)),
@@ -274,7 +274,7 @@ export function ticketTabelle(tickets, {
       h("thead", {}, h("tr", {}, spalten.map(kopfzelle))),
       h("tbody", {}, tickets.map((t) => {
         const klasse = [istImSpamfilter(t) ? "zeile-spam" : "", istFrischNeu(t.id) ? "ist-neu" : ""].filter(Boolean).join(" ");
-        const zeile = h("tr", { class: klasse }, spalten.map((s) => zelle[s](t)));
+        const zeile = h("tr", { class: klasse, "data-key": `t${t.id}` }, spalten.map((s) => zelle[s](t)));
         zeile.addEventListener("click", (ev) => {
           if (ev.target.closest("a")) return;
           location.hash = `#/ticket/${t.id}`;

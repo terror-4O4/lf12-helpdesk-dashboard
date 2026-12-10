@@ -76,9 +76,12 @@ Gesteuert wird das über Container Queries auf den Inhaltsbereich (`container: i
 
 ### Animationen
 
-- Ein abgestimmter Auftritt beim Wechsel in eine Ansicht: Kennzahlen zählen hoch, Balken wachsen, die Zeilen des Handlungsbedarfs erscheinen kurz gestaffelt. Gesteuert über die Klasse `auftritt` am Inhaltsbereich, die `app.js` nur beim echten Ansichtswechsel setzt. Die Aktualisierung im Hintergrund und das Neuzeichnen nach dem Speichern animieren nicht
+- Startanimation beim Laden der Seite (gut eine Sekunde): Die Karten steigen gestaffelt aus der Unschärfe auf, die Leitzahl zählt hoch und federt nach (rot mit einem einzelnen Lichtreflex), der Prioritätsbalken füllt sich Segment für Segment, danach fallen die Zeilen nacheinander ein und ihre SLA-Balken laufen voll. Seitenleiste und Kopfzeile stehen sofort, man kann gleich klicken
+- Beim Wechsel in eine andere Ansicht nur ein kurzes Einblenden (240 ms), damit es im Alltag nicht stört
+- Abgleich im Hintergrund (alle 10 s) ohne Ruckeln: Scrollstände bleiben, nur Änderungen bewegen sich. Neue Tickets gleiten ein und leuchten kurz in der Akzentfarbe auf, erledigte gleiten hinaus, die übrigen rücken weich nach, geänderte Zahlen zählen zum neuen Wert und der Prioritätsbalken verteilt sich um. Dafür tragen Listeneinträge ein `data-key`
+- Gesteuert von `js/bewegung.js` mit den Klassen `auftritt` und `auftritt-start` am Inhaltsbereich, die Zeitpunkte stehen in `css/style.css`
 - Rückmeldung auf Aktionen: Assistent gleitet herein, Dialog und Meldungen blenden ein, Fortschrittsbalken und „Tickets bewertet“ zählen beim Bewerten live mit, Knöpfe und Filter reagieren auf Klick
-- Nur `transform`, `opacity` und Breiten von Balken, damit es auch auf älteren Laptops flüssig bleibt
+- Nur `transform`, `opacity`, kurz `filter` beim Start und Breiten von Balken, damit es auch auf älteren Laptops flüssig bleibt. Bei Tabellen bewegen sich die Zellen, nicht die ganze Zeile
 - Mit der Systemeinstellung „Bewegung reduzieren“ sind alle Animationen aus
 
 ### Karte „✦ KI im Betrieb“
@@ -160,6 +163,7 @@ Einstellungen in [`js/config.js`](js/config.js).
 | `js/hilfen.js` | Elemente bauen, Zeiten, SLA-Berechnung, Badges, Markdown |
 | `js/zustand.js` | Geladene Daten, Mitarbeiter, Meldungen |
 | `js/app.js` | Navigation und Kopfzeile |
+| `js/bewegung.js` | Startanimation und weicher Abgleich beim Neuzeichnen |
 | `js/signal.js` | Signal bei neuen Tickets: Randleuchten, Töne, Glocke |
 | `js/ansichten/*.js` | Eine Datei pro Ansicht |
 

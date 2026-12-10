@@ -34,7 +34,7 @@ export function zeigeSpam(ziel) {
 // die Nachricht, die Begründung der KI, unten die Entscheidung des Supports.
 function spamKarte(t) {
   const grund = t.ki?.begruendung || t.regelhinweise?.[0];
-  return h("article", { class: "karte spam-karte" },
+  return h("article", { class: "karte spam-karte", "data-key": `s${t.id}` },
     h("div", { class: "spam-kopf" },
       spamBadge(t),
       h("span", { class: "hinweis" }, alter(t.erstellt_am))),

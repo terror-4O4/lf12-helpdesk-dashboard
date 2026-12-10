@@ -92,7 +92,7 @@ function schnellLoesbar(liste) {
   const kurz = (text, max = 110) => (text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, "")} …` : text);
   karte.append(h("ul", { class: "liste-kurz liste-loesbar" }, liste.map((t) => {
     const u = t.ki.ursachen[0];
-    return h("li", {},
+    return h("li", { "data-key": `l${t.id}` },
       h("a", { href: `#/ticket/${t.id}`, class: "zeile-link" },
         h("span", { class: "nr" }, ticketNr(t.id)),
         h("span", { class: "titel-kurz" }, t.titel),
@@ -246,7 +246,7 @@ function meineTickets(offen, bezugszeit) {
   }
 
   karte.append(h("ul", { class: "liste-kurz" },
-    meine.map((t) => h("li", {},
+    meine.map((t) => h("li", { "data-key": `m${t.id}` },
       h("a", { href: `#/ticket/${t.id}`, class: "zeile-link" },
         slaAmpel(t, false, bezugszeit),
         h("span", { class: "nr" }, ticketNr(t.id)),

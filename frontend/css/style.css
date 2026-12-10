@@ -68,6 +68,8 @@
 
   /* Bewegung */
   --weich: cubic-bezier(0.22, 1, 0.36, 1);
+  --ausklang: cubic-bezier(0.16, 1, 0.3, 1); /* schnell los, lange sanft ankommen */
+  --feder: cubic-bezier(0.34, 1.56, 0.64, 1); /* schießt leicht über und federt zurück */
   --schnell: 140ms;
   --mittel: 240ms;
 
@@ -1100,24 +1102,64 @@ details[open] > summary::before { transform: rotate(45deg); }
 .meldung-zu { margin-left: auto; background: none; border: none; color: inherit; font-size: 1.125rem; cursor: pointer; opacity: 0.75; padding: 0.1rem 0.4rem; border-radius: 0.3rem; }
 .meldung-zu:hover { opacity: 1; background: rgb(255 255 255 / 12%); }
 
-/* --- Auftritt: nur beim Wechsel in eine Ansicht, nicht beim Hintergrund-Abgleich ---- */
+/* --- Auftritt (bewegung.js) ------------------------------------------------------
+   Beim Laden der Seite eine kurze Inszenierung von gut einer Sekunde. Leiste und Kopf
+   stehen sofort, damit man gleich klicken kann. Beim Wechsel der Ansicht nur ein schnelles
+   Einblenden. Der Abgleich im Hintergrund löst keinen Auftritt aus. */
 @keyframes einblenden { from { opacity: 0; transform: translateY(0.375rem); } }
 @keyframes wachsen { from { transform: scaleX(0); } }
-.inhalt.auftritt > * { animation: einblenden 380ms var(--weich) backwards; }
-.inhalt.auftritt > :nth-child(2) { animation-delay: 50ms; }
-.inhalt.auftritt > :nth-child(3) { animation-delay: 100ms; }
-.inhalt.auftritt > :nth-child(4) { animation-delay: 150ms; }
+@keyframes aufsteigen { from { opacity: 0; transform: translateY(1.25rem) scale(0.985); filter: blur(8px); } }
+@keyframes zeile-rein { from { opacity: 0; transform: translateY(0.625rem); } }
+@keyframes zahl-pop { 35% { transform: scale(1.1); } }
+@keyframes zahl-schimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Wechsel der Ansicht: kurz und ruhig */
+.inhalt.auftritt > * { animation: einblenden 240ms var(--weich) backwards; }
+.inhalt.auftritt > :nth-child(2) { animation-delay: 40ms; }
+.inhalt.auftritt > :nth-child(n + 3) { animation-delay: 80ms; }
 .inhalt.auftritt .stapel-teil, .inhalt.auftritt .messer-wert,
-.inhalt.auftritt .schiene-wert, .inhalt.auftritt .aehnlich-wert { animation: wachsen 700ms var(--weich) backwards 200ms; }
-.inhalt.auftritt .bereich-queue tbody tr { animation: einblenden 360ms var(--weich) backwards; }
-.inhalt.auftritt .bereich-queue tbody tr:nth-child(1) { animation-delay: 140ms; }
-.inhalt.auftritt .bereich-queue tbody tr:nth-child(2) { animation-delay: 170ms; }
-.inhalt.auftritt .bereich-queue tbody tr:nth-child(3) { animation-delay: 200ms; }
-.inhalt.auftritt .bereich-queue tbody tr:nth-child(4) { animation-delay: 230ms; }
-.inhalt.auftritt .bereich-queue tbody tr:nth-child(5) { animation-delay: 260ms; }
-.inhalt.auftritt .bereich-queue tbody tr:nth-child(6) { animation-delay: 290ms; }
-.inhalt.auftritt .bereich-queue tbody tr:nth-child(7) { animation-delay: 320ms; }
-.inhalt.auftritt .bereich-queue tbody tr:nth-child(n + 8) { animation-delay: 350ms; }
+.inhalt.auftritt .schiene-wert, .inhalt.auftritt .aehnlich-wert { animation: wachsen 500ms var(--ausklang) backwards 80ms; }
+
+/* Start: Karten steigen gestaffelt aus der Unschärfe auf (--k), dann fallen die Zeilen
+   nacheinander ein (--i), ihre SLA-Balken laufen hinterher. Der Prioritätsbalken füllt
+   sich Segment für Segment. Die Leitzahl zählt hoch und federt nach (bewegung.js). */
+.inhalt.auftritt-start > .raster-uebersicht { animation: none; }
+.inhalt.auftritt-start > :not(.raster-uebersicht),
+.inhalt.auftritt-start .raster-uebersicht > .karte,
+.inhalt.auftritt-start .bereich-rechts > .karte {
+  animation: aufsteigen 700ms var(--ausklang) backwards calc(var(--k, 0) * 90ms);
+}
+/* Bei Tabellen bewegen sich die Zellen, wie in bewegung.js (--i erbt von der Zeile) */
+.inhalt.auftritt-start tbody tr > td,
+.inhalt.auftritt-start .liste-kurz > li,
+.inhalt.auftritt-start .board-karte,
+.inhalt.auftritt-start .spam-liste > .karte {
+  animation: zeile-rein 520ms var(--ausklang) backwards calc(280ms + var(--i, 0) * 45ms);
+}
+.inhalt.auftritt-start .schiene-wert { animation: wachsen 800ms var(--ausklang) backwards calc(420ms + var(--i, 0) * 45ms); }
+.inhalt.auftritt-start .messer-wert, .inhalt.auftritt-start .aehnlich-wert { animation: wachsen 800ms var(--ausklang) backwards 300ms; }
+.inhalt.auftritt-start .stapel-teil { animation: wachsen 520ms var(--ausklang) backwards 250ms; }
+.inhalt.auftritt-start .stapel-teil:nth-child(2) { animation-delay: 340ms; }
+.inhalt.auftritt-start .stapel-teil:nth-child(3) { animation-delay: 430ms; }
+.inhalt.auftritt-start .stapel-teil:nth-child(4) { animation-delay: 520ms; }
+.inhalt.auftritt-start .stapel-teil:nth-child(5) { animation-delay: 610ms; }
+
+/* Leitzahl: nach dem Hochzählen ein kurzes Nachfedern, rot dazu ein einzelner Lichtreflex */
+.lage-zahl { transform-origin: 30% 80%; }
+.lage-zahl.gezaehlt { animation: zahl-pop 520ms var(--feder); }
+.lage-leitzahl.ist-rot .lage-zahl.gezaehlt {
+  background: linear-gradient(105deg, var(--rot) 40%, color-mix(in srgb, var(--rot) 35%, rgb(255 255 255)) 50%, var(--rot) 60%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: zahl-pop 520ms var(--feder), zahl-schimmer 1100ms ease-in-out 120ms backwards;
+}
+
+/* --- Abgleich im Hintergrund (bewegung.js) ------------------------------------------
+   Neue Einträge leuchten kurz in der Akzentfarbe auf, geänderte Zahlen federn. */
+@keyframes rein-licht { from { background-color: color-mix(in srgb, var(--akzent) 16%, transparent); } }
+tr.rein > td, .liste-kurz > li.rein, .board-karte.rein, .spam-karte.rein { animation: rein-licht 1.8s ease-out; }
+.chip-zahl { display: inline-block; } /* damit transform greift */
+.zahl-tick { animation: zahl-pop 420ms var(--feder); }
+.geht { pointer-events: none; }
 
 /* --- Signal bei neuen Tickets (signal.js) -----------------------------------------
    Randleuchten wie bei Siri: farbiger Verlauf läuft einmal um den Bildschirm,
