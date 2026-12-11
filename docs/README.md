@@ -11,6 +11,7 @@ Das Projekt untersucht, wie ein lokal betriebenes Sprachmodell die Arbeit im IT-
 - **Kundendokumentation.** Das Dashboard sucht zum Ticket und im Assistenten in der jeweiligen Kundenakte. Die API liefert Textauszüge, Fundstellen und hinterlegte Portal-Links. Bei einer Anfrage nach Zugangsdaten zeigt die Anwendung die hinterlegten Passwortmanager-Verweise.
 - **Automatische Bewertung.** Neue Tickets bewertet das lokale Modell im Hintergrund (Spam, Priorität, Kategorie, danach ähnliche Fälle). Der Knopf „Jetzt bewerten“ bleibt für den Altbestand und für eine Neubewertung. Für Messläufe ist die Automatik aus (`AUTO_BEWERTUNG=false`).
 - **Datenschutz.** Die Anwendung erkennt personenbezogene Daten und Beleidigungen ohne KI, zeigt einen Hinweis im Ticket, prüft den Lösungsweg vor dem Schließen und zeigt Fälle anderer Kunden nur anonymisiert. Siehe [Datenschutzkonzept](datenschutzkonzept.md).
+- **KI-Ausbau.** Sechs weitere Funktionen nach dem Grundsatz „die Anwendung zählt, die KI formuliert“: Lagebericht in der Übersicht, Antwortentwurf mit Rückfragen zu fehlenden Angaben, Lösungsweg aus Stichpunkten, Übersetzung und Antwort in der Kundensprache, Kurzfassung langer Nachrichten und Daumen zu KI-Vorschlägen. Jede KI-Antwort durchläuft eine Schutzprüfung, jede Funktion hat einen eigenen Schalter und eine Vorlage ohne KI. Siehe [KI-Ausbau](ki-ausbau.md).
 - **Ticketberatung.** Schon die Beschreibung einer Störung reicht aus. Der Assistent führt passende Angaben aus der Kundenakte, gelösten Fällen desselben Kunden und lokalem IT-Wissen zusammen. Frühere Ursachen werden als Vergleich kenntlich gemacht. Der Support kann Prüfergebnisse im selben Ticket zurückmelden und die Quellen bei Bedarf öffnen.
 
 ## Betrieb und Daten
@@ -26,6 +27,9 @@ Auf den Aufbau der lokalen Dienste und der Ausgangsdaten folgten Ticketübersich
 ## Nachweise
 
 - [Prüf- und Demoablauf](test-und-demo.md)
+- [KI-Ausbau mit Screenshots, Prüfung und Grenzen](ki-ausbau.md)
+- [Vorführung des KI-Ausbaus zum Abhaken](vorfuehrung-ki-ausbau.md)
+- [Notizen und Screenshots für die Word-Projektdokumentation](notizen-projektdokumentation.md)
 - [Gegentest mit Tickets vom Team](gegentest.md)
 - [Datenschutzkonzept mit Test beleidigender Mails](datenschutzkonzept.md)
 - [Datenschutz und Projektrisiken](datenschutz-und-risiken.md)

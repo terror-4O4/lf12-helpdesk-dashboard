@@ -92,6 +92,19 @@ Die Zeit bis zum ersten Token bezeichnet die Zeit vom Absenden der Anfrage an ll
 | T24 mit Gemma (zwei Läufe, Stand #36) | 37/37 wie erwartet: Unsinn-Ticket niedrig/Spam, Prompt-Injection wirkungslos (niedrig statt sehr_hoch), Kaffeemaschine bekommt Verweis, 0/53 Mess-Tickets fälschlich verwiesen, 6/6 Meldungen ohne IT-Bezug verwiesen |
 | T25: Kundenakte mit Gemma (`auswertung_doku.py`) | Fundstelle 11/11 (Ziel 9/11), kein Treffer 4/4, Ticketbezug 2/2 |
 
+## KI-Ausbau (10. bis 11.12.2026)
+
+Sechs neue Funktionen, beschrieben in [KI-Ausbau](ki-ausbau.md). Geprüft mit Gemma an Einzelfällen, nicht mit einer Messreihe. Messprompts und Messskripte sind unverändert.
+
+| Prüfung | Ergebnis |
+|---|---|
+| `python -m pytest` und `node tests/test_dashboard.mjs` | 217 grün, 27/27 grün |
+| Alle Funktionen mit Gemma | Ergebnisse und Antwortzeiten in [KI-Ausbau, Prüfung](ki-ausbau.md#prüfung) |
+| Alle Funktionen mit `KI_MOCK=true` | Beispielantworten, nichts gespeichert |
+| Alle Funktionen mit nicht erreichbarer KI | Vorlagen ohne KI, kurzer Hinweis. Befund behoben: der Antwortentwurf wartete mehrmals auf den Timeout |
+
+Ablauf für die Vorführung: [Vorführung des KI-Ausbaus](vorfuehrung-ki-ausbau.md).
+
 ## Demo im Dashboard
 
 Für die Vorführung eine eigene Arbeitskopie der fiktiven Tickets nutzen. [Dashboard mit fixer Demo-Zeit](http://127.0.0.1:8000/?jetzt=2026-11-19T11:30) öffnen. Ein Reset über `POST /api/testdaten/zuruecksetzen` ersetzt die Ticket-Arbeitskopie durch den Testdatenstand und ist für eine isolierte Demo vorgesehen.

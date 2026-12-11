@@ -48,6 +48,13 @@ Beenden mit `Strg + C`.
 | POST | `/api/tickets/{id}/loesungsvorschlag` | Suche plus KI: bis zu 3 Ursachen mit Lösungsweg und Verweis auf die Tickets, oder „kein passender Fall“. `?speichern=false` = nur anzeigen |
 | GET | `/api/wissensbasis` | Anzahl der gelösten Tickets in der Wissensbasis, Schwelle, Modell |
 | POST | `/api/wissen/wikipedia` | Beantwortet allgemeine IT-Begriffsfragen aus den lokalen Fachnotizen und liefert die jeweilige Originalquelle. |
+| POST | `/api/lagebericht` | Lagebericht in Sätzen aus den mitgeschickten Zahlen der Übersicht (`neu_formulieren: true` für einen neuen Text) |
+| POST | `/api/tickets/{id}/antwortentwurf` | Antwortentwurf an den Kunden mit Checkliste und Rückfragen, bei fremdsprachigen Tickets in der Kundensprache mit deutscher Kontrollfassung. Speichert nichts |
+| POST | `/api/loesungsweg/formulieren` | Formt `{"stichpunkte": "...", "ursache": "..."}` zu nummerierten Schritten, ohne Angaben zu ergänzen oder wegzulassen |
+| POST | `/api/tickets/{id}/uebersetzung` | Erkennt die Sprache ohne KI und übersetzt fremdsprachige Tickets ins Deutsche. Speichert nichts im Ticket |
+| POST | `/api/tickets/{id}/kurzfassung` | Kurzfassung für Nachrichten ab `KURZFASSUNG_AB` Zeichen, einmal erzeugt und im Ticket gespeichert |
+| POST | `/api/rueckmeldung` | Daumen zu einem KI-Vorschlag: nur Kennung, Funktion, Wert, Modus, Ticketnummer |
+| GET | `/api/rueckmeldungen` | Gezählte Daumen je Funktion für die Seite KI-Qualität |
 | POST | `/api/testdaten/zuruecksetzen` | Verwirft alle Änderungen und lädt die Testtickets neu |
 | POST | `/api/testdaten/ergaenzen` | Ergänzt fehlende Übungstickets und liefert die neu angelegten Ticketnummern |
 
@@ -82,6 +89,23 @@ In der `.env`:
 | `KI_MOCK=false` | Echte Antworten vom llama-server unter `LLAMA_URL` |
 
 Nach einer Änderung an der `.env` das Backend neu starten.
+
+## KI-Ausbau: Schalter
+
+Jede Funktion aus dem [KI-Ausbau](../docs/ki-ausbau.md) lässt sich einzeln abschalten. Standard ist überall `true`.
+
+| Einstellung (.env) | Funktion |
+|---|---|
+| `KI_LAGEBERICHT` | Lagebericht in der Übersicht |
+| `KI_ANTWORTENTWURF` | Antwortentwurf an den Kunden |
+| `KI_FEHLENDE_ANGABEN` | Checkliste und Rückfragen im Antwortentwurf |
+| `KI_LOESUNGSWEG` | Lösungsweg aus Stichpunkten |
+| `KI_FREMDSPRACHE` | Übersetzung und Antwort in der Kundensprache |
+| `KI_DAUMEN` | Daumen an KI-Vorschlägen |
+| `KI_KURZFASSUNG` | Kurzfassung langer Nachrichten |
+| `KURZFASSUNG_AB` | Ab so vielen Zeichen gilt eine Nachricht als lang, Standard 800 |
+
+Die Prompts stehen jeweils in eigenen Dateien (`lagebericht.py`, `antwortentwurf.py`, `rueckfragen.py`, `loesungsweg.py`, `fremdsprache.py`, `kurzfassung.py`), getrennt vom Analyse-Prompt der Messungen.
 
 ## Suche in der Kundendoku
 

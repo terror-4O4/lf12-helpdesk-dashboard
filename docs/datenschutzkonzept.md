@@ -11,6 +11,8 @@ Stand 09.12.2026. Ergänzt [Datenschutz und Projektrisiken](datenschutz-und-risi
 | KI-Bewertung (Priorität, Kategorie, Spam, Begründung) | Lokales Modell (Gemma über llama.cpp) | KI-Block im Ticket | Supportteam |
 | Kundenakte | Markdown-Dateien je Kunde | `data/testdaten/doku/` | Nur im Ticket desselben Kunden |
 | To-dos | Mitarbeiter | Nur im Browser (localStorage) | Nur dieser Browser |
+| Kurzfassung langer Nachrichten | Lokales Modell aus der geschwärzten Nachricht | Feld `kurzfassung` im Ticket | Supportteam |
+| Daumen zu KI-Vorschlägen | Mitarbeiter, ohne Namen | `data/laufzeit/rueckmeldungen.json` | Nur gezählt auf der Seite KI-Qualität |
 
 Im Projekt sind alle Daten erfunden. Das Konzept beschreibt, wie die Anwendung mit echten Tickets umgehen würde.
 
@@ -54,9 +56,22 @@ Harte Kritik („inakzeptabel“, „sehr unzufrieden“) gilt bewusst **nicht**
 4. **Ticket wird geschlossen.** Vor dem Speichern prüft die Anwendung Ursache und Lösungsweg. Bei Funden erscheint ein Hinweis mit „Geschwärzt speichern“ oder „Unverändert speichern“. Grund: Der Lösungsweg wird für ähnliche Fälle wiederverwendet, auch bei anderen Kunden.
 5. **Ähnlicher Fall bei einem anderen Kunden.** Die Fallsuche (RAG) bevorzugt den eigenen Kunden. Kommt der beste Fall von einem anderen Kunden, zeigt das Dashboard nur Ursache und Lösungsweg, geschwärzt, gekennzeichnet als „anderer Kunde (anonymisiert, ohne Kundendaten)“, ohne Betreff und ohne Link. Der Assistent im Ticket arbeitet zweistufig: erst derselbe Kunde, dann anonymisiert kundenübergreifend.
 
+### KI-Ausbau (Stand 11.12.2026)
+
+Die Funktionen aus dem [KI-Ausbau](ki-ausbau.md) laufen mit demselben lokalen Modell. Für jede gilt: was das Modell bekommt, was gespeichert wird.
+
+| Funktion | Was das Modell bekommt | Was gespeichert wird |
+|---|---|---|
+| Lagebericht | Nur Zahlen der Übersicht und die Namen der drei Kunden mit den meisten Tickets, kein Tickettext | Nichts, nur ein Zwischenspeicher im Arbeitsspeicher |
+| Antwortentwurf mit Rückfragen | Betreff und Nachricht **geschwärzt**, Ansprechpartner als Name geschwärzt | Nichts. Der Entwurf wird verworfen, wenn er personenbezogene Daten, Platzhalter, Zeitzusagen oder Fragen nach Zugangsdaten enthält |
+| Lösungsweg aus Stichpunkten | Die Stichpunkte des Supports | Erst mit „Speichern“, dann greift die Prüfung vor dem Schließen wie bisher |
+| Übersetzung | Betreff und Nachricht im Original, weil eine geschwärzte Nachricht nicht sinnvoll übersetzt werden kann | Nichts im Ticket, nur ein Zwischenspeicher im Arbeitsspeicher |
+| Antwort in der Kundensprache | Der deutsche Entwurf ohne Anrede und Signatur | Nichts. Verworfen bei personenbezogenen Daten |
+| Kurzfassung | Betreff und Nachricht **geschwärzt** | Die geprüften Stichpunkte im Ticket. Verworfen bei personenbezogenen Daten oder Platzhaltern. Gelöscht wird sie mit dem Ticket |
+
 ### Daumen zu KI-Vorschlägen (Stand 10.12.2026)
 
-An KI-Vorschlägen (Einschätzung, ähnliche Fälle, Antwortentwurf, Lösungsweg, Lagebericht) kann der Support Daumen hoch oder runter geben. Gespeichert werden nur Funktion, Wert, Modus, Datum und bei Ticketfunktionen die Ticketnummer, in einer eigenen Datei im Laufzeitordner (`data/laufzeit/rueckmeldungen.json`, nicht im Repo). Kein Text des Vorschlags, kein Freitext und kein Mitarbeitername. Das Backend nimmt andere Felder gar nicht an. Ausgewertet wird nur gezählt je Funktion auf der Seite „KI-Qualität“.
+An KI-Vorschlägen (Einschätzung, ähnliche Fälle, Antwortentwurf, Lösungsweg, Lagebericht, Kurzfassung) kann der Support Daumen hoch oder runter geben. Gespeichert werden nur Funktion, Wert, Modus, Datum und bei Ticketfunktionen die Ticketnummer, in einer eigenen Datei im Laufzeitordner (`data/laufzeit/rueckmeldungen.json`, nicht im Repo). Kein Text des Vorschlags, kein Freitext und kein Mitarbeitername. Das Backend nimmt andere Felder gar nicht an. Ausgewertet wird nur gezählt je Funktion auf der Seite „KI-Qualität“.
 
 ### Kundenübergreifende Lösungsvorschläge: warum das erlaubt ist
 
@@ -69,6 +84,8 @@ An KI-Vorschlägen (Einschätzung, ähnliche Fälle, Antwortentwurf, Lösungsweg
 - **Namen ohne Anrede oder Grußformel** („Kevin hat angerufen“) erkennt die Mustererkennung nicht. Deshalb zeigt die Anwendung bei anderen Kunden nie den Nachrichtentext, sondern nur die knappen Felder Ursache und Lösungsweg, und prüft diese vor dem Schließen.
 - **Fachliche Rückschlüsse** bleiben möglich, z. B. ein branchentypisches Programm im Lösungsweg. Regel für den Support: Kundennamen und Kundenprogramme im Lösungsweg allgemein beschreiben.
 - **Gesundheitsdaten** werden nur erkannt und angezeigt, nicht geschwärzt. Bei einer Arztpraxis wäre vor dem Echtbetrieb eine Datenschutz-Folgenabschätzung (Art. 35) nötig.
+- **Übersetzung:** Für die Übersetzung bekommt das lokale Modell den ungeschwärzten Text. Das Ergebnis wird nicht gespeichert, die Verarbeitung bleibt lokal.
+- **Kurzfassung:** Sie ist aus der Nachricht abgeleitet und bleibt im Ticket. Wertungen wie „hohe Dringlichkeit“ kann die Prüfung nicht erkennen. Deshalb steht dabei „Im Zweifel gilt die Nachricht“.
 - **Berechtigungen:** Im Prototyp gibt es kein Login, alle Mitarbeiter sehen alle Tickets. Im Echtbetrieb müsste der Server nach angemeldeter Person filtern (siehe Ausblick).
 
 ## 6. Test mit beleidigenden Mails

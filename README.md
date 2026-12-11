@@ -2,6 +2,8 @@
 
 Das Helpdesk-Dashboard für Lernfeld 12 (Klasse 12BE15) zeigt offene Tickets, Wartezeiten und Handlungsbedarf. Ein lokal betriebenes Sprachmodell mit llama.cpp schlägt Prioritäten vor und nutzt ähnliche gelöste Tickets für mögliche Lösungswege. Im Dashboard lässt sich die Kundendokumentation zum Ticket oder per freier Frage durchsuchen. Bei der Bearbeitung entscheidet der Support.
 
+Seit dem **KI-Ausbau** (Dezember 2026) formuliert das Modell außerdem einen Lagebericht, entwirft Antworten an den Kunden mit Rückfragen zu fehlenden Angaben, formt Stichpunkte zu einem Lösungsweg, übersetzt fremdsprachige Tickets und fasst lange Nachrichten zusammen. Jede KI-Antwort wird von der Anwendung geprüft, ohne KI gibt es eine Vorlage. Details in [KI-Ausbau](docs/ki-ausbau.md).
+
 Grundlage ist der **Projektantrag V2.1**. Die [Projektdokumentation](docs/README.md) beschreibt den Aufbau und die Projektgrenzen. Der [Prüf- und Demoablauf](docs/test-und-demo.md) enthält Messziele, Auswertung und Präsentationsfälle.
 
 **[Projektdokumentation als Word-Datei herunterladen](docs/Projektdokumentation_LF12_Helpdesk.docx?raw=true)** · Die Gruppe pflegt den gemeinsamen Bericht direkt in dieser Datei.

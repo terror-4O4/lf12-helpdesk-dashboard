@@ -7,6 +7,7 @@ Ich (Marlon) bin Azubi Fachinformatiker Systemintegration. Erklär kurz, was du 
 - Backend: FastAPI in backend/app.py, Speicher über SQLite- oder JSON-Adapter, Ereignisbus in backend/ereignisse.py
 - KI: llama.cpp mit Gemma 4 26B-A4B auf dem Mac Pro (erreichbar über Heimnetz oder Tailscale), RAG mit EmbeddingGemma (Schwelle 0.75, Kundenbonus 0.05)
 - Frontend: Vanilla JS als ES-Module in frontend/js, kein Build-Schritt, Helfer h() in frontend/js/hilfen.js
+- KI-Ausbau (C Lagebericht, A Antwortentwurf mit E fehlenden Angaben, B Lösungsweg, O Fremdsprache, N Daumen, F Kurzfassung): Doku in docs/ki-ausbau.md, je Funktion ein Schalter KI_* in der .env, Prompts in eigenen Dateien im backend
 - Datenschutz ohne KI: backend/datenschutz.py (Regex), Konzept in docs/datenschutzkonzept.md
 
 ## Harte Regeln
@@ -20,7 +21,7 @@ Ich (Marlon) bin Azubi Fachinformatiker Systemintegration. Erklär kurz, was du 
 ## Arbeitsweise
 - Nichts überschreiben. Neues immer auf einem Branch experiment/<thema>. Was nicht klappt, verwerfen wir, der funktionierende Stand bleibt.
 - Vor größeren Umbauten erst einen kurzen Plan zeigen und auf mein OK warten.
-- Nach jeder Änderung testen: python -m pytest und node tests/test_dashboard.mjs (Stand: 169 und 25/25 grün).
+- Nach jeder Änderung testen: python -m pytest und node tests/test_dashboard.mjs (Stand 11.12.: 217 und 27/27 grün).
 
 ## Design
 - 6 Themes in frontend/css/themes.css: Kohle, Galaxie, Aqua, jeweils hell und dunkel. Theme-Wahl in frontend/js/theme.js, frühes Setzen in frontend/js/theme-start.js.
@@ -31,4 +32,5 @@ Ich (Marlon) bin Azubi Fachinformatiker Systemintegration. Erklär kurz, was du 
 ## Offen
 - Mit Gemma messen: Datenschutz Teil C (scripts/auswertung_datenschutz.py --modell), RAG und Ticketberatung wiederholen.
 - Standard-Theme festlegen.
-- KI-Ausbau (Antwortentwurf, Lagebericht, Fremdsprachen usw.) erst nach meinem ausdrücklichen Go, dann auf experiment/ki-ausbau.
+- Entwicklungsstopp seit 11.12.: nur noch Tests, Feinschliff und kritische Fehler.
+- Ausblick, nicht umsetzen ohne mein Go: Q Demo-Modus, Login mit MFA, Störungserkennung, Sprachnachricht, Foto der Fehlermeldung, einfachere Installation.
