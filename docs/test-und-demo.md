@@ -18,7 +18,7 @@ Zur Funktionsprüfung gehören außerdem das Einlesen aus der Testdatenablage, d
 Im Repo-Hauptordner bei aktivierter Python-Umgebung ausführen.
 
 ```text
-python -m unittest discover -s tests -v
+AUTO_BEWERTUNG=false python -m unittest discover -s tests -v
 node --test tests/test_dashboard.mjs
 ```
 

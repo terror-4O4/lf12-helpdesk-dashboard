@@ -34,7 +34,7 @@ Das Skript legt die Python-Umgebung `.venv` an, installiert die Pakete, erzeugt 
 
 **http://127.0.0.1:8000/?jetzt=2026-11-19T11:30&mitarbeiter=marlon**
 
-Die feste Uhrzeit in der Adresse passt zu den Beispieltickets, so stimmen Wartezeiten und Fristen. Beenden mit `Strg` + `C` im Terminal. Ein späterer Start geht nur mit `./scripts/start-backend.sh` (Windows: `start-backend.ps1`).
+Die feste Uhrzeit in der Adresse passt zu den Beispieltickets, so stimmen Wartezeiten und Fristen. In einer frischen Kopie sind die Tickets noch nicht bewertet: In der Übersicht auf „✦ Jetzt bewerten“ klicken, dann füllen sich Prioritäten und Kategorien mit Beispielwerten. Beenden mit `Strg` + `C` im Terminal. Ein späterer Start geht nur mit `./scripts/start-backend.sh` (Windows: `start-backend.ps1`).
 
 ### Was im Mock-Modus zu sehen ist
 
@@ -74,7 +74,7 @@ Oben rechts steht dann „KI: Mock“, so ist klar, dass die Antworten Beispiele
 Im Projektordner nach der Einrichtung:
 
 ```bash
-.venv/bin/python -m unittest discover -s tests
+AUTO_BEWERTUNG=false .venv/bin/python -m unittest discover -s tests
 ```
 
-Unter Windows `.venv\Scripts\python -m unittest discover -s tests`. Die Tests brauchen kein Sprachmodell. Die Oberflächentests laufen zusätzlich mit Node.js: `node --test tests/test_dashboard.mjs`.
+Unter Windows in der PowerShell `$env:AUTO_BEWERTUNG="false"; .venv\Scripts\python -m unittest discover -s tests`. Erwartet: 217 Tests, alle bestanden. Die Tests brauchen kein Sprachmodell. `AUTO_BEWERTUNG=false` schaltet nur für den Testlauf die automatische Bewertung neuer Tickets ab, sonst stören sich die Tests gegenseitig. Die Oberflächentests laufen zusätzlich mit Node.js: `node --test tests/test_dashboard.mjs`.
