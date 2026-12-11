@@ -4,7 +4,7 @@ Stand 11.12.2026. Diese Liste sagt, was aus dem KI-Ausbau und der Messung T26 no
 
 ## Screenshots (fertig)
 
-Alle liegen in `docs/bilder/ki-ausbau/`. Aufgenommen am 11.12.2026 mit Gemma auf dem Mac Pro, Demo-Uhrzeit 19.11. 11:30, Theme Kohle dunkel (Bild 09: Aqua hell, das neue Standard-Theme), 1280 × 860 Pixel Fensterbreite. Die Dateien sind 800 Pixel breit, das reicht in Word für eine Breite von etwa 14 cm.
+Alle liegen in `docs/bilder/ki-ausbau/`. Aufgenommen am 11.12.2026 mit Gemma auf dem Mac Pro, Demo-Uhrzeit 19.11. 11:30, einheitlich im Standard-Theme Aqua hell, 1280 × 860 Pixel Fensterbreite. Bild 07 mit absichtlich nicht erreichbarer KI auf einem zweiten Testserver. Die Dateien sind 800 Pixel breit, das reicht in Word für eine Breite von etwa 14 cm.
 
 | Datei | Zeigt | Vorschlag für die Bildlegende | Wohin in Word |
 |---|---|---|---|
@@ -26,7 +26,7 @@ Nur nötig, wenn die Bilder in Word zu unscharf wirken oder die Präsentation Gr
 
 1. **Schärfere Fassung aller Bilder:** Browser im Vollbild (mindestens 1440 Pixel breit) und dieselben Stellen wie oben öffnen. Mac: `Cmd` + `Shift` + `4`, dann Leertaste und das Fenster anklicken.
 2. **Großaufnahme Kontrollfassung:** Ticket #1043, „✦ Antwort entwerfen“, dann „Deutsche Kontrollfassung“ aufklappen und nur die rechte Karte aufnehmen (`Cmd` + `Shift` + `4`, Rahmen aufziehen). Gut für die Folie zu Fremdsprachen.
-3. **Hell-Theme:** Falls die Word-Datei hell gestaltet ist, ein Bild im Theme „Kohle hell“ wirkt ruhiger. Theme oben rechts über den runden Knopf wählen.
+3. **Dunkles Theme für Folien:** Auf dem Beamer wirkt ein dunkles Bild oft besser. Theme oben rechts über den runden Knopf auf „Aqua dunkel“ stellen und dieselbe Stelle aufnehmen.
 
 ## Texte, die in Word ergänzt werden sollten
 
