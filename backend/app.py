@@ -548,6 +548,12 @@ _lageberichte: dict[str, dict] = {}
 _lageberichte_sperre = Lock()
 
 
+def _ki_ausfall(fehler: HTTPException, wofuer: str) -> str:
+    """Kurzer Hinweis für die Oberfläche, die technische Ursache kommt ins Serverprotokoll."""
+    ereignisse.protokoll.warning("%s ohne KI: %s", wofuer, fehler.detail)
+    return "KI nicht erreichbar"
+
+
 @app.post("/api/lagebericht", tags=["KI"])
 def lagebericht_erstellen(eingabe: LageFakten):
     """Kurzer Lagebericht für die Übersicht. Gleiche Zahlen ergeben den zwischengespeicherten Text,
@@ -569,7 +575,7 @@ def lagebericht_erstellen(eingabe: LageFakten):
             hinweis = "Die KI-Antwort passte nicht zu den Zahlen, daher die Zusammenfassung ohne KI."
     except HTTPException as fehler:
         text, tokens, modus = lagebericht.nach_vorlage(fakten), None, "vorlage"
-        hinweis = f"KI nicht erreichbar ({fehler.detail}), daher die Zusammenfassung ohne KI."
+        hinweis = f"{_ki_ausfall(fehler, 'Lagebericht')}, daher die Zusammenfassung ohne KI."
     ergebnis = {"aktiv": True, **text, "modus": modus, "hinweis": hinweis, "tokens": tokens,
                 "dauer_ms": round((time.perf_counter() - start) * 1000)}
     if modus != "vorlage":
@@ -634,7 +640,7 @@ def loesungsweg_formulieren(eingabe: Stichpunkte):
                        "daher nur als Liste formatiert.")
     except HTTPException as fehler:
         text, tokens, modus = loesungsweg.nach_regeln(eingabe.stichpunkte), None, "regeln"
-        hinweis = f"KI nicht erreichbar ({fehler.detail}), daher nur als Liste formatiert."
+        hinweis = f"{_ki_ausfall(fehler, 'Lösungsweg')}, daher nur als Liste formatiert."
     return {"aktiv": True, "vorschlag": text, "modus": modus, "hinweis": hinweis, "tokens": tokens,
             "dauer_ms": round((time.perf_counter() - start) * 1000)}
 
@@ -666,7 +672,7 @@ def uebersetzung(ticket_id: int):
     try:
         ergebnis, tokens = fremdsprache.uebersetzen(t, sprache, frage_llama)
     except HTTPException as fehler:
-        return {**basis, "modus": "fehler", "hinweis": f"KI nicht erreichbar ({fehler.detail})."}
+        return {**basis, "modus": "fehler", "hinweis": f"{_ki_ausfall(fehler, f'Übersetzung #{ticket_id}')}."}
     if ergebnis is None:
         return {**basis, "modus": "fehler",
                 "hinweis": "Die Übersetzung hat die Prüfung nicht bestanden (Zahlen oder Codes weichen ab). Bitte das Original lesen."}
@@ -703,7 +709,7 @@ def kurzfassung_holen(ticket_id: int):
     try:
         eintrag, tokens = kurzfassung.erzeugen(t, frage_llama, namen)
     except HTTPException as fehler:
-        return {**basis, "modus": "vorlage", "hinweis": f"KI nicht erreichbar ({fehler.detail})."}
+        return {**basis, "modus": "vorlage", "hinweis": f"{_ki_ausfall(fehler, f'Kurzfassung #{ticket_id}')}."}
     if eintrag is None:
         return {**basis, "modus": "vorlage",
                 "hinweis": "Die Kurzfassung hat die Prüfung nicht bestanden. Bitte die ganze Nachricht lesen."}
@@ -736,12 +742,15 @@ def antwortentwurf_erstellen(ticket_id: int, wunsch: EntwurfWunsch | None = None
     hinweise = []
 
     pruefung = None
+    ki_aus = False
     if KI_FEHLENDE_ANGABEN and t.get("status") != "geschlossen":
         try:
             pruefung = rueckfragen.pruefe(t, modell)
         except HTTPException as fehler:
             pruefung = rueckfragen.pruefe(t, None)
-            hinweise.append(f"Checkliste ohne KI geprüft ({fehler.detail}).")
+            # Nicht noch zweimal auf den Timeout warten: Rest des Entwurfs ohne KI
+            hinweise.append(f"{_ki_ausfall(fehler, f'Antwortentwurf #{ticket_id}')}, Checkliste und Text ohne KI.")
+            modell, ki_aus = None, True
     fragen = pruefung["rueckfragen"] if pruefung else []
 
     name = (wunsch.mitarbeiter if wunsch else None) or None
@@ -750,7 +759,10 @@ def antwortentwurf_erstellen(ticket_id: int, wunsch: EntwurfWunsch | None = None
     except HTTPException as fehler:
         e = antwortentwurf.entwurf(t, kunde, fragen, name, None)
         e["modus"] = "vorlage"
-        hinweise.append(f"KI nicht erreichbar ({fehler.detail}), Text ohne KI.")
+        hinweise.append(f"{_ki_ausfall(fehler, f'Antwortentwurf #{ticket_id}')}, Text ohne KI.")
+        modell, ki_aus = None, True
+    if ki_aus:
+        e["modus"] = "vorlage"
     if e["modus"] == "vorlage" and not hinweise:
         hinweise.append("Der KI-Text hat die Prüfung nicht bestanden, daher die Vorlage ohne KI.")
 
@@ -758,8 +770,10 @@ def antwortentwurf_erstellen(ticket_id: int, wunsch: EntwurfWunsch | None = None
     e["sprache"] = fremdsprache.erkenne_sprache(rueckfragen.ticket_text(t)) if KI_FREMDSPRACHE else "de"
     if e["sprache"] != "de":
         uebersetzt = None
-        if modell is None:
+        if modell is None and not ki_aus:
             hinweise.append("Im Mock-Modus keine Übersetzung, Entwurf auf Deutsch.")
+        elif ki_aus:
+            hinweise.append("Übersetzung in die Kundensprache nicht möglich, Entwurf auf Deutsch.")
         else:
             try:
                 uebersetzt, _ = fremdsprache.antwort_uebersetzen(e["mittelteil"], e["rueckfragen"], e["sprache"], modell)

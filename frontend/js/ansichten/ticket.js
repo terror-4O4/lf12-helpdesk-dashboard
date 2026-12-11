@@ -222,8 +222,7 @@ function bearbeiten(t, { abschliessen = false } = {}) {
           h("p", { class: "vorschlag-text" }, r.vorschlag))),
       r.hinweis ? h("p", { class: "feld-hinweis" }, r.hinweis) : null,
       h("div", { class: "knopfreihe" }, uebernehmen, zurueck, verwerfen,
-        daumen("loesungsweg", { ticketId: t.id, modus: r.modus, schluessel: `${original}|${r.vorschlag}` })),
-      h("p", { class: "klein gedimmt" }, "Gespeichert wird erst mit „Speichern“ oben im Ticketkopf."));
+        daumen("loesungsweg", { ticketId: t.id, modus: r.modus, schluessel: `${original}|${r.vorschlag}` })));
   };
   formulierKnopf?.addEventListener("click", async () => {
     const original = loesung.value;

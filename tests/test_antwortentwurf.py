@@ -126,13 +126,23 @@ class EndpunktTest(unittest.TestCase):
         self.assertEqual(self.post({**TICKET, "spam_entscheidung": "spam"}).status_code, 422)
 
     def test_ki_nicht_erreichbar(self):
+        aufrufe = []
+
         def kaputt(*_, **__):
-            raise HTTPException(502, "KI nicht erreichbar")
-        with patch.object(app, "frage_llama", kaputt):
-            e = self.post(KI_MOCK=False).json()
-        self.assertEqual(e["modus"], "vorlage")
-        self.assertEqual(e["fehlende_angaben"]["modus"], "regeln")
-        self.assertIn("KI nicht erreichbar", e["hinweis"])
+            aufrufe.append(1)
+            raise HTTPException(502, "KI nicht erreichbar unter http://127.0.0.1:9: Connection refused")
+        fremd = {**TICKET, "titel": "Printer does not print",
+                 "beschreibung": "Hello, the printer in the office does not print and the queue is stuck. Thank you for your help."}
+        for ticket in (TICKET, fremd):
+            aufrufe.clear()
+            with self.subTest(titel=ticket["titel"]), patch.object(app, "frage_llama", kaputt):
+                e = self.post(ticket, KI_MOCK=False).json()
+                self.assertEqual(e["modus"], "vorlage")
+                self.assertEqual(e["fehlende_angaben"]["modus"], "regeln")
+                self.assertIn("KI nicht erreichbar", e["hinweis"])
+                # Nur ein Versuch, kein zweites Warten auf den Timeout, keine Technik im Hinweis
+                self.assertEqual(len(aufrufe), 1)
+                self.assertNotIn("127.0.0.1", e["hinweis"])
 
 
 if __name__ == "__main__":
