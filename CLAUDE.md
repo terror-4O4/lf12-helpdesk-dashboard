@@ -33,4 +33,5 @@ Ich (Marlon) bin Azubi Fachinformatiker Systemintegration. Erklär kurz, was du 
 - Mit Gemma messen: Datenschutz Teil C (scripts/auswertung_datenschutz.py --modell), RAG und Ticketberatung wiederholen.
 - Standard-Theme festlegen.
 - Entwicklungsstopp seit 11.12.: nur noch Tests, Feinschliff und kritische Fehler.
+- Neue Ticketansicht „Reiter“: Umschalter und Mockup sind in main (60b526a), Fertigbau nach Plan in der Übergabenotiz ticketansicht-uebergabe.md, nur mit meinem Go.
 - Ausblick, nicht umsetzen ohne mein Go: Q Demo-Modus, Login mit MFA, Störungserkennung, Sprachnachricht, Foto der Fehlermeldung, einfachere Installation.

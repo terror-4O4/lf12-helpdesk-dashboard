@@ -15,6 +15,7 @@ Alle liegen in `docs/bilder/ki-ausbau/`. Aufgenommen am 11.12.2026 mit Gemma auf
 | `05-kurzfassung.jpg` | Ticket #1044, Kurzfassung über der langen Nachricht | Abbildung 8 · Kurzfassung einer Nachricht mit 1.124 Zeichen | Anhang C, verwiesen aus 4.4 |
 | `06-ki-qualitaet-rueckmeldungen.jpg` | Seite KI-Qualität mit Messwerten und der Karte „Rückmeldungen aus dem Alltag“ | Abbildung 9 · Messwerte und Rückmeldungen aus dem Alltag | Anhang C, verwiesen aus 5.2 |
 | `07-ohne-ki-vorlage.jpg` | KI absichtlich nicht erreichbar: Antwortentwurf ohne KI, Hinweis „KI nicht erreichbar“ | Abbildung 10 · Antwortentwurf ohne erreichbare KI | Anhang C, verwiesen aus 6 (Risiken) |
+| `08-ticketansicht-neu-mockup.jpg` | Entwurf der neuen Ticketansicht „Reiter“ mit Umschalter Bisherig und Neu | Abbildung 11 · Entwurf der neuen Ticketansicht mit Phasenleiste und Reitern | 8.3 Ausblick oder Anhang C |
 
 Bildquelle im Stil der vorhandenen Abbildungen: „Bildquelle Projektgruppe 12BE15, lokaler Test am 11. Dezember 2026, Softwarestand v1.2-ki-ausbau.“
 
@@ -39,7 +40,7 @@ Nur nötig, wenn die Bilder in Word zu unscharf wirken oder die Präsentation Gr
 | 6 Datenschutz | Kurz die Tabelle „KI-Ausbau“ aus `docs/datenschutzkonzept.md`: was das Modell bekommt, was gespeichert wird. Wichtig: Antwortentwurf und Kurzfassung nur geschwärzt, Daumen ohne Text und Namen |
 | 7 KI-Werkzeuge | Der KI-Ausbau wurde mit Claude Code als Programmierwerkzeug umgesetzt, jeder Schritt mit Plan, Freigabe und Tests. Bitte in eigenen Worten und so, wie ihr es im Team handhabt |
 | 8.1 Soll-Ist | Die Messziele bleiben unverändert erreicht. Der KI-Ausbau ist zusätzlicher Nutzen, kein Messziel |
-| 8.3 Ausblick | Login mit MFA, Störungserkennung, Sprachnachricht zu Ticket, Foto der Fehlermeldung, Demo-Modus, einfachere Installation (Liste in `docs/ki-ausbau.md`, Abschnitt „Ausblick“) |
+| 8.3 Ausblick | Neue Ticketansicht „Reiter“ als Entwurf vorhanden und umschaltbar (Abbildung 11), Login mit MFA, Störungserkennung, Sprachnachricht zu Ticket, Foto der Fehlermeldung, Demo-Modus, einfachere Installation (Liste in `docs/ki-ausbau.md`, Abschnitt „Ausblick“) |
 
 ## Für die Präsentation
 

@@ -65,6 +65,13 @@ Stand 10.12.2026, Branch `experiment/ki-ausbau`. Beschriftungen in Anführungsze
 - [ ] Sagen: Gespeichert werden nur Funktion, Daumen, Modus und Ticketnummer. Kein Text und kein Name. Das steht auch im Datenschutzkonzept.
 - [ ] Die Einträge, die schon da stehen, sind Testklicks.
 
+## Optional: Entwurf der neuen Ticketansicht
+
+- [ ] In einem Ticket oben rechts bei „Ansicht“ auf „Neu“ klicken.
+- [ ] Zeigen: Phasenleiste für den Status, Reiter, Verlauf rechts.
+- [ ] Sagen: Das ist ein Entwurf mit festen Beispieldaten (immer #1007), er speichert nichts. Fertiggebaut wird er nach der Abgabe.
+- [ ] **Danach unbedingt oben auf „Bisherig“ klicken.** Der Browser merkt sich die Wahl, sonst öffnet jedes Ticket wieder den Entwurf.
+
 ## Abschluss (für Fragen)
 
 - Jede Funktion lässt sich einzeln in der `.env` abschalten (zeigen mit `.env.example`).
