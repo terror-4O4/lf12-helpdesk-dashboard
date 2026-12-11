@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Ticketansicht Neu (Mockup)</title>
+  <link rel="icon" href="data:,">
+  <script src="../js/theme-start.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="mockup.css">
+  <script type="module" src="mockup.js"></script>
+</head>
+<body class="mk">
+  <header class="mk-leiste">
+    <strong>HD</strong><span>Tickets</span><span class="mk-gedimmt">/ #1007</span>
+    <span class="mk-mockup">Mockup, nichts wird gespeichert</span>
+    <div class="kopf-rechts mk-kopf-rechts"></div>
+  </header>
+
+  <main class="mk-seite">
+    <section class="mk-haupt">
+      <div class="mk-oben">
+        <a class="mk-zurueck" href="/#/tickets">← Alle Tickets</a>
+        <div class="mk-umschalter" role="radiogroup" aria-label="Ansicht">
+          <span class="mk-klein">Ansicht</span>
+          <a role="radio" aria-checked="false" href="/?jetzt=2026-11-19T11:30&amp;mitarbeiter=marlon#/ticket/1007" id="bisherig">Bisherig</a>
+          <span role="radio" aria-checked="true">Neu</span>
+        </div>
+      </div>
+
+      <nav class="mk-phasen" id="phasen" aria-label="Status"></nav>
+
+      <div class="mk-kopf">
+        <h1><span class="mk-nr">#1007</span> PC an der Fahrzeugannahme bleibt schwarz</h1>
+        <span class="mk-status" id="status-abzeichen"></span>
+      </div>
+
+      <dl class="mk-felder">
+        <dt>Kunde</dt><dd>Musterautohaus GmbH</dd>
+        <dt>Priorität</dt>
+        <dd class="mk-auswahl" id="prio"></dd>
+        <dt>Zugewiesen an</dt>
+        <dd class="mk-auswahl" id="person"></dd>
+        <dt>Kategorie</dt><dd>Hardware</dd>
+      </dl>
+
+      <div class="mk-abzeichen">
+        <span class="mk-abz mk-abz-rot">SLA 3 Std. überschritten</span>
+        <span class="mk-abz">Wartezeit auf Support 4 Std.</span>
+        <span class="mk-abz mk-abz-warn">Datenschutz: 1 Fund (Telefonnummer)</span>
+      </div>
+
+      <div class="mk-naechster">
+        <span class="mk-ki-text">✦ Nächster Schritt</span>
+        Monitor und Kabel prüfen, dann den PC ohne Peripherie starten (gelöst in einem ähnlichen Fall).
+      </div>
+
+      <div class="mk-reiter" role="tablist" id="reiter">
+        <button role="tab" data-reiter="beschreibung" aria-selected="true">Beschreibung</button>
+        <button role="tab" data-reiter="antwort" aria-selected="false">Antwort an Kunden</button>
+        <button role="tab" data-reiter="loesung" aria-selected="false">Lösung <span class="mk-punkt" id="loesung-punkt" title="noch leer"></span></button>
+        <button role="tab" data-reiter="ki" aria-selected="false">KI-Hilfe <span class="mk-zaehler">✦ 2</span></button>
+      </div>
+
+      <div class="mk-tafel" data-tafel="beschreibung">
+        <h2 class="mk-h2">Nachricht vom Kunden <span class="mk-klein">19.11. 07:35</span></h2>
+        <p>Der Rechner an der Fahrzeugannahme in der Werkstatt startet nicht mehr. Die Lüfter laufen, der Bildschirm bleibt schwarz. Wir können keine Fahrzeuge annehmen, die Kunden warten. Rückruf bitte unter der Durchwahl.</p>
+        <div class="mk-datenschutz">
+          <strong>Datenschutz</strong> Die Nachricht enthält eine Telefonnummer. Nicht in Lösungsweg oder Doku übernehmen.
+        </div>
+      </div>
+
+      <div class="mk-tafel" data-tafel="antwort" hidden>
+        <div class="mk-ki-box">
+          <p class="mk-ki-text">✦ Angaben laut Checkliste Hardware <span class="mk-daumen"><span class="symbol symbol-daumen"></span><span class="symbol symbol-daumen mk-runter"></span></span></p>
+          <ul class="mk-check">
+            <li class="ok">welches Gerät</li><li class="ok">was passiert</li><li class="fehlt">seit wann</li><li class="fehlt">Gerätenummer</li>
+          </ul>
+        </div>
+        <textarea id="entwurf" rows="13" aria-label="Antwortentwurf"></textarea>
+        <div class="mk-knoepfe">
+          <button type="button" class="knopf" id="kopieren">Kopieren</button>
+          <button type="button" class="knopf knopf-ki">✦ Neu entwerfen</button>
+        </div>
+        <p class="mk-klein">Nur ein Entwurf: bitte prüfen und anpassen. Gesendet wird nichts.</p>
+      </div>
+
+      <div class="mk-tafel" data-tafel="loesung" hidden>
+        <label class="mk-feld">Ursache<textarea id="ursache" rows="2" placeholder="Was war die Ursache?"></textarea></label>
+        <label class="mk-feld">Lösungsweg<textarea id="loesungsweg" rows="4" placeholder="Stichpunkte reichen, die KI kann sie ausformulieren"></textarea></label>
+        <div class="mk-knoepfe"><button type="button" class="knopf knopf-ki">✦ Aus Stichpunkten formulieren</button></div>
+        <p class="mk-klein">Pflicht beim Schließen. Wird für ähnliche Fälle wiederverwendet, auch bei anderen Kunden (anonymisiert).</p>
+      </div>
+
+      <div class="mk-tafel" data-tafel="ki" hidden>
+        <div class="mk-ki-box">
+          <p class="mk-ki-text">✦ KI-Einschätzung <span class="mk-daumen"><span class="symbol symbol-daumen"></span><span class="symbol symbol-daumen mk-runter"></span></span></p>
+          <p>Priorität Sehr hoch, Kategorie Hardware, kein Spam. Ohne den PC steht die Fahrzeugannahme.</p>
+        </div>
+        <div class="mk-ki-box">
+          <p class="mk-ki-text">✦ Ähnliche gelöste Fälle <span class="mk-daumen"><span class="symbol symbol-daumen"></span><span class="symbol symbol-daumen mk-runter"></span></span></p>
+          <ol>
+            <li>Monitorkabel locker, nach Umbau am Arbeitsplatz. Kabel neu gesteckt. <span class="mk-klein">#1003</span></li>
+            <li>Grafiktreiber nach Update defekt. Im abgesicherten Modus zurückgesetzt. <span class="mk-klein">anderer Kunde, anonymisiert</span></li>
+          </ol>
+        </div>
+        <div class="mk-knoepfe"><button type="button" class="knopf knopf-ki">✦ Neu bewerten</button><button type="button" class="knopf knopf-ki">✦ KI zu diesem Ticket fragen</button></div>
+      </div>
+    </section>
+
+    <aside class="mk-verlauf" aria-label="Verlauf">
+      <h2 class="mk-h2">Verlauf</h2>
+      <ol id="verlauf" class="mk-eintraege"></ol>
+    </aside>
+  </main>
+  <div class="mk-toast" id="toast" role="status" hidden></div>
+</body>
+</html>

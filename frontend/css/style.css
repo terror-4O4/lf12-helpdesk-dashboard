@@ -1073,6 +1073,13 @@ details[open] > summary::before { transform: rotate(45deg); }
 /* --- Ticket-Detail ------------------------------------------------------------- */
 .zurueck { display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.75rem; font-size: 0.875rem; text-decoration: none; color: var(--text-2); }
 .zurueck:hover { color: var(--akzent); }
+.ticket-oben { display: flex; align-items: center; gap: 1rem; }
+.ticket-oben .zurueck { margin-right: auto; }
+.ansicht-schalter { display: inline-flex; align-items: center; gap: 0.25rem; margin-bottom: 0.75rem; }
+.ansicht-schalter-titel { font-size: 0.8rem; color: var(--text-3); margin-right: 0.15rem; }
+.ansicht-wahl { font-size: 0.82rem; padding: 0.2rem 0.7rem; border: 1px solid var(--rand); border-radius: 0.4rem; color: var(--text-2); text-decoration: none; }
+a.ansicht-wahl:hover { background: var(--flaeche-2); color: var(--text); }
+.ansicht-wahl.aktiv { background: var(--akzent-flaeche); border-color: var(--akzent-flaeche); color: var(--akzent-text); font-weight: 600; }
 .ticket-kopf { display: grid; justify-items: start; gap: 0.625rem; margin-bottom: 1.25rem; }
 .ticket-kopf h2 { font-size: 1.625rem; letter-spacing: -0.025em; max-width: 60rem; }
 .ticket-kopf h2 .nr { font-weight: 500; }

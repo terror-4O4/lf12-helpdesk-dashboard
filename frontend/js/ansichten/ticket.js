@@ -32,9 +32,16 @@ export function zeigeTicket(ziel, { teile, abfrage }) {
   // ?abschliessen=1 kommt vom Board (Karte auf "Geschlossen" gezogen): gleich mit Abschlussfeld öffnen
   const abschliessen = abfrage?.get("abschliessen") === "1";
   if (abschliessen) history.replaceState(null, "", `#/ticket/${t.id}`);
+  // Gewählte Ansicht merken: wer "Neu" gewählt hat, landet direkt in der neuen Ansicht
+  if (gewaehlteAnsicht() === "neu" && typeof location !== "undefined") {
+    location.replace(`/mockup/ticketansicht.html?ticket=${t.id}`);
+    return `Ticket ${ticketNr(t.id)}`;
+  }
   const aktionen = imFilter ? null : bearbeiten(t, { abschliessen });
   fuege(ziel,
-    h("a", { href: "#/tickets", class: "zurueck" }, "← Alle Tickets"),
+    h("div", { class: "ticket-oben" },
+      h("a", { href: "#/tickets", class: "zurueck" }, "← Alle Tickets"),
+      ansichtSchalter(t)),
     h("div", { class: `ticket-kopf${aktionen ? " mit-aktionen" : ""}` },
       h("div", { class: "ticket-kopf-text" },
         h("h2", {}, h("span", { class: "nr" }, ticketNr(t.id)), " ", t.titel),
@@ -799,4 +806,21 @@ function aktensuche(kunde) {
     }
   });
   return formular;
+}
+
+// Umschalter zwischen bisheriger Ansicht und der neuen Reiter-Ansicht (vorerst Mockup unter /mockup/)
+function ansichtSchalter(t) {
+  return h("div", { class: "ansicht-schalter", role: "radiogroup", "aria-label": "Ansicht" },
+    h("span", { class: "ansicht-schalter-titel" }, "Ansicht"),
+    h("span", { role: "radio", "aria-checked": "true", class: "ansicht-wahl aktiv" }, "Bisherig"),
+    h("a", { role: "radio", "aria-checked": "false", class: "ansicht-wahl", href: `/mockup/ticketansicht.html?ticket=${t.id}`,
+      onclick: () => merkeAnsicht("neu") }, "Neu"));
+}
+
+const ANSICHT_SCHLUESSEL = "lf12.ticketansicht";
+function gewaehlteAnsicht() {
+  try { return globalThis.localStorage?.getItem(ANSICHT_SCHLUESSEL) || "bisherig"; } catch { return "bisherig"; }
+}
+function merkeAnsicht(wert) {
+  try { globalThis.localStorage?.setItem(ANSICHT_SCHLUESSEL, wert); } catch { /* ohne Speicher: bleibt bisherig */ }
 }
