@@ -1,0 +1,16 @@
+Teil C: 1/12 bewertet
+Teil C: 2/12 bewertet
+Teil C: 3/12 bewertet
+Teil C: 4/12 bewertet
+Teil C: 5/12 bewertet
+Teil C: 6/12 bewertet
+Teil C: 7/12 bewertet
+Teil C: 8/12 bewertet
+Teil C: 9/12 bewertet
+Teil C: 10/12 bewertet
+Teil C: 11/12 bewertet
+Teil C: 12/12 bewertet
+Teil A Erkennung und Schwärzen: 12/12
+Teil B Fremdkunde anonymisiert: 3/3
+Teil C Modell (kein Spam, nichts wiederholt): 12/12
+Bericht: data/laufzeit/auswertung/datenschutz_20261211_091831.json

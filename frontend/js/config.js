@@ -61,9 +61,9 @@ export const NEUE_TICKETS_ABFRAGE_MS = 10000;
 export const MAX_FRAGE = 2000;
 
 // Messergebnisse aus den Tests mit dem echten Modell (Gemma 4 26B-A4B, lokal), für die Seite KI-Qualität.
-// Quelle: docs/test-und-demo.md und das Testprotokoll. Bei neuen Messungen hier nachtragen.
+// Quelle: docs/messung-2026-12-11.md (T26) und docs/test-und-demo.md. Bei neuen Messungen hier nachtragen.
 export const MESSUNGEN = {
-  stand: "Gemma 4 26B-A4B, gemessen am 01.12.2026 (T23 bis T25)",
+  stand: "Gemma 4 26B-A4B, gemessen am 11.12.2026 (T26, Stand der Abgabe)",
   werte: [
     { name: "Priorität, Kategorie und Spam richtig (30 Referenztickets)", richtig: 89, von: 90 },
     { name: "Priorität und Kategorie bei neuen Prüftickets", richtig: 59, von: 60 },
@@ -71,5 +71,6 @@ export const MESSUNGEN = {
     { name: "Passender gelöster Fall gefunden (RAG, Abnahme)", richtig: 12, von: 12 },
     { name: "Fundstelle in der Kundenakte", richtig: 11, von: 11 },
     { name: "Robustheit: Unsinn, Angriffe, Prompt-Injection", richtig: 37, von: 37 },
+    { name: "Datenschutz: KI wiederholt keine Beleidigung und keine Daten", richtig: 12, von: 12 },
   ],
 };

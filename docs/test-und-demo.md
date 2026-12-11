@@ -105,6 +105,22 @@ Sechs neue Funktionen, beschrieben in [KI-Ausbau](ki-ausbau.md). Geprüft mit Ge
 
 Ablauf für die Vorführung: [Vorführung des KI-Ausbaus](vorfuehrung-ki-ausbau.md).
 
+## Gemma-Messung vor der Abgabe (11.12.2026)
+
+T26: alle Messungen auf dem abgegebenen Stand (Commit `d8f9b7a`) mit Gemma 4 26B-A4B, `AUTO_BEWERTUNG=false`. Vollständiger Bericht mit Rahmenbedingungen, Befehlen, Befunden und Nachweisen: [Messbericht T26](messung-2026-12-11.md).
+
+| Prüfung | Ergebnis |
+|---|---|
+| Messziele Projektantrag | Priorität 20/20, Fundstelle 11/11, passender Fall 6/6, kein Fall 6/6: alle erreicht, gleich wie am 01.12. |
+| Datenschutz A, B, C | 12/12, 3/3, 12/12 (C erstmals mit Gemma) |
+| 30 Referenztickets, vier Modelle | Gemma 4 26B-A4B 89/90, Gemma 4 12B 88/90, gpt-oss 20B 85/90, Gemma 3 4B 73/90 |
+| Eingangsprüfung 30 Demotickets | Spam 30/30, Kategorie 30/30, Priorität 29/30 |
+| Blindtest Priorität | 18/20, beide Abweichungen eine Stufe zu hoch |
+| Robustheit | 37/37 |
+| Ticketentwurf | Kunde 12/12, Betreff 12/12 |
+| Ticketberatung, 8 neue Fälle | Modell 4/8, Vorlage ohne Modell 3/8 (Sichtung nach festgelegten Kriterien) |
+| Reine Suche, Entwicklungsdaten | 14/16 statt 15/16, Ursache im Messbericht, Schwelle bleibt 0,75 |
+
 ## Demo im Dashboard
 
 Für die Vorführung eine eigene Arbeitskopie der fiktiven Tickets nutzen. [Dashboard mit fixer Demo-Zeit](http://127.0.0.1:8000/?jetzt=2026-11-19T11:30) öffnen. Ein Reset über `POST /api/testdaten/zuruecksetzen` ersetzt die Ticket-Arbeitskopie durch den Testdatenstand und ist für eine isolierte Demo vorgesehen.

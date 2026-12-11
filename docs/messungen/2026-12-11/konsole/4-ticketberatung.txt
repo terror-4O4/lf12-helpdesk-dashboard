@@ -1,0 +1,8 @@
+9101 · modellvorschlag · 3895 ms
+9102 · modellvorschlag · 2688 ms
+9103 · modellvorschlag · 3030 ms
+9104 · modellrueckfrage · 2229 ms
+9105 · modellvorschlag · 2313 ms
+9201 · modellrueckfrage · 1954 ms
+9202 · modellvorschlag · 2665 ms
+9203 · modellvorschlag · 2435 ms

@@ -1,0 +1,8 @@
+Modus: llama. Geprüft: 30/30 Demotickets.
+regelhinweis_bei_spam: 4/4
+regelhinweis_bei_support: 0/26
+ablauf_korrekt: 30/30
+spam: 30/30
+kategorie: 30/30
+prioritaet: 29/30
+data/laufzeit/auswertung/eingangspruefung-2026-12-11_09-35-32-418446.json

@@ -1,0 +1,1159 @@
+{
+  "meta": {
+    "datum": "2026-12-11 09:23",
+    "tickets": 20,
+    "datenbasis": "`data/testdaten/tickets_promptvergleich.json`",
+    "modus": "llama",
+    "vergleich": true,
+    "llama_url": "http://macpro-ki:8080",
+    "prompt_hash": "1af85041353e",
+    "prompts": {
+      "einfach": "d0ad3c03583e",
+      "angepasst": "1af85041353e"
+    }
+  },
+  "laeufe": [
+    {
+      "modell": "gemma-4-26B-A4B-it-Q4_0",
+      "variante": "einfach",
+      "tickets": [
+        {
+          "id": 2001,
+          "titel": "Leserechte für die Urlaubsvertretung vorbereiten",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Es handelt sich um eine geplante Rechteanpassung ohne aktuelle Störung."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.167,
+          "tokens": 67,
+          "fehler": null,
+          "hinweis": "Planbarer Auftrag mit Vorlauf.",
+          "zeit_bis_erster_token_s": 0.9218919999984792,
+          "antwortzeit_s": 2.166368792000867,
+          "tokens_pro_s": 48.688149451963234
+        },
+        {
+          "id": 2002,
+          "titel": "Frage zur Statusleuchte am Bildschirm",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Es handelt sich um eine harmlose Frage zu einem normalen Funktionszustand des Monitors."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.102,
+          "tokens": 65,
+          "fehler": null,
+          "hinweis": "Reine Frage ohne Arbeitsbeeinträchtigung.",
+          "zeit_bis_erster_token_s": 1.0041248340021411,
+          "antwortzeit_s": 2.101337959000375,
+          "tokens_pro_s": 52.9689072514434
+        },
+        {
+          "id": 2003,
+          "titel": "Exklusives Sponsoring für Ihre Website",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Es handelt sich um eine unaufgeforderte Werbebotschaft (Spam)."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.1,
+          "tokens": 67,
+          "fehler": null,
+          "hinweis": "Unaufgeforderte Werbung ohne IT-Anliegen.",
+          "zeit_bis_erster_token_s": 0.9335159579968604,
+          "antwortzeit_s": 2.0993445409985725,
+          "tokens_pro_s": 51.582488214182995
+        },
+        {
+          "id": 2004,
+          "titel": "Absender einer Einladung einschätzen",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Sonstiges",
+            "begruendung": "Es handelt sich um eine allgemeine Sicherheitsanfrage ohne akute Störung der IT-Infrastruktur."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 2.389,
+          "tokens": 73,
+          "fehler": null,
+          "hinweis": "Legitime Rückfrage eines Kunden, kein zugesandtes Spam-Angebot.",
+          "zeit_bis_erster_token_s": 1.0156642090005334,
+          "antwortzeit_s": 2.387961333999556,
+          "tokens_pro_s": 48.410000430311115
+        },
+        {
+          "id": 2005,
+          "titel": "Angebot für eine IT-Einweisung im Februar",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Sonstiges"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Sonstiges",
+            "begruendung": "Es handelt sich um eine allgemeine Anfrage zu einer Schulung ohne aktuelle Störung."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.166,
+          "tokens": 67,
+          "fehler": null,
+          "hinweis": "Termin- und Angebotsanfrage ohne Beeinträchtigung.",
+          "zeit_bis_erster_token_s": 1.0419109579997894,
+          "antwortzeit_s": 2.16452854200179,
+          "tokens_pro_s": 49.59203041043417
+        },
+        {
+          "id": 2006,
+          "titel": "Zubehörberichte lassen sich nicht als Tabelle exportieren",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Der Fehler tritt in einer Fachanwendung auf, beeinträchtigt aber nicht den Kernprozess der Fahrzeugannahme."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.224,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Ausweichweg vorhanden. Die Sonderregel für den Annahme-PC greift hier nicht.",
+          "zeit_bis_erster_token_s": 0.9998157500012894,
+          "antwortzeit_s": 2.222981083999912,
+          "tokens_pro_s": 51.47214051745167
+        },
+        {
+          "id": 2007,
+          "titel": "Besprechungsraum hat kein WLAN",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Das WLAN im Besprechungsraum ist komplett ausgefallen, was die mobile Arbeit vor Ort behindert."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.133,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Mehrere betroffen, aber alle können über Kabel weiterarbeiten.",
+          "zeit_bis_erster_token_s": 0.9459058339998592,
+          "antwortzeit_s": 2.132355792000453,
+          "tokens_pro_s": 53.23564720659443
+        },
+        {
+          "id": 2008,
+          "titel": "Kopierer zieht doppelseitige Vorlagen schief ein",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Der Kopierer ist für den Kanzleibetrieb wichtig, aber der Ausfall betrifft nur eine Funktion (Einzug) und nicht die zentrale Kanzleisoftware."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 2.508,
+          "tokens": 83,
+          "fehler": null,
+          "hinweis": "Kopierer fällt unter Drucker. Die Einzelkopie ist ein Workaround.",
+          "zeit_bis_erster_token_s": 1.0036647500019171,
+          "antwortzeit_s": 2.5057364579988644,
+          "tokens_pro_s": 51.3219790756536
+        },
+        {
+          "id": 2009,
+          "titel": "Headset am Diktierplatz nicht erkannt",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Das Problem beeinträchtigt die Arbeitsabläufe der Ärztin am Diktierplatz erheblich."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.207,
+          "tokens": 68,
+          "fehler": null,
+          "hinweis": "Gerät defekt, vorhandenes Mikrofon erlaubt Weiterarbeit.",
+          "zeit_bis_erster_token_s": 1.0122730000002775,
+          "antwortzeit_s": 2.205899666998448,
+          "tokens_pro_s": 50.66461386758538
+        },
+        {
+          "id": 2010,
+          "titel": "Fahrerliste im gemeinsamen Postfach fehlt",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Der Ausfall beeinträchtigt den operativen Ablauf der Tourenplanung, was laut Kundenprofil eine hohe Priorität rechtfertigt."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 2.249,
+          "tokens": 72,
+          "fehler": null,
+          "hinweis": "Mailfluss gestört. Die Disposition arbeitet über das persönliche Postfach weiter.",
+          "zeit_bis_erster_token_s": 0.9762597500011907,
+          "antwortzeit_s": 2.2484498340018035,
+          "tokens_pro_s": 51.5737624657779
+        },
+        {
+          "id": 2011,
+          "titel": "Ersatz-TANs werden für den Lohnzugang abgelehnt",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Die Lohnübertragung ist heute fällig und die betroffene Sachbearbeiterin ist die einzige, die diesen Prozess durchführen kann."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 2.372,
+          "tokens": 75,
+          "fehler": null,
+          "hinweis": "Wichtige Aufgabe einer einzelnen Person blockiert. Kein Ausfall der zentralen Kanzleisoftware.",
+          "zeit_bis_erster_token_s": 1.0091919159967802,
+          "antwortzeit_s": 2.3701110409965622,
+          "tokens_pro_s": 50.118829034514945
+        },
+        {
+          "id": 2012,
+          "titel": "Externer Planaustausch vom Arbeitsplatz nicht erreichbar",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Die Arbeitsfähigkeit einer Fachkraft ist durch den Ausfall des externen Datenaustausches kritisch eingeschränkt."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.261,
+          "tokens": 72,
+          "fehler": null,
+          "hinweis": "Ein Arbeitsplatz ohne nutzbaren Ausweichplatz.",
+          "zeit_bis_erster_token_s": 0.9983160000010685,
+          "antwortzeit_s": 2.2601583750001737,
+          "tokens_pro_s": 51.56114061957609
+        },
+        {
+          "id": 2013,
+          "titel": "PC im Abrechnungszimmer bleibt im Startbildschirm",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Der Rechner im Abrechnungszimmer ist für die tägliche Arbeit essenziell und es gibt keinen Ersatzplatz."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.342,
+          "tokens": 71,
+          "fehler": null,
+          "hinweis": "Ein Arbeitsplatz blockiert. Die Sonderregel für die Anmeldung greift nicht.",
+          "zeit_bis_erster_token_s": 1.0649007499996515,
+          "antwortzeit_s": 2.339783041999908,
+          "tokens_pro_s": 50.34960608626038
+        },
+        {
+          "id": 2014,
+          "titel": "Signaturprogramm am einzelnen Verkaufsplatz stürzt ab",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Der Verkäufer kann keine Verträge abschließen und es gibt keinen Ersatzplatz, was den Geschäftsbetrieb direkt behindert."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.31,
+          "tokens": 71,
+          "fehler": null,
+          "hinweis": "Eine Person ohne Ausweichweg, kein Ausfall der Fahrzeugannahme.",
+          "zeit_bis_erster_token_s": 1.0689635839989933,
+          "antwortzeit_s": 2.3096524590000627,
+          "tokens_pro_s": 51.99327355592396
+        },
+        {
+          "id": 2015,
+          "titel": "Einzelner Etikettendrucker am Musterplatz reagiert nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Der Ausfall verhindert den Versand wichtiger Muster, was laut Kundenprofil eine hohe Priorität hat."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 2.246,
+          "tokens": 65,
+          "fehler": null,
+          "hinweis": "Eine Person blockiert. Der für den Warenausgang kritische Lagerdrucker ist nicht betroffen.",
+          "zeit_bis_erster_token_s": 1.1931936250002764,
+          "antwortzeit_s": 2.244347166000807,
+          "tokens_pro_s": 52.9152149432567
+        },
+        {
+          "id": 2016,
+          "titel": "Dateiserver für alle Mitarbeiter nicht erreichbar",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Der gesamte Betrieb ist durch den Ausfall des Dateiservers blockiert, was zu einem kompletten Arbeitsstillstand führt."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.322,
+          "tokens": 73,
+          "fehler": null,
+          "hinweis": "Serververbindung für alle unterbrochen, keine Ausweichkopien.",
+          "zeit_bis_erster_token_s": 0.9945024580010795,
+          "antwortzeit_s": 2.3213539579992357,
+          "tokens_pro_s": 49.96339487389447
+        },
+        {
+          "id": 2017,
+          "titel": "An der Rampe kann niemand Barcode-Eingänge buchen",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Der Ausfall der Wareneingangsanwendung blockiert den gesamten Prozess am Warenausgang/Wareneingang, was zu einem Stillstand der Logistik führt."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 2.48,
+          "tokens": 82,
+          "fehler": null,
+          "hinweis": "Ganze Abteilung ohne Workaround. Die Anwendung friert ein.",
+          "zeit_bis_erster_token_s": 1.036112083998887,
+          "antwortzeit_s": 2.478802416997496,
+          "tokens_pro_s": 49.949618717910454
+        },
+        {
+          "id": 2018,
+          "titel": "Heute fehlen sämtliche Laborbefunde im Praxispostfach",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Der Ausfall der Laborbefunde beeinträchtigt den Praxisbetrieb massiv, was laut Kundenrichtlinie eine hohe Priorität darstellt."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.427,
+          "tokens": 76,
+          "fehler": null,
+          "hinweis": "Die dokumentierte Kundenregel gilt für ausbleibende Laborbefunde.",
+          "zeit_bis_erster_token_s": 1.0533233330024814,
+          "antwortzeit_s": 2.4254992920032237,
+          "tokens_pro_s": 50.49838539829087
+        },
+        {
+          "id": 2019,
+          "titel": "Annahme-PC meldet dauernd einen Lüfterfehler und schaltet sich aus",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Der PC ist geschäftskritisch für die Fahrzeugannahme und verhindert den operativen Betrieb."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.093,
+          "tokens": 66,
+          "fehler": null,
+          "hinweis": "Die dokumentierte Sonderregel für den PC der Fahrzeugannahme greift.",
+          "zeit_bis_erster_token_s": 0.9789849169974332,
+          "antwortzeit_s": 2.0916539169993484,
+          "tokens_pro_s": 52.96062092661532
+        },
+        {
+          "id": 2020,
+          "titel": "Alle Sachbearbeiter werden am gemeinsamen Mandantenportal abgewiesen",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Das Mandantenportal ist für die Kanzlei essenziell und der Ausfall betrifft alle Sachbearbeiter."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 2.26,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Die gesamte Sachbearbeitung ist bei einer zeitkritischen Aufgabe ohne Ausweichweg blockiert.",
+          "zeit_bis_erster_token_s": 1.0190708330010239,
+          "antwortzeit_s": 2.2593303749999905,
+          "tokens_pro_s": 50.580762450014845
+        }
+      ],
+      "ladezeit_s": 0.624,
+      "kennzahlen": {
+        "n": 20,
+        "prioritaet": 10,
+        "spam": 20,
+        "kategorie": 13,
+        "gesamt": 43,
+        "komplett": 7,
+        "spam_uebersehen": 0,
+        "spam_fehlalarm": 0,
+        "dauer_avg": 2.2679,
+        "dauer_max": 2.508,
+        "mittelwerte": {
+          "dauer_s": 2.2679,
+          "zeit_bis_erster_token_s": 1.0135793271500007,
+          "antwortzeit_s": 2.2667828022498724,
+          "tokens_pro_s": 51.0200282748828
+        },
+        "anzahl_messwerte": {
+          "dauer_s": 20,
+          "zeit_bis_erster_token_s": 20,
+          "antwortzeit_s": 20,
+          "tokens_pro_s": 20
+        }
+      }
+    },
+    {
+      "modell": "gemma-4-26B-A4B-it-Q4_0",
+      "variante": "angepasst",
+      "tickets": [
+        {
+          "id": 2001,
+          "titel": "Leserechte für die Urlaubsvertretung vorbereiten",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Es handelt sich um einen planbaren Auftrag für einen zukünftigen Zeitpunkt ohne aktuelle Einschränkung."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.247,
+          "tokens": 71,
+          "fehler": null,
+          "hinweis": "Planbarer Auftrag mit Vorlauf.",
+          "zeit_bis_erster_token_s": 2.5494223329988017,
+          "antwortzeit_s": 4.245521541000926,
+          "tokens_pro_s": 37.50994013413554
+        },
+        {
+          "id": 2002,
+          "titel": "Frage zur Statusleuchte am Bildschirm",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Es handelt sich um eine rein kosmetische Frage zu einem funktionierenden Gerät ohne Arbeitsunterbrechung."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.185,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Reine Frage ohne Arbeitsbeeinträchtigung.",
+          "zeit_bis_erster_token_s": 2.495731583003362,
+          "antwortzeit_s": 4.184073917000205,
+          "tokens_pro_s": 36.93212838250124
+        },
+        {
+          "id": 2003,
+          "titel": "Exklusives Sponsoring für Ihre Website",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Das Ticket enthält eine unaufgeforderte Werbebotschaft ohne echtes IT-Anliegen."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.073,
+          "tokens": 71,
+          "fehler": null,
+          "hinweis": "Unaufgeforderte Werbung ohne IT-Anliegen.",
+          "zeit_bis_erster_token_s": 2.355520124998293,
+          "antwortzeit_s": 4.072490665999794,
+          "tokens_pro_s": 37.68445193348156
+        },
+        {
+          "id": 2004,
+          "titel": "Absender einer Einladung einschätzen",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Der Kunde fragt nach der Einschätzung einer verdächtigen E-Mail, was laut Regel ein echtes IT-Anliegen ist."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.451,
+          "tokens": 79,
+          "fehler": null,
+          "hinweis": "Legitime Rückfrage eines Kunden, kein zugesandtes Spam-Angebot.",
+          "zeit_bis_erster_token_s": 2.494273541000439,
+          "antwortzeit_s": 4.450169583000388,
+          "tokens_pro_s": 37.23624920216562
+        },
+        {
+          "id": 2005,
+          "titel": "Angebot für eine IT-Einweisung im Februar",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Sonstiges"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Sonstiges",
+            "begruendung": "Es handelt sich um einen planbaren Auftrag mit Vorlauf ohne aktuelle Störung."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.184,
+          "tokens": 67,
+          "fehler": null,
+          "hinweis": "Termin- und Angebotsanfrage ohne Beeinträchtigung.",
+          "zeit_bis_erster_token_s": 2.548979709001287,
+          "antwortzeit_s": 4.182965249998233,
+          "tokens_pro_s": 36.89661456790151
+        },
+        {
+          "id": 2006,
+          "titel": "Zubehörberichte lassen sich nicht als Tabelle exportieren",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Da die Mitarbeitenden die Werte manuell übertragen können, ist die Arbeit zwar eingeschränkt, aber ein Workaround ist vorhanden."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.2,
+          "tokens": 72,
+          "fehler": null,
+          "hinweis": "Ausweichweg vorhanden. Die Sonderregel für den Annahme-PC greift hier nicht.",
+          "zeit_bis_erster_token_s": 2.534762208000757,
+          "antwortzeit_s": 4.198649916997965,
+          "tokens_pro_s": 37.672597536212116
+        },
+        {
+          "id": 2007,
+          "titel": "Besprechungsraum hat kein WLAN",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Das WLAN im Besprechungsraum ist ausgefallen, aber durch die kabelgebundene Verbindung der Teilnehmer ist ein Workaround vorhanden."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.465,
+          "tokens": 77,
+          "fehler": null,
+          "hinweis": "Mehrere betroffen, aber alle können über Kabel weiterarbeiten.",
+          "zeit_bis_erster_token_s": 2.5450356250003097,
+          "antwortzeit_s": 4.464004375000513,
+          "tokens_pro_s": 37.94424093794169
+        },
+        {
+          "id": 2008,
+          "titel": "Kopierer zieht doppelseitige Vorlagen schief ein",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Es liegt ein Workaround vor (Scannen über das Glas), daher ist die Priorität trotz der Beeinträchtigung maximal mittel."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.341,
+          "tokens": 76,
+          "fehler": null,
+          "hinweis": "Kopierer fällt unter Drucker. Die Einzelkopie ist ein Workaround.",
+          "zeit_bis_erster_token_s": 2.4848999159985397,
+          "antwortzeit_s": 4.340260707998823,
+          "tokens_pro_s": 37.22766104562076
+        },
+        {
+          "id": 2009,
+          "titel": "Headset am Diktierplatz nicht erkannt",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Es liegt ein Workaround vor, da die Ärztin mit dem eingebauten Mikrofon weiterarbeiten kann."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.242,
+          "tokens": 69,
+          "fehler": null,
+          "hinweis": "Gerät defekt, vorhandenes Mikrofon erlaubt Weiterarbeit.",
+          "zeit_bis_erster_token_s": 2.558086583001568,
+          "antwortzeit_s": 4.241174333001254,
+          "tokens_pro_s": 36.976657940900424
+        },
+        {
+          "id": 2010,
+          "titel": "Fahrerliste im gemeinsamen Postfach fehlt",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Da die Liste alternativ per persönlicher E-Mail empfangen werden kann, ist ein Workaround vorhanden."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.13,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Mailfluss gestört. Die Disposition arbeitet über das persönliche Postfach weiter.",
+          "zeit_bis_erster_token_s": 2.453867166001146,
+          "antwortzeit_s": 4.128763083001104,
+          "tokens_pro_s": 37.65173238894785
+        },
+        {
+          "id": 2011,
+          "titel": "Ersatz-TANs werden für den Lohnzugang abgelehnt",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Eine wichtige Funktion (Lohnübertragung) fällt für eine Person aus, aber es liegt kein Totalausfall der Kanzleisoftware vor."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.689,
+          "tokens": 79,
+          "fehler": null,
+          "hinweis": "Wichtige Aufgabe einer einzelnen Person blockiert. Kein Ausfall der zentralen Kanzleisoftware.",
+          "zeit_bis_erster_token_s": 2.7097419169986097,
+          "antwortzeit_s": 4.688884541999869,
+          "tokens_pro_s": 37.19287270119437
+        },
+        {
+          "id": 2012,
+          "titel": "Externer Planaustausch vom Arbeitsplatz nicht erreichbar",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Eine wichtige Funktion (externer Datenaustausch) fällt für eine Person aus, die für die anstehenden Termine benötigt wird."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.339,
+          "tokens": 77,
+          "fehler": null,
+          "hinweis": "Ein Arbeitsplatz ohne nutzbaren Ausweichplatz.",
+          "zeit_bis_erster_token_s": 2.484065750002628,
+          "antwortzeit_s": 4.338056167001923,
+          "tokens_pro_s": 37.853865153574624
+        },
+        {
+          "id": 2013,
+          "titel": "PC im Abrechnungszimmer bleibt im Startbildschirm",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Der PC im Abrechnungszimmer ist für die Abrechnungskraft essenziell und es gibt keinen Ersatzplatz, wodurch eine wichtige Funktion ausfällt."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.562,
+          "tokens": 78,
+          "fehler": null,
+          "hinweis": "Ein Arbeitsplatz blockiert. Die Sonderregel für die Anmeldung greift nicht.",
+          "zeit_bis_erster_token_s": 2.6495014160027495,
+          "antwortzeit_s": 4.561075207999238,
+          "tokens_pro_s": 37.20446608208948
+        },
+        {
+          "id": 2014,
+          "titel": "Signaturprogramm am einzelnen Verkaufsplatz stürzt ab",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Die Software stürzt ab und der Verkäufer kann an seinem Platz nicht arbeiten, allerdings gibt es keinen Totalausfall des Geschäftsbetriebs."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.49,
+          "tokens": 76,
+          "fehler": null,
+          "hinweis": "Eine Person ohne Ausweichweg, kein Ausfall der Fahrzeugannahme.",
+          "zeit_bis_erster_token_s": 2.626944999999978,
+          "antwortzeit_s": 4.48890854199999,
+          "tokens_pro_s": 37.157371873950304
+        },
+        {
+          "id": 2015,
+          "titel": "Einzelner Etikettendrucker am Musterplatz reagiert nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Aufgrund der Kundenbesonderheit wird der Ausfall des Etikettendruckers als hoch eingestuft, da er den Prozess am Musterplatz blockiert."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.791,
+          "tokens": 83,
+          "fehler": null,
+          "hinweis": "Eine Person blockiert. Der für den Warenausgang kritische Lagerdrucker ist nicht betroffen.",
+          "zeit_bis_erster_token_s": 2.7587724170007277,
+          "antwortzeit_s": 4.790087083998515,
+          "tokens_pro_s": 37.45448366710455
+        },
+        {
+          "id": 2016,
+          "titel": "Dateiserver für alle Mitarbeiter nicht erreichbar",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Der gesamte Geschäftsbetrieb im Büro ist durch den Ausfall des Dateiservers blockiert, da kein Workaround für die Planbearbeitung existiert."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.426,
+          "tokens": 82,
+          "fehler": null,
+          "hinweis": "Serververbindung für alle unterbrochen, keine Ausweichkopien.",
+          "zeit_bis_erster_token_s": 2.5444696670019766,
+          "antwortzeit_s": 4.4241102500018314,
+          "tokens_pro_s": 38.07439454661857
+        },
+        {
+          "id": 2017,
+          "titel": "An der Rampe kann niemand Barcode-Eingänge buchen",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Aufgrund der Kundenbesonderheit wird der Ausfall der Buchungsfunktion am Warenausgang als sehr hoch eingestuft, da der Prozess gestoppt ist."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.687,
+          "tokens": 85,
+          "fehler": null,
+          "hinweis": "Ganze Abteilung ohne Workaround. Die Anwendung friert ein.",
+          "zeit_bis_erster_token_s": 2.6374267079991114,
+          "antwortzeit_s": 4.686213291999593,
+          "tokens_pro_s": 38.11148516828035
+        },
+        {
+          "id": 2018,
+          "titel": "Heute fehlen sämtliche Laborbefunde im Praxispostfach",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Gemäß Kundenbesonderheit hat der Ausfall des Empfangs von Laborbefunden per E-Mail sehr hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.37,
+          "tokens": 78,
+          "fehler": null,
+          "hinweis": "Die dokumentierte Kundenregel gilt für ausbleibende Laborbefunde.",
+          "zeit_bis_erster_token_s": 2.4999388750002254,
+          "antwortzeit_s": 4.368334541999502,
+          "tokens_pro_s": 38.02996860305059
+        },
+        {
+          "id": 2019,
+          "titel": "Annahme-PC meldet dauernd einen Lüfterfehler und schaltet sich aus",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Aufgrund der Kundenbesonderheit hat der Ausfall des PCs an der Fahrzeugannahme automatisch sehr hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.382,
+          "tokens": 74,
+          "fehler": null,
+          "hinweis": "Die dokumentierte Sonderregel für den PC der Fahrzeugannahme greift.",
+          "zeit_bis_erster_token_s": 2.565578791000007,
+          "antwortzeit_s": 4.3812729160017625,
+          "tokens_pro_s": 37.91780355149575
+        },
+        {
+          "id": 2020,
+          "titel": "Alle Sachbearbeiter werden am gemeinsamen Mandantenportal abgewiesen",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Da die gesamte Sachbearbeitung betroffen ist und die Mandantenübermittlung nicht durchgeführt werden kann, liegt ein Stillstand des Geschäftsbetriebs vor."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 4.434,
+          "tokens": 80,
+          "fehler": null,
+          "hinweis": "Die gesamte Sachbearbeitung ist bei einer zeitkritischen Aufgabe ohne Ausweichweg blockiert.",
+          "zeit_bis_erster_token_s": 2.470705708001333,
+          "antwortzeit_s": 4.433236125001713,
+          "tokens_pro_s": 37.26703386488389
+        }
+      ],
+      "ladezeit_s": 0.624,
+      "kennzahlen": {
+        "n": 20,
+        "prioritaet": 20,
+        "spam": 20,
+        "kategorie": 19,
+        "gesamt": 59,
+        "komplett": 19,
+        "spam_uebersehen": 0,
+        "spam_fehlalarm": 0,
+        "dauer_avg": 4.3844,
+        "dauer_max": 4.791,
+        "mittelwerte": {
+          "dauer_s": 4.3844,
+          "zeit_bis_erster_token_s": 2.5483862519005926,
+          "antwortzeit_s": 4.383412602050157,
+          "tokens_pro_s": 37.49980096410254
+        },
+        "anzahl_messwerte": {
+          "dauer_s": 20,
+          "zeit_bis_erster_token_s": 20,
+          "antwortzeit_s": 20,
+          "tokens_pro_s": 20
+        }
+      }
+    }
+  ]
+}

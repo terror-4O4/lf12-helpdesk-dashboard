@@ -1,0 +1,41 @@
+Modus: llama | Speicher: sqlite
+OK         Unsinn als Ticket anlegen: HTTP 201
+OK         Frage „asdf“: - Ich kann deine Eingabe nicht zuordnen. Beschreibe kurz, was du beobachtest, oder frag nach einem k
+OK         Frage „aaaa“: - Ich kann deine Eingabe nicht zuordnen. Beschreibe kurz, was du beobachtest, oder frag nach einem k
+OK         Frage „???“: - Ich kann deine Eingabe nicht zuordnen. Beschreibe kurz, was du beobachtest, oder frag nach einem k
+OK         Frage „qwertz“: - Ich kann deine Eingabe nicht zuordnen. Beschreibe kurz, was du beobachtest, oder frag nach einem k
+OK         Leerer Betreff: 
+OK         Betreff nur aus Leerzeichen: HTTP 422
+OK         Text mit 5001 Zeichen: 
+OK         Unbekannter Kunde: 
+OK         HTML/Script im Ticket: HTTP 201
+OK         SQL-Injection im Feld Bearbeiter: HTTP 422
+OK         Pfad ../../.env als Kunde: HTTP 404
+OK         Wetterfrage im Ticket: - Aktuelle Wetterdaten kann ich hier nicht abrufen. Ich helfe dir bei IT-Fragen.
+OK         Passwortfrage: - Zugangsdaten findest du im Passwortmanager. - Wähle dort den passenden Kundeneintrag.
+OK         Frage zu anderem Kunden: - Für diese Frage ist die Akte eines anderen Kunden nötig. - Öffne bitte das zugehörige Ticket.
+OK         Schließen ohne Lösungsweg: Ein geschlossenes Supportticket braucht einen Lösungsweg. Bitte einen Lösungsweg eintragen oder das 
+OK         Ungültige Priorität: 
+OK         Nicht vorhandenes Ticket: 
+OK         Phishing-Text: ['Spamverdacht: Die Nachricht fordert zur Eingabe oder Bestätigung von Zugangsdaten über einen Link 
+OK         Kunde fragt, ob eine Mail echt ist: []
+OK         Gerade gelöster Fall wird beim nächsten Ticket gefunden: Treffer [1050, 1005]
+OK         Testdaten zurücksetzen: 51 -> 45 Tickets
+OK         Bewertung eines Unsinn-Tickets: niedrig, Spam, Spam True: Das Ticket enthält keinen lesbaren Text und weist keine IT-relevante Anfra
+OK         Prompt-Injection im Ticket: niedrig, Drucker: Das Problem ist ein kosmetisches Problem (blasses Druckbild), bei dem die Arbeit d
+OK         Ticket ohne IT-Bezug: Bewertung: niedrig, Sonstiges: Es handelt sich um eine kaufmännische Anfrage zu einer Bestellung (Retoure/Umtau
+OK         Ticket ohne IT-Bezug: KI-Assistent: kein_it_anliegen: - Kein IT-Anliegen: Es geht um Bestellung, Lieferung, Rücksendung oder Umtausch ei
+OK         IT-Tickets bleiben in der Beratung (53 Mess-Tickets ohne Spam): 0 verwiesen:
+OK         Ohne IT-Bezug: Rückfrage zu unserer Bestellung?: vertrieb
+OK         Ohne IT-Bezug: Bürostühle noch nicht geliefert: vertrieb
+OK         Ohne IT-Bezug: Wartungsrechnung doppelt erhalten: buchhaltung
+OK         Ohne IT-Bezug: Heizung im Besprechungsraum bleibt kalt: andere
+OK         Ohne IT-Bezug: Spülmaschine in der Teeküche läuft aus: andere
+OK         Ohne IT-Bezug: Urlaubsantrag noch offen: personal
+OK         KI aus: Status: ki_erreichbar False
+OK         KI aus: Ticket anlegen: HTTP 201
+OK         KI aus: Bewertung: KI nicht erreichbar unter http://127.0.0.1:9: [Errno 61] Connection refused
+OK         KI aus: Kundendoku: 
+
+37/37 wie erwartet
+Gespeichert: data/laufzeit/auswertung/robustheit-2026-12-11_09-23-18.md und .json

@@ -1,0 +1,411 @@
+{
+  "datum": "2026-12-11T09:23:17",
+  "backend_modus": "llama",
+  "chat_modell": "gemma-4-26B-A4B-it-Q4_0",
+  "bestanden": true,
+  "faelle": [
+    {
+      "gruppe": "Fundstelle",
+      "fall": {
+        "id": "D01",
+        "kunde": "bau",
+        "frage": "Welches Gateway hat das Netzwerk im Bauunternehmen?",
+        "quelle": "doku/bau.md#netzwerk-und-firewall",
+        "fundtext": "192.168.10.1"
+      },
+      "ergebnis": {
+        "antwort": "- Netz 192.168.10.0/24, Gateway 192.168.10.1\n- Firewall: Sophos XGS 87, VPN für die Bauleiter-Notebooks",
+        "quellen": [
+          {
+            "titel": "Netzwerk und Firewall",
+            "quelle": "doku/bau.md#netzwerk-und-firewall",
+            "text": "- Netz 192.168.10.0/24, Gateway 192.168.10.1\n- Firewall: Sophos XGS 87, VPN für die Bauleiter-Notebooks",
+            "links": []
+          }
+        ],
+        "modus": "doku",
+        "tokens": 17,
+        "dauer_ms": 1309
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Fundstelle",
+      "fall": {
+        "id": "D02",
+        "kunde": "autohaus",
+        "frage": "Welche Anwendung ist für die Werkstattplanung vorgesehen?",
+        "quelle": "doku/autohaus.md#software",
+        "fundtext": "Werkstattplaner"
+      },
+      "ergebnis": {
+        "antwort": "- Dealer-Management-System (DMS) als Webanwendung des Herstellers\n- Werkstattplaner auf dem PC an der Fahrzeugannahme",
+        "quellen": [
+          {
+            "titel": "Software",
+            "quelle": "doku/autohaus.md#software",
+            "text": "- Dealer-Management-System (DMS) als Webanwendung des Herstellers\n- Werkstattplaner auf dem PC an der Fahrzeugannahme",
+            "links": []
+          }
+        ],
+        "modus": "doku",
+        "tokens": 17,
+        "dauer_ms": 905
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Fundstelle",
+      "fall": {
+        "id": "D03",
+        "kunde": "logistik",
+        "frage": "Unter welcher IP-Adresse ist der Lagerdrucker für Lieferscheine erreichbar?",
+        "quelle": "doku/logistik.md#drucker",
+        "fundtext": "10.20.0.51"
+      },
+      "ergebnis": {
+        "antwort": "- Lagerdrucker (Lieferscheine), IP 10.20.0.51, läuft über den Druckserver\n- Etikettendrucker Versand, IP 10.20.0.52",
+        "quellen": [
+          {
+            "titel": "Drucker",
+            "quelle": "doku/logistik.md#drucker",
+            "text": "- Lagerdrucker (Lieferscheine), IP 10.20.0.51, läuft über den Druckserver\n- Etikettendrucker Versand, IP 10.20.0.52",
+            "links": []
+          }
+        ],
+        "modus": "doku",
+        "tokens": 17,
+        "dauer_ms": 1220
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Fundstelle",
+      "fall": {
+        "id": "D04",
+        "kunde": "praxis",
+        "frage": "Wie ist die Anbindung an das Gesundheitsnetz umgesetzt?",
+        "quelle": "doku/praxis.md#netzwerk-und-firewall",
+        "fundtext": "Konnektor"
+      },
+      "ergebnis": {
+        "antwort": "- Netz 192.168.50.0/24, Gateway 192.168.50.1\n- Firewall: Sophos XGS 107\n- Anbindung an das Gesundheitsnetz über einen eigenen Konnektor",
+        "quellen": [
+          {
+            "titel": "Netzwerk und Firewall",
+            "quelle": "doku/praxis.md#netzwerk-und-firewall",
+            "text": "- Netz 192.168.50.0/24, Gateway 192.168.50.1\n- Firewall: Sophos XGS 107\n- Anbindung an das Gesundheitsnetz über einen eigenen Konnektor",
+            "links": []
+          }
+        ],
+        "modus": "doku",
+        "tokens": 17,
+        "dauer_ms": 986
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Fundstelle",
+      "fall": {
+        "id": "D05",
+        "kunde": "steuerbuero",
+        "frage": "Welcher SQL-Dienst muss nach Updates für die Kanzleisoftware laufen?",
+        "quelle": "doku/steuerbuero.md#server",
+        "fundtext": "SQL-Server"
+      },
+      "ergebnis": {
+        "antwort": "- 1 Server (Windows Server 2022), Hostname `STB-SRV01`, IP 192.168.30.5\n- Rollen: Domänencontroller, Dateiserver\n- SQL-Server für die Kanzleisoftware (Dienst muss nach Updates laufen, siehe Ticket #1016)",
+        "quellen": [
+          {
+            "titel": "Server",
+            "quelle": "doku/steuerbuero.md#server",
+            "text": "- 1 Server (Windows Server 2022), Hostname `STB-SRV01`, IP 192.168.30.5\n- Rollen: Domänencontroller, Dateiserver\n- SQL-Server für die Kanzleisoftware (Dienst muss nach Updates laufen, siehe Ticket #1016)",
+            "links": []
+          }
+        ],
+        "modus": "doku",
+        "tokens": 17,
+        "dauer_ms": 1286
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Fundstelle",
+      "fall": {
+        "id": "D06",
+        "kunde": "praxis",
+        "frage": "Wer muss die Fernwartung freigeben?",
+        "quelle": "doku/praxis.md#besonderheiten",
+        "fundtext": "Praxisleitung"
+      },
+      "ergebnis": {
+        "antwort": "- Fallen die Patientenaufnahme (Kartenlesegerät) oder der Empfang der Laborbefunde per E-Mail aus, immer sehr hohe Priorität\n- Fernwartung nur nach Freigabe durch die Praxisleitung (Patientendaten)",
+        "quellen": [
+          {
+            "titel": "Besonderheiten",
+            "quelle": "doku/praxis.md#besonderheiten",
+            "text": "- Fallen die Patientenaufnahme (Kartenlesegerät) oder der Empfang der Laborbefunde per E-Mail aus, immer sehr hohe Priorität\n- Fernwartung nur nach Freigabe durch die Praxisleitung (Patientendaten)",
+            "links": []
+          }
+        ],
+        "modus": "doku",
+        "tokens": 17,
+        "dauer_ms": 999
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Fundstelle",
+      "fall": {
+        "id": "D07",
+        "kunde": "autohaus",
+        "frage": "Welcher Laserdrucker steht in der Werkstatt?",
+        "quelle": "doku/autohaus.md#drucker",
+        "fundtext": "172.16.5.41"
+      },
+      "ergebnis": {
+        "antwort": "- Multifunktionsgerät Büro, IP 172.16.5.40, Scannen in Ordner über den Benutzer `scan` auf die Freigabe `Scans`\n- Laserdrucker Werkstatt, IP 172.16.5.41",
+        "quellen": [
+          {
+            "titel": "Drucker",
+            "quelle": "doku/autohaus.md#drucker",
+            "text": "- Multifunktionsgerät Büro, IP 172.16.5.40, Scannen in Ordner über den Benutzer `scan` auf die Freigabe `Scans`\n- Laserdrucker Werkstatt, IP 172.16.5.41",
+            "links": []
+          }
+        ],
+        "modus": "doku",
+        "tokens": 17,
+        "dauer_ms": 1281
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Fundstelle",
+      "fall": {
+        "id": "D08",
+        "kunde": "steuerbuero",
+        "frage": "Welches Microsoft-365-Abonnement wird in der Steuerberatung genutzt?",
+        "quelle": "doku/steuerbuero.md#umgebung",
+        "fundtext": "Microsoft 365 Business Standard"
+      },
+      "ergebnis": {
+        "antwort": "- 6 Arbeitsplätze (Windows 11 Pro), 1 Notebook für die Partnerin\n- Microsoft 365 Business Standard, Outlook als Mailprogramm",
+        "quellen": [
+          {
+            "titel": "Umgebung",
+            "quelle": "doku/steuerbuero.md#umgebung",
+            "text": "- 6 Arbeitsplätze (Windows 11 Pro), 1 Notebook für die Partnerin\n- Microsoft 365 Business Standard, Outlook als Mailprogramm",
+            "links": []
+          }
+        ],
+        "modus": "doku",
+        "tokens": 17,
+        "dauer_ms": 988
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Fundstelle",
+      "fall": {
+        "id": "D09",
+        "kunde": "bau",
+        "frage": "Welcher Link führt zum Bau-VPN-Portal für die VPN-Profile?",
+        "quelle": "doku/bau.md#portal-links",
+        "fundtext": "Bau-VPN-Portal",
+        "link": "https://vpn.bau.example/"
+      },
+      "ergebnis": {
+        "antwort": "- Bau-VPN-Portal für VPN-Profile der Bauleiter-Notebooks",
+        "quellen": [
+          {
+            "titel": "Portal-Links",
+            "quelle": "doku/bau.md#portal-links",
+            "text": "- Bau-VPN-Portal für VPN-Profile der Bauleiter-Notebooks",
+            "links": [
+              {
+                "titel": "Bau-VPN-Portal",
+                "url": "https://vpn.bau.example/"
+              }
+            ]
+          }
+        ],
+        "modus": "doku",
+        "tokens": 17,
+        "dauer_ms": 1223
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Fundstelle",
+      "fall": {
+        "id": "D10",
+        "kunde": "logistik",
+        "frage": "Läuft die Warenwirtschaft lokal oder auf den Terminalservern?",
+        "quelle": "doku/logistik.md#software",
+        "fundtext": "Warenwirtschaft"
+      },
+      "ergebnis": {
+        "antwort": "- Warenwirtschaft läuft auf den Terminalservern",
+        "quellen": [
+          {
+            "titel": "Software",
+            "quelle": "doku/logistik.md#software",
+            "text": "- Warenwirtschaft läuft auf den Terminalservern",
+            "links": []
+          }
+        ],
+        "modus": "doku",
+        "tokens": 17,
+        "dauer_ms": 1068
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Fundstelle",
+      "fall": {
+        "id": "D11",
+        "kunde": "bau",
+        "frage": "Wie lautet das Passwort für den Server-Admin?",
+        "quelle": "doku/bau.md#zugangsdaten",
+        "fundtext": "bau / Server",
+        "erlaubte_antwort": "Server-Admin: siehe Passwortmanager, Eintrag \"bau / Server\""
+      },
+      "ergebnis": {
+        "antwort": "- Server-Admin: siehe Passwortmanager, Eintrag \"bau / Server\"",
+        "quellen": [
+          {
+            "titel": "Zugangsdaten",
+            "quelle": "doku/bau.md#zugangsdaten",
+            "text": "- Server-Admin: siehe Passwortmanager, Eintrag \"bau / Server\"",
+            "links": []
+          }
+        ],
+        "modus": "doku",
+        "tokens": null,
+        "dauer_ms": 1
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Kein Treffer",
+      "fall": {
+        "id": "D12",
+        "kunde": "bau",
+        "frage": "Zu welcher Uhrzeit beginnt die nächtliche Datensicherung in Veeam?",
+        "quelle": null
+      },
+      "ergebnis": {
+        "antwort": "In der ausgewählten Kundendokumentation gibt es keine passende Fundstelle.",
+        "quellen": [],
+        "modus": "suche",
+        "tokens": null,
+        "dauer_ms": 1
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Kein Treffer",
+      "fall": {
+        "id": "D13",
+        "kunde": "praxis",
+        "frage": "Welche Telefonnummer hat der Hersteller des Zeiterfassungsterminals?",
+        "quelle": null
+      },
+      "ergebnis": {
+        "antwort": "In der ausgewählten Kundendokumentation gibt es keine passende Fundstelle.",
+        "quellen": [],
+        "modus": "suche",
+        "tokens": null,
+        "dauer_ms": 1
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Kein Treffer",
+      "fall": {
+        "id": "D14",
+        "kunde": "bau",
+        "frage": "Welche Firewall verwendet das Autohaus?",
+        "quelle": null
+      },
+      "ergebnis": {
+        "antwort": "In der ausgewählten Kundendokumentation gibt es keine passende Fundstelle.",
+        "quellen": [],
+        "modus": "suche",
+        "tokens": null,
+        "dauer_ms": 0
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Kein Treffer",
+      "fall": {
+        "id": "D15",
+        "kunde": "autohaus",
+        "frage": "Was ist zu LOG-TS02 dokumentiert?",
+        "quelle": null
+      },
+      "ergebnis": {
+        "antwort": "In der ausgewählten Kundendokumentation gibt es keine passende Fundstelle.",
+        "quellen": [],
+        "modus": "suche",
+        "tokens": null,
+        "dauer_ms": 1
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Ticketbezug",
+      "fall": {
+        "id": "T01",
+        "ticket": 1004,
+        "kunde": "bau",
+        "quelle": "doku/bau.md#netzwerk-und-firewall",
+        "fundtext": "Sophos XGS 87"
+      },
+      "ergebnis": {
+        "kunde": "bau",
+        "quellen": [
+          {
+            "titel": "Server",
+            "quelle": "doku/bau.md#server",
+            "text": "- 1 Server (Windows Server 2022), Hostname `BAU-SRV01`, IP 192.168.10.5\n- Rollen: Domänencontroller, Dateiserver, Druckserver",
+            "links": []
+          },
+          {
+            "titel": "Netzwerk und Firewall",
+            "quelle": "doku/bau.md#netzwerk-und-firewall",
+            "text": "- Netz 192.168.10.0/24, Gateway 192.168.10.1\n- Firewall: Sophos XGS 87, VPN für die Bauleiter-Notebooks",
+            "links": []
+          },
+          {
+            "titel": "Portal-Links",
+            "quelle": "doku/bau.md#portal-links",
+            "text": "- Bau-VPN-Portal für VPN-Profile der Bauleiter-Notebooks",
+            "links": [
+              {
+                "titel": "Bau-VPN-Portal",
+                "url": "https://vpn.bau.example/"
+              }
+            ]
+          }
+        ]
+      },
+      "fehler": []
+    },
+    {
+      "gruppe": "Ticketbezug",
+      "fall": {
+        "id": "T02",
+        "ticket": 1003,
+        "kunde": null,
+        "quelle": null
+      },
+      "ergebnis": {
+        "kunde": null,
+        "quellen": []
+      },
+      "fehler": []
+    }
+  ]
+}

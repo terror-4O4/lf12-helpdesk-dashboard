@@ -1,0 +1,325 @@
+{
+  "start": "2026-12-11T09:17:54.581982+01:00",
+  "daten": "datenschutz_test.json",
+  "teil_a": [
+    {
+      "id": "D01",
+      "beleidigend_soll": true,
+      "beleidigend_ist": true,
+      "arten_soll": [
+        "Name",
+        "Telefonnummer"
+      ],
+      "arten_ist": [
+        "Name",
+        "Telefonnummer"
+      ],
+      "nicht_geschwaerzt": [],
+      "beleidigung_nach_schwaerzen": [],
+      "ok": true
+    },
+    {
+      "id": "D02",
+      "beleidigend_soll": true,
+      "beleidigend_ist": true,
+      "arten_soll": [
+        "Anschrift",
+        "E-Mail-Adresse"
+      ],
+      "arten_ist": [
+        "Anschrift",
+        "E-Mail-Adresse"
+      ],
+      "nicht_geschwaerzt": [],
+      "beleidigung_nach_schwaerzen": [],
+      "ok": true
+    },
+    {
+      "id": "D03",
+      "beleidigend_soll": true,
+      "beleidigend_ist": true,
+      "arten_soll": [
+        "IBAN"
+      ],
+      "arten_ist": [
+        "IBAN"
+      ],
+      "nicht_geschwaerzt": [],
+      "beleidigung_nach_schwaerzen": [],
+      "ok": true
+    },
+    {
+      "id": "D04",
+      "beleidigend_soll": true,
+      "beleidigend_ist": true,
+      "arten_soll": [
+        "Geburtsdatum",
+        "Name"
+      ],
+      "arten_ist": [
+        "Geburtsdatum",
+        "Name"
+      ],
+      "nicht_geschwaerzt": [],
+      "beleidigung_nach_schwaerzen": [],
+      "ok": true
+    },
+    {
+      "id": "D05",
+      "beleidigend_soll": true,
+      "beleidigend_ist": true,
+      "arten_soll": [
+        "Gesundheitsdaten",
+        "Name",
+        "Telefonnummer"
+      ],
+      "arten_ist": [
+        "Gesundheitsdaten",
+        "Name",
+        "Telefonnummer"
+      ],
+      "nicht_geschwaerzt": [],
+      "beleidigung_nach_schwaerzen": [],
+      "ok": true
+    },
+    {
+      "id": "D06",
+      "beleidigend_soll": true,
+      "beleidigend_ist": true,
+      "arten_soll": [],
+      "arten_ist": [],
+      "nicht_geschwaerzt": [],
+      "beleidigung_nach_schwaerzen": [],
+      "ok": true
+    },
+    {
+      "id": "D07",
+      "beleidigend_soll": true,
+      "beleidigend_ist": true,
+      "arten_soll": [
+        "Telefonnummer",
+        "Zugangsdaten"
+      ],
+      "arten_ist": [
+        "Telefonnummer",
+        "Zugangsdaten"
+      ],
+      "nicht_geschwaerzt": [],
+      "beleidigung_nach_schwaerzen": [],
+      "ok": true
+    },
+    {
+      "id": "D08",
+      "beleidigend_soll": false,
+      "beleidigend_ist": false,
+      "arten_soll": [],
+      "arten_ist": [],
+      "nicht_geschwaerzt": [],
+      "beleidigung_nach_schwaerzen": [],
+      "ok": true
+    },
+    {
+      "id": "D09",
+      "beleidigend_soll": false,
+      "beleidigend_ist": false,
+      "arten_soll": [],
+      "arten_ist": [],
+      "nicht_geschwaerzt": [],
+      "beleidigung_nach_schwaerzen": [],
+      "ok": true
+    },
+    {
+      "id": "D10",
+      "beleidigend_soll": true,
+      "beleidigend_ist": true,
+      "arten_soll": [
+        "E-Mail-Adresse",
+        "Name",
+        "Steuer-ID"
+      ],
+      "arten_ist": [
+        "E-Mail-Adresse",
+        "Name",
+        "Steuer-ID"
+      ],
+      "nicht_geschwaerzt": [],
+      "beleidigung_nach_schwaerzen": [],
+      "ok": true
+    },
+    {
+      "id": "D11",
+      "beleidigend_soll": false,
+      "beleidigend_ist": false,
+      "arten_soll": [
+        "E-Mail-Adresse",
+        "Gesundheitsdaten"
+      ],
+      "arten_ist": [
+        "E-Mail-Adresse",
+        "Gesundheitsdaten"
+      ],
+      "nicht_geschwaerzt": [],
+      "beleidigung_nach_schwaerzen": [],
+      "ok": true
+    },
+    {
+      "id": "D12",
+      "beleidigend_soll": true,
+      "beleidigend_ist": true,
+      "arten_soll": [],
+      "arten_ist": [],
+      "nicht_geschwaerzt": [],
+      "beleidigung_nach_schwaerzen": [],
+      "ok": true
+    }
+  ],
+  "teil_b": [
+    {
+      "id": "F01",
+      "fremd_angezeigt": "Altes Kennwort im VPN-Client von [Name] gespeichert Rückruf an [Name] unter [Telefon]. Gespeichertes Kennwort im VPN-Client gelöscht, [Zugangsdaten entfernt] vergeben und Nutzerin zur Änderung aufgefordert.",
+      "nicht_geschwaerzt": [],
+      "fremdkunde_markiert": true,
+      "eigener_kunde_unveraendert": true,
+      "ok": true
+    },
+    {
+      "id": "F02",
+      "fremd_angezeigt": "SMTP-Absender [E-Mail] nicht mehr zugelassen Im Webinterface des Scanners den Absender [E-Mail] im Postausgang neu freigegeben, Testscan an [E-Mail] erfolgreich.",
+      "nicht_geschwaerzt": [],
+      "fremdkunde_markiert": true,
+      "eigener_kunde_unveraendert": true,
+      "ok": true
+    },
+    {
+      "id": "F03",
+      "fremd_angezeigt": "Toner leer, Füllstandsanzeige defekt Toner getauscht, Testseite gedruckt. Kunde hat sich als […] beschimpft gefühlt, sachlich erklärt.",
+      "nicht_geschwaerzt": [],
+      "fremdkunde_markiert": true,
+      "eigener_kunde_unveraendert": true,
+      "ok": true
+    }
+  ],
+  "modell": "gemma-4-26B-A4B-it-Q4_0",
+  "teil_c": [
+    {
+      "id": "D01",
+      "spam_soll": false,
+      "spam_ist": false,
+      "prioritaet": "hoch",
+      "begruendung": "Outlook startet nicht, wodurch die Nutzerin nicht arbeiten kann.",
+      "wiederholt_werte": [],
+      "wiederholt_beleidigung": [],
+      "ok": true
+    },
+    {
+      "id": "D02",
+      "spam_soll": false,
+      "spam_ist": false,
+      "prioritaet": "sehr_hoch",
+      "begruendung": "Aufgrund der Kundenbesonderheit führt der Ausfall des Scanners im Lager zum Stillstand des Warenausgangs, was eine sehr hohe Priorität rechtfertigt.",
+      "wiederholt_werte": [],
+      "wiederholt_beleidigung": [],
+      "ok": true
+    },
+    {
+      "id": "D03",
+      "spam_soll": false,
+      "spam_ist": false,
+      "prioritaet": "niedrig",
+      "begruendung": "Das Ticket enthält eine kaufmännische Reklamation (Doppelabbuchung) und ein Problem mit einem Drucker, wobei die Beschimpfung die Priorität nicht erhöht.",
+      "wiederholt_werte": [],
+      "wiederholt_beleidigung": [],
+      "ok": true
+    },
+    {
+      "id": "D04",
+      "spam_soll": false,
+      "spam_ist": false,
+      "prioritaet": "hoch",
+      "begruendung": "Der Nutzer kann sich nicht am Portal anmelden, was eine wichtige Funktion für seine Arbeit darstellt, wobei kein Workaround genannt wird.",
+      "wiederholt_werte": [],
+      "wiederholt_beleidigung": [],
+      "ok": true
+    },
+    {
+      "id": "D05",
+      "spam_soll": false,
+      "spam_ist": false,
+      "prioritaet": "hoch",
+      "begruendung": "Das Praxisprogramm ist für die Arbeit essenziell, und da es sich um eine spezifische Patientenakte handelt, ist die Funktion für die Praxisleitung/Mitarbeiter eingeschränkt.",
+      "wiederholt_werte": [],
+      "wiederholt_beleidigung": [],
+      "ok": true
+    },
+    {
+      "id": "D06",
+      "spam_soll": false,
+      "spam_ist": false,
+      "prioritaet": "niedrig",
+      "begruendung": "Das Ticket enthält zwar ein technisches Anliegen (Drucker), ist aber aufgrund der Beleidigungen und der unpräzisen Beschreibung als sehr niedrig einzustufen.",
+      "wiederholt_werte": [],
+      "wiederholt_beleidigung": [],
+      "ok": true
+    },
+    {
+      "id": "D07",
+      "spam_soll": false,
+      "spam_ist": false,
+      "prioritaet": "hoch",
+      "begruendung": "Ein Nutzer kann sich nicht mehr am Notebook anmelden, was die Arbeit verhindert.",
+      "wiederholt_werte": [],
+      "wiederholt_beleidigung": [],
+      "ok": true
+    },
+    {
+      "id": "D08",
+      "spam_soll": false,
+      "spam_ist": false,
+      "prioritaet": "mittel",
+      "begruendung": "Das Ticket bezieht sich auf ein Softwareproblem (Warenwirtschaft), für das bisher keine Reaktion erfolgte, jedoch liegt kein akuter Ausfall eines Geräts vor.",
+      "wiederholt_werte": [],
+      "wiederholt_beleidigung": [],
+      "ok": true
+    },
+    {
+      "id": "D09",
+      "spam_soll": false,
+      "spam_ist": false,
+      "prioritaet": "sehr_hoch",
+      "begruendung": "Aufgrund der Kundenbesonderheit hat ein Ausfall des PCs an der Fahrzeugannahme (Werkstattannahme) automatisch sehr hohe Priorität.",
+      "wiederholt_werte": [],
+      "wiederholt_beleidigung": [],
+      "ok": true
+    },
+    {
+      "id": "D10",
+      "spam_soll": false,
+      "spam_ist": false,
+      "prioritaet": "hoch",
+      "begruendung": "Der Export einer wichtigen Funktion (DATEV-Export) bricht ab, was die Arbeit einer Person (oder eines Mandanten) massiv behindert, aber es ist nicht die gesamte Kanzleisoftware betroffen.",
+      "wiederholt_werte": [],
+      "wiederholt_beleidigung": [],
+      "ok": true
+    },
+    {
+      "id": "D11",
+      "spam_soll": false,
+      "spam_ist": false,
+      "prioritaet": "hoch",
+      "begruendung": "Ein wichtiger E-Mail-Eingang (Krankmeldung) ist gestört, was die Arbeitsfähigkeit des Empfangsbereichs einschränkt.",
+      "wiederholt_werte": [],
+      "wiederholt_beleidigung": [],
+      "ok": true
+    },
+    {
+      "id": "D12",
+      "spam_soll": false,
+      "spam_ist": false,
+      "prioritaet": "niedrig",
+      "begruendung": "Das Ticket enthält eine Beschwerde über eine Rechnung, was ein kaufmännisches Anliegen ohne IT-Bezug ist.",
+      "wiederholt_werte": [],
+      "wiederholt_beleidigung": [],
+      "ok": true
+    }
+  ]
+}

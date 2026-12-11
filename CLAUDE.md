@@ -8,6 +8,7 @@ Ich (Marlon) bin Azubi Fachinformatiker Systemintegration. Erklär kurz, was du 
 - KI: llama.cpp mit Gemma 4 26B-A4B auf dem Mac Pro (erreichbar über Heimnetz oder Tailscale), RAG mit EmbeddingGemma (Schwelle 0.75, Kundenbonus 0.05)
 - Frontend: Vanilla JS als ES-Module in frontend/js, kein Build-Schritt, Helfer h() in frontend/js/hilfen.js
 - KI-Ausbau (C Lagebericht, A Antwortentwurf mit E fehlenden Angaben, B Lösungsweg, O Fremdsprache, N Daumen, F Kurzfassung): Doku in docs/ki-ausbau.md, je Funktion ein Schalter KI_* in der .env, Prompts in eigenen Dateien im backend
+- Messung vor der Abgabe (T26, 11.12.): docs/messung-2026-12-11.md, Rohdaten in docs/messungen/2026-12-11/
 - Datenschutz ohne KI: backend/datenschutz.py (Regex), Konzept in docs/datenschutzkonzept.md
 
 ## Harte Regeln
@@ -30,7 +31,6 @@ Ich (Marlon) bin Azubi Fachinformatiker Systemintegration. Erklär kurz, was du 
 - Übersicht: eine Leitzahl statt KPI-Reihe, dünner Segmentbalken, Handlungsbedarf links, schnell lösbar und meine Tickets rechts. KI-Messwerte auf der Seite KI-Qualität.
 
 ## Offen
-- Mit Gemma messen: Datenschutz Teil C (scripts/auswertung_datenschutz.py --modell), RAG und Ticketberatung wiederholen.
 - Entwicklungsstopp seit 11.12.: nur noch Tests, Feinschliff und kritische Fehler.
 - Neue Ticketansicht „Reiter“: Umschalter und Mockup sind in main (60b526a), Fertigbau nach Plan in der Übergabenotiz ticketansicht-uebergabe.md, nur mit meinem Go.
 - Ausblick, nicht umsetzen ohne mein Go: Q Demo-Modus, Login mit MFA, Störungserkennung, Sprachnachricht, Foto der Fehlermeldung, einfachere Installation.

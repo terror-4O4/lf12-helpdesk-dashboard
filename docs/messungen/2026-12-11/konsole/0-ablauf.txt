@@ -1,0 +1,26 @@
+Commit d8f9b7a  Start 2026-12-11 09:17:54
+== 1-datenschutz  09:17:54
+   Ende 09:18:31 Exit 0
+== 2-rag-abnahme  09:18:31
+   Ende 09:20:26 Exit 0
+== 3-rag-nur-suche  09:20:26
+   Ende 09:20:30 Exit 0
+== 4-ticketberatung  09:20:30
+   Ende 09:20:52 Exit 0
+== 5-promptvergleich  09:20:52
+   Ende 09:23:06 Exit 0
+== 6-doku  09:23:06
+   Ende 09:23:17 Exit 0
+== 7-robustheit  09:23:17
+   Ende 09:23:35 Exit 0
+Fertig 2026-12-11 09:23:35
+Teil 2, Commit d8f9b7a  Start 2026-12-11 09:24:29
+== 8-referenztickets  09:24:29
+   Ende 09:34:05 Exit 0
+== 9-eingang  09:34:05
+   Ende 09:35:32 Exit 0
+== 10-blindtest  09:35:32
+   Ende 09:36:31 Exit 0
+== 11-ticketentwurf  09:36:31
+   Ende 09:36:55 Exit 0
+Fertig Teil 2 2026-12-11 09:36:55

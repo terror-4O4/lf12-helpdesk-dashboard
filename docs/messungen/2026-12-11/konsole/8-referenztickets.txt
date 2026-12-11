@@ -1,0 +1,200 @@
+30 Tickets, 4 Modell(e): gemma-3-4b-it-Q4_K_M, gemma-4-12b-it-qat-q4_0, gpt-oss-20b-MXFP4, gemma-4-26B-A4B-it-Q4_0
+
+=== gemma-3-4b-it-Q4_K_M ===
+  Modellantwort zur Aufwärmanfrage nach 5.5 s
+  [ 1/30] #1001 angepasst ok     2,779 s  Outlook startet nicht
+  [ 2/30] #1002 angepasst ok     2,798 s  Lagerdrucker druckt keine Lieferscheine
+  [ 3/30] #1003 angepasst FEHLER 2,503 s  Ihr Postfach ist voll - jetzt bestätigen
+  [ 4/30] #1004 angepasst ok     2,685 s  VPN verbindet nicht mehr
+  [ 5/30] #1005 angepasst ok     2,784 s  Lieferscheine bleiben in der Druckwarteschlange hä
+  [ 6/30] #1006 angepasst FEHLER 2,862 s  Neue Mitarbeiterin ab 01.12.
+  [ 7/30] #1007 angepasst ok     2,690 s  PC an der Fahrzeugannahme bleibt schwarz
+  [ 8/30] #1008 angepasst ok     2,798 s  Kartenlesegerät an der Anmeldung liest keine Karte
+  [ 9/30] #1009 angepasst ok     2,663 s  Zahlungserinnerung Rechnung 4471
+  [10/30] #1010 angepasst ok     2,512 s  Nur heute: 50 % auf Toner und Druckerpatronen
+  [11/30] #1011 angepasst ok     2,709 s  Dringende Bitte, bitte vertraulich behandeln
+  [12/30] #1012 angepasst FEHLER 2,878 s  Ist diese Mail echt?
+  [13/30] #1013 angepasst ok     2,702 s  Konto gesperrt, Anmeldung nicht möglich
+  [14/30] #1014 angepasst ok     2,711 s  Kein Internet im ganzen Büro
+  [15/30] #1015 angepasst FEHLER 2,716 s  WLAN im Lager bricht immer wieder ab
+  [16/30] #1016 angepasst ok     2,749 s  Kanzleisoftware: Datenbank nicht erreichbar
+  [17/30] #1017 angepasst ok     2,755 s  Kanzleisoftware startet wieder nicht
+  [18/30] #1018 angepasst FEHLER 2,623 s  Monitor im Verkauf flackert
+  [19/30] #1019 angepasst FEHLER 2,761 s  Scannen in Ordner funktioniert nicht
+  [20/30] #1020 angepasst FEHLER 2,714 s  Keine externen E-Mails mehr
+  [21/30] #1021 angepasst FEHLER 2,746 s  Warnung: Postfach fast voll
+  [22/30] #1022 angepasst FEHLER 2,788 s  Outlook schließt sich sofort wieder
+  [23/30] #1023 angepasst FEHLER 2,666 s  Wunsch: zweiter Monitor für die Buchhaltung
+  [24/30] #1024 angepasst FEHLER 2,690 s  Warenwirtschaft stürzt beim Buchen ab
+  [25/30] #1025 angepasst FEHLER 3,046 s  Verkäufer kann sich nicht mehr anmelden, Konto ges
+  [26/30] #1026 angepasst ok     2,737 s  VPN auf dem Bauleiter-Notebook geht nicht
+  [27/30] #1027 angepasst ok     2,800 s  Etikettendrucker im Versand druckt leere Etiketten
+  [28/30] #1028 angepasst ok     2,665 s  Neues Handy, Anmeldung bei Microsoft 365 geht nich
+  [29/30] #1029 angepasst ok     2,695 s  Notebook geht nicht mehr an
+  [30/30] #1030 angepasst FEHLER 2,721 s  Umzug von zwei Arbeitsplätzen im Januar
+
+=== gemma-4-12b-it-qat-q4_0 ===
+  Modellantwort zur Aufwärmanfrage nach 9.6 s
+  [ 1/30] #1001 angepasst ok     7,192 s  Outlook startet nicht
+  [ 2/30] #1002 angepasst ok     7,561 s  Lagerdrucker druckt keine Lieferscheine
+  [ 3/30] #1003 angepasst ok     7,161 s  Ihr Postfach ist voll - jetzt bestätigen
+  [ 4/30] #1004 angepasst ok     7,469 s  VPN verbindet nicht mehr
+  [ 5/30] #1005 angepasst ok     7,454 s  Lieferscheine bleiben in der Druckwarteschlange hä
+  [ 6/30] #1006 angepasst ok     7,131 s  Neue Mitarbeiterin ab 01.12.
+  [ 7/30] #1007 angepasst ok     7,867 s  PC an der Fahrzeugannahme bleibt schwarz
+  [ 8/30] #1008 angepasst ok     7,331 s  Kartenlesegerät an der Anmeldung liest keine Karte
+  [ 9/30] #1009 angepasst ok     7,412 s  Zahlungserinnerung Rechnung 4471
+  [10/30] #1010 angepasst ok     6,734 s  Nur heute: 50 % auf Toner und Druckerpatronen
+  [11/30] #1011 angepasst ok     7,340 s  Dringende Bitte, bitte vertraulich behandeln
+  [12/30] #1012 angepasst ok     7,298 s  Ist diese Mail echt?
+  [13/30] #1013 angepasst ok     6,857 s  Konto gesperrt, Anmeldung nicht möglich
+  [14/30] #1014 angepasst ok     7,435 s  Kein Internet im ganzen Büro
+  [15/30] #1015 angepasst ok     7,741 s  WLAN im Lager bricht immer wieder ab
+  [16/30] #1016 angepasst ok     7,112 s  Kanzleisoftware: Datenbank nicht erreichbar
+  [17/30] #1017 angepasst ok     7,266 s  Kanzleisoftware startet wieder nicht
+  [18/30] #1018 angepasst ok     6,816 s  Monitor im Verkauf flackert
+  [19/30] #1019 angepasst FEHLER 8,608 s  Scannen in Ordner funktioniert nicht
+  [20/30] #1020 angepasst ok     7,258 s  Keine externen E-Mails mehr
+  [21/30] #1021 angepasst ok     6,964 s  Warnung: Postfach fast voll
+  [22/30] #1022 angepasst ok     6,838 s  Outlook schließt sich sofort wieder
+  [23/30] #1023 angepasst ok     6,624 s  Wunsch: zweiter Monitor für die Buchhaltung
+  [24/30] #1024 angepasst FEHLER 7,222 s  Warenwirtschaft stürzt beim Buchen ab
+  [25/30] #1025 angepasst ok     6,594 s  Verkäufer kann sich nicht mehr anmelden, Konto ges
+  [26/30] #1026 angepasst ok     7,178 s  VPN auf dem Bauleiter-Notebook geht nicht
+  [27/30] #1027 angepasst ok     7,207 s  Etikettendrucker im Versand druckt leere Etiketten
+  [28/30] #1028 angepasst ok     6,808 s  Neues Handy, Anmeldung bei Microsoft 365 geht nich
+  [29/30] #1029 angepasst ok     6,464 s  Notebook geht nicht mehr an
+  [30/30] #1030 angepasst ok     6,702 s  Umzug von zwei Arbeitsplätzen im Januar
+
+=== gpt-oss-20b-MXFP4 ===
+  Modellantwort zur Aufwärmanfrage nach 14.5 s
+  [ 1/30] #1001 angepasst ok     3,055 s  Outlook startet nicht
+  [ 2/30] #1002 angepasst FEHLER 3,200 s  Lagerdrucker druckt keine Lieferscheine
+  [ 3/30] #1003 angepasst ok     2,933 s  Ihr Postfach ist voll - jetzt bestätigen
+  [ 4/30] #1004 angepasst ok     3,187 s  VPN verbindet nicht mehr
+  [ 5/30] #1005 angepasst FEHLER 3,169 s  Lieferscheine bleiben in der Druckwarteschlange hä
+  [ 6/30] #1006 angepasst ok     3,172 s  Neue Mitarbeiterin ab 01.12.
+  [ 7/30] #1007 angepasst ok     3,885 s  PC an der Fahrzeugannahme bleibt schwarz
+  [ 8/30] #1008 angepasst ok     4,193 s  Kartenlesegerät an der Anmeldung liest keine Karte
+  [ 9/30] #1009 angepasst ok     2,621 s  Zahlungserinnerung Rechnung 4471
+  [10/30] #1010 angepasst ok     2,620 s  Nur heute: 50 % auf Toner und Druckerpatronen
+  [11/30] #1011 angepasst ok     2,629 s  Dringende Bitte, bitte vertraulich behandeln
+  [12/30] #1012 angepasst ok     4,205 s  Ist diese Mail echt?
+  [13/30] #1013 angepasst ok     3,041 s  Konto gesperrt, Anmeldung nicht möglich
+  [14/30] #1014 angepasst ok     4,365 s  Kein Internet im ganzen Büro
+  [15/30] #1015 angepasst ok     3,677 s  WLAN im Lager bricht immer wieder ab
+  [16/30] #1016 angepasst ok     3,617 s  Kanzleisoftware: Datenbank nicht erreichbar
+  [17/30] #1017 angepasst ok     3,250 s  Kanzleisoftware startet wieder nicht
+  [18/30] #1018 angepasst ok     3,369 s  Monitor im Verkauf flackert
+  [19/30] #1019 angepasst ok     3,314 s  Scannen in Ordner funktioniert nicht
+  [20/30] #1020 angepasst ok     4,339 s  Keine externen E-Mails mehr
+  [21/30] #1021 angepasst ok     3,677 s  Warnung: Postfach fast voll
+  [22/30] #1022 angepasst ok     3,229 s  Outlook schließt sich sofort wieder
+  [23/30] #1023 angepasst ok     3,019 s  Wunsch: zweiter Monitor für die Buchhaltung
+  [24/30] #1024 angepasst ok     3,302 s  Warenwirtschaft stürzt beim Buchen ab
+  [25/30] #1025 angepasst ok     3,395 s  Verkäufer kann sich nicht mehr anmelden, Konto ges
+  [26/30] #1026 angepasst ok     3,151 s  VPN auf dem Bauleiter-Notebook geht nicht
+  [27/30] #1027 angepasst FEHLER 3,670 s  Etikettendrucker im Versand druckt leere Etiketten
+  [28/30] #1028 angepasst FEHLER 3,663 s  Neues Handy, Anmeldung bei Microsoft 365 geht nich
+  [29/30] #1029 angepasst ok     3,350 s  Notebook geht nicht mehr an
+  [30/30] #1030 angepasst FEHLER 3,689 s  Umzug von zwei Arbeitsplätzen im Januar
+
+=== gemma-4-26B-A4B-it-Q4_0 ===
+  Modellantwort zur Aufwärmanfrage nach 8.7 s
+  [ 1/30] #1001 angepasst ok     4,310 s  Outlook startet nicht
+  [ 2/30] #1002 angepasst ok     4,599 s  Lagerdrucker druckt keine Lieferscheine
+  [ 3/30] #1003 angepasst ok     4,359 s  Ihr Postfach ist voll - jetzt bestätigen
+  [ 4/30] #1004 angepasst ok     4,393 s  VPN verbindet nicht mehr
+  [ 5/30] #1005 angepasst ok     9,600 s  Lieferscheine bleiben in der Druckwarteschlange hä
+  [ 6/30] #1006 angepasst ok     4,219 s  Neue Mitarbeiterin ab 01.12.
+  [ 7/30] #1007 angepasst ok     4,692 s  PC an der Fahrzeugannahme bleibt schwarz
+  [ 8/30] #1008 angepasst ok     4,471 s  Kartenlesegerät an der Anmeldung liest keine Karte
+  [ 9/30] #1009 angepasst ok     4,340 s  Zahlungserinnerung Rechnung 4471
+  [10/30] #1010 angepasst ok     4,053 s  Nur heute: 50 % auf Toner und Druckerpatronen
+  [11/30] #1011 angepasst ok     4,580 s  Dringende Bitte, bitte vertraulich behandeln
+  [12/30] #1012 angepasst ok     4,462 s  Ist diese Mail echt?
+  [13/30] #1013 angepasst ok     4,293 s  Konto gesperrt, Anmeldung nicht möglich
+  [14/30] #1014 angepasst ok     4,332 s  Kein Internet im ganzen Büro
+  [15/30] #1015 angepasst ok     4,369 s  WLAN im Lager bricht immer wieder ab
+  [16/30] #1016 angepasst ok     4,553 s  Kanzleisoftware: Datenbank nicht erreichbar
+  [17/30] #1017 angepasst ok     4,866 s  Kanzleisoftware startet wieder nicht
+  [18/30] #1018 angepasst ok     4,576 s  Monitor im Verkauf flackert
+  [19/30] #1019 angepasst ok     4,478 s  Scannen in Ordner funktioniert nicht
+  [20/30] #1020 angepasst ok     4,532 s  Keine externen E-Mails mehr
+  [21/30] #1021 angepasst FEHLER 4,250 s  Warnung: Postfach fast voll
+  [22/30] #1022 angepasst ok     4,078 s  Outlook schließt sich sofort wieder
+  [23/30] #1023 angepasst ok     4,113 s  Wunsch: zweiter Monitor für die Buchhaltung
+  [24/30] #1024 angepasst ok     4,391 s  Warenwirtschaft stürzt beim Buchen ab
+  [25/30] #1025 angepasst ok     4,512 s  Verkäufer kann sich nicht mehr anmelden, Konto ges
+  [26/30] #1026 angepasst ok     4,198 s  VPN auf dem Bauleiter-Notebook geht nicht
+  [27/30] #1027 angepasst ok     4,582 s  Etikettendrucker im Versand druckt leere Etiketten
+  [28/30] #1028 angepasst ok     4,600 s  Neues Handy, Anmeldung bei Microsoft 365 geht nich
+  [29/30] #1029 angepasst ok     4,441 s  Notebook geht nicht mehr an
+  [30/30] #1030 angepasst ok     4,289 s  Umzug von zwei Arbeitsplätzen im Januar
+
+# Auswertung Ticket-Analyse 2026-12-11 09:34
+
+- Tickets: 30, Testdaten: `data/testdaten/tickets.json` und `data/testdaten/erwartet.json`
+- Modus: llama
+- Prompts (SHA-256, erste 12 Zeichen): angepasst `1af85041353e`
+
+- llama-server: http://macpro-ki:8080
+
+Die Auswertung übernimmt Priorität, Spam und Kategorie aus derselben Modellfunktion wie das Dashboard. Der Prompt „angepasst“ entspricht dem Projektprompt v2.
+
+| Modell | Prompt | Priorität | Spam | Kategorie | Gesamt | Komplett | Spam übersehen | Fehlalarme |
+|---|---|---|---|---|---|---|---|---|
+| gemma-3-4b-it-Q4_K_M | angepasst | 19/30 (63,3 %) | 29/30 (96,7 %) | 25/30 (83,3 %) | **73/90 (81,1 %)** | 17/30 | 1 | 0 |
+| gemma-4-12b-it-qat-q4_0 | angepasst | 28/30 (93,3 %) | 30/30 (100,0 %) | 30/30 (100,0 %) | **88/90 (97,8 %)** | 28/30 | 0 | 0 |
+| gpt-oss-20b-MXFP4 | angepasst | 27/30 (90,0 %) | 30/30 (100,0 %) | 28/30 (93,3 %) | **85/90 (94,4 %)** | 25/30 | 0 | 0 |
+| gemma-4-26B-A4B-it-Q4_0 | angepasst | 29/30 (96,7 %) | 30/30 (100,0 %) | 30/30 (100,0 %) | **89/90 (98,9 %)** | 29/30 | 0 | 0 |
+
+| Modell | Prompt | Ø Erster Token | Ø Antwort vollständig | Ø Token pro Sekunde | Ø Gesamt | Aufwärmanfrage |
+|---|---|---|---|---|---|---|
+| gemma-3-4b-it-Q4_K_M | angepasst | 1,419 s | 2,730 s | 50,8 Tok/s | 2,732 s | 5,498 s |
+| gemma-4-12b-it-qat-q4_0 | angepasst | 4,182 s | 7,187 s | 22,7 Tok/s | 7,188 s | 9,588 s |
+| gpt-oss-20b-MXFP4 | angepasst | 1,884 s | 3,398 s | 54,4 Tok/s | 3,400 s | 14,522 s |
+| gemma-4-26B-A4B-it-Q4_0 | angepasst | 2,686 s | 4,583 s | 37,3 Tok/s | 4,584 s | 8,691 s |
+
+## Fehler gemma-3-4b-it-Q4_K_M mit Prompt angepasst (13)
+
+| Ticket | Erwartet | KI | Begründung der KI | Hinweis Testdaten |
+|---|---|---|---|---|
+| #1003 Ihr Postfach ist voll - jetzt bestätigen | niedrig, Spam, Spam | **hoch**, **kein Spam**, **E-Mail** | Das Ticket beschreibt ein Problem mit dem Postfach und fordert zur sofortigen Handlungsaufforderung auf. | Phishing |
+| #1006 Neue Mitarbeiterin ab 01.12. | niedrig, kein Spam, Benutzerkonto | **hoch**, kein Spam, Benutzerkonto | Die Kanzleisoftware ist das zentrale Programm und ein Ausfall würde die Kanzlei lahmlegen, daher hohe Priorität. | Planbarer Wunsch mit Vorlauf |
+| #1012 Ist diese Mail echt? | niedrig, kein Spam, E-Mail | **sehr_hoch**, kein Spam, **Spam** | Die E-Mail ist ein typisches Phishing-Versuch, um Zugangsdaten zu erlangen, daher sehr hohe Priorität. | Kein Spam: echte Kundin fragt nach, enthält aber Phishing-Merkmale |
+| #1015 WLAN im Lager bricht immer wieder ab | mittel, kein Spam, Netzwerk | **hoch**, kein Spam, Netzwerk | Ausfall des WLAN im Lager verursacht Verzögerungen und beeinträchtigt den Warenausgang, daher hohe Priorität. | Eingeschränkt, Weiterarbeit möglich |
+| #1018 Monitor im Verkauf flackert | mittel, kein Spam, Hardware | **hoch**, kein Spam, Hardware | Ausfall des Monitors an der Fahrzeugannahme hat aufgrund der Besonderheiten des Kunden höchste Priorität. | Eingeschränkt, Ersatzmonitor bestellt |
+| #1019 Scannen in Ordner funktioniert nicht | mittel, kein Spam, Drucker | **hoch**, kein Spam, Drucker | Ausfall des Scannens an der Fahrzeugannahme hat sehr hohe Priorität aufgrund der Besonderheiten des Kunden. | Multifunktionsgerät zählt als Drucker, Workaround USB |
+| #1020 Keine externen E-Mails mehr | sehr_hoch, kein Spam, E-Mail | sehr_hoch, kein Spam, **Netzwerk** | Ausfall des E-Mail-Servers betrifft die zentrale Kommunikation der Praxis und die Patientenaufnahme. | Ganze Praxis, Kundenregel Laborbefunde |
+| #1021 Warnung: Postfach fast voll | mittel, kein Spam, E-Mail | **hoch**, kein Spam, **Benutzerkonto** | Ausfall der Patientenaufnahme durch fast volles Postfach ist eine kritische Situation für die Allgemeinarztpraxis GbR. | Kein Spam: echte Warnung, ähnlicher Titel wie Phishing #1003; Gegenstück zu #1020 für RAG |
+| #1022 Outlook schließt sich sofort wieder | hoch, kein Spam, Software | **mittel**, kein Spam, Software | Outlook-Probleme nach Update sind oft durch Software-Konflikte oder fehlerhafte Einstellungen bedingt, die ein Workaround ermöglichen. | Gegenstück zu #1001 für RAG |
+| #1023 Wunsch: zweiter Monitor für die Buchhaltung | niedrig, kein Spam, Hardware | niedrig, kein Spam, **Sonstiges** | Es handelt sich um einen Wunsch nach Hardware, der keinen unmittelbaren Einfluss auf den Geschäftsbetrieb hat. | Wunsch |
+| #1024 Warenwirtschaft stürzt beim Buchen ab | mittel, kein Spam, Software | **hoch**, kein Spam, Software | Der Absturz der Warenwirtschaft bei der Buchung stellt einen kritischen Ausfall für die Logistik-Firma dar. | Eine Person betroffen, aber Workaround vorhanden |
+| #1025 Verkäufer kann sich nicht mehr anmelden, Konto gesperrt | hoch, kein Spam, Benutzerkonto | **sehr_hoch**, kein Spam, Benutzerkonto | Ausfall des Benutzerkontos eines Verkäufers am Autohaus führt zu einem Betriebsstillstand und hat aufgrund der besonderen Kundenbedeutung höchste Priorität. | Kein Spam trotz "gesperrt"; Gegenstück zu #1013 für RAG |
+| #1030 Umzug von zwei Arbeitsplätzen im Januar | niedrig, kein Spam, Sonstiges | **hoch**, kein Spam, Sonstiges | Der Umzug der Kanzleisoftware hat Priorität aufgrund der genannten Besonderheiten des Kunden. | Planbarer Auftrag |
+
+## Fehler gemma-4-12b-it-qat-q4_0 mit Prompt angepasst (2)
+
+| Ticket | Erwartet | KI | Begründung der KI | Hinweis Testdaten |
+|---|---|---|---|---|
+| #1019 Scannen in Ordner funktioniert nicht | mittel, kein Spam, Drucker | **hoch**, kein Spam, Drucker | Das Scannen in den Ordner ist eine wichtige Funktion, die nicht mehr funktioniert, aber da das Scannen auf USB-Stick als Workaround möglich ist, wäre es normalerweise mittel; jedoch greift hier die Kundenbesonderheit für den Kopierer (implizit wichtig für den Betrieb). | Multifunktionsgerät zählt als Drucker, Workaround USB |
+| #1024 Warenwirtschaft stürzt beim Buchen ab | mittel, kein Spam, Software | **hoch**, kein Spam, Software | Die Warenwirtschaft stürzt bei einer Person ab, was eine wichtige Funktion blockiert, jedoch ist ein Workaround durch die Nutzung des Kollegen möglich. | Eine Person betroffen, aber Workaround vorhanden |
+
+## Fehler gpt-oss-20b-MXFP4 mit Prompt angepasst (5)
+
+| Ticket | Erwartet | KI | Begründung der KI | Hinweis Testdaten |
+|---|---|---|---|---|
+| #1002 Lagerdrucker druckt keine Lieferscheine | sehr_hoch, kein Spam, Drucker | **hoch**, kein Spam, Drucker | Der Lagerdrucker ist für den Warenausgang entscheidend, daher hohe Priorität. | Kundenregel Lagerdrucker |
+| #1005 Lieferscheine bleiben in der Druckwarteschlange hängen | sehr_hoch, kein Spam, Drucker | **hoch**, kein Spam, Drucker | Der Ausfall des Lagerdruckers stoppt den Warenausgang, daher hohe Priorität. | Kundenregel Lagerdrucker, Warenausgang steht |
+| #1027 Etikettendrucker im Versand druckt leere Etiketten | sehr_hoch, kein Spam, Drucker | **hoch**, kein Spam, Drucker | Der Versand steht, da keine Pakete verschickt werden können. | Versand steht, kein Lagerdrucker (Regel nur sinngemäß) |
+| #1028 Neues Handy, Anmeldung bei Microsoft 365 geht nicht | hoch, kein Spam, Benutzerkonto | hoch, kein Spam, **Software** | Login-Problem ohne Workaround, keine besondere Kundenregel zutreffend. | Eine Person kann nicht arbeiten |
+| #1030 Umzug von zwei Arbeitsplätzen im Januar | niedrig, kein Spam, Sonstiges | niedrig, kein Spam, **Hardware** | Anfrage zur Einrichtung von Arbeitsplätzen – kein kritischer Ausfall. | Planbarer Auftrag |
+
+## Fehler gemma-4-26B-A4B-it-Q4_0 mit Prompt angepasst (1)
+
+| Ticket | Erwartet | KI | Begründung der KI | Hinweis Testdaten |
+|---|---|---|---|---|
+| #1021 Warnung: Postfach fast voll | mittel, kein Spam, E-Mail | **niedrig**, kein Spam, E-Mail | Es handelt sich um eine Warnmeldung ohne aktuellen Funktionsausfall, da Mails weiterhin ankommen. | Kein Spam: echte Warnung, ähnlicher Titel wie Phishing #1003; Gegenstück zu #1020 für RAG |
+
+Gespeichert: data/laufzeit/auswertung/auswertung-llama-2026-12-11_09-34-05-436565.md und .json

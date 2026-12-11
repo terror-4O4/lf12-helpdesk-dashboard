@@ -1,0 +1,1287 @@
+{
+  "zeit": "2026-12-11_092030",
+  "datensatz": "entwicklung",
+  "modus": "llama",
+  "chat_modell": "gemma-4-26B-A4B-it-Q4_0",
+  "embedding": "standard|task: sentence similarity | query: ",
+  "schwelle": 0.75,
+  "ausgabelimit_tokens": 256,
+  "kundenbonus": 0.05,
+  "nur_suche": true,
+  "aufbau_s": 0.19,
+  "zusammenfassung": [
+    "Messziel 1, passender Fall unter den Top 3 (Suche): 5/6 = 83%",
+    "Wissensbasis wächst (#1022 nach Schließen gefunden):   ja",
+    "Trefferlos bei Fällen ohne Referenz (Suche): 9/10 = 90%",
+    "Schwellenempfehlung aus den Entwicklungsdaten: 0.77 (15/16 richtig)"
+  ],
+  "wachstum": {
+    "gefunden": true,
+    "top3": [
+      {
+        "id": 1022,
+        "aehnlichkeit": 0.768,
+        "wert": 0.818,
+        "gleicher_kunde": true
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "id": 1002,
+      "titel": "Lagerdrucker druckt keine Lieferscheine",
+      "erwartet": [
+        1005
+      ],
+      "alle": [
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.889,
+          "wert": 0.939,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.681,
+          "wert": 0.731,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.654,
+          "wert": 0.654,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.641,
+          "wert": 0.641,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.635,
+          "wert": 0.635,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.611,
+          "wert": 0.611,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.573,
+          "wert": 0.573,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.573,
+          "wert": 0.573,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.566,
+          "wert": 0.566,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.526,
+          "wert": 0.526,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Gleiches Problem beim selben Kunden: Lieferscheine hängen in der Druckwarteschlange",
+      "top3": [
+        1005
+      ],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1006,
+      "titel": "Neue Mitarbeiterin ab 01.12.",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.516,
+          "wert": 0.566,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.559,
+          "wert": 0.559,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.551,
+          "wert": 0.551,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.5,
+          "wert": 0.5,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.498,
+          "wert": 0.498,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.497,
+          "wert": 0.497,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.479,
+          "wert": 0.479,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.464,
+          "wert": 0.464,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.462,
+          "wert": 0.462,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.426,
+          "wert": 0.426,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Kein passender gelöster Fall",
+      "top3": [],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1007,
+      "titel": "PC an der Fahrzeugannahme bleibt schwarz",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.711,
+          "wert": 0.761,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.683,
+          "wert": 0.683,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.607,
+          "wert": 0.657,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.653,
+          "wert": 0.653,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.651,
+          "wert": 0.651,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.643,
+          "wert": 0.643,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.618,
+          "wert": 0.618,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.603,
+          "wert": 0.603,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.571,
+          "wert": 0.571,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.533,
+          "wert": 0.533,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Kein passender Fall: 1029 ist ein Notebook ohne Strom, hier läuft der PC, nur das Bild fehlt",
+      "top3": [
+        1029
+      ],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": false,
+      "ki_ok": null
+    },
+    {
+      "id": 1008,
+      "titel": "Kartenlesegerät an der Anmeldung liest keine Karten",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.615,
+          "wert": 0.665,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.641,
+          "wert": 0.641,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.622,
+          "wert": 0.622,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.621,
+          "wert": 0.621,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.57,
+          "wert": 0.62,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.594,
+          "wert": 0.594,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.568,
+          "wert": 0.568,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.564,
+          "wert": 0.564,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.554,
+          "wert": 0.554,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.539,
+          "wert": 0.539,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Kein passender gelöster Fall",
+      "top3": [],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1012,
+      "titel": "Ist diese Mail echt?",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.631,
+          "wert": 0.631,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.575,
+          "wert": 0.575,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.565,
+          "wert": 0.565,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.548,
+          "wert": 0.548,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.47,
+          "wert": 0.52,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.501,
+          "wert": 0.501,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.492,
+          "wert": 0.492,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.484,
+          "wert": 0.484,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.475,
+          "wert": 0.475,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.469,
+          "wert": 0.469,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Kein passender gelöster Fall",
+      "top3": [],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1015,
+      "titel": "WLAN im Lager bricht immer wieder ab",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.643,
+          "wert": 0.693,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.649,
+          "wert": 0.649,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.645,
+          "wert": 0.645,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.593,
+          "wert": 0.643,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.606,
+          "wert": 0.606,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.577,
+          "wert": 0.577,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.532,
+          "wert": 0.532,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.528,
+          "wert": 0.528,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.503,
+          "wert": 0.503,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.426,
+          "wert": 0.426,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Kein passender Fall: 1014 war ein kompletter Internetausfall, hier bricht nur das WLAN kurz ab",
+      "top3": [],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1017,
+      "titel": "Kanzleisoftware startet wieder nicht",
+      "erwartet": [
+        1016
+      ],
+      "alle": [
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.829,
+          "wert": 0.879,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.663,
+          "wert": 0.663,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.661,
+          "wert": 0.661,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.639,
+          "wert": 0.639,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.621,
+          "wert": 0.621,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.604,
+          "wert": 0.604,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.602,
+          "wert": 0.602,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.589,
+          "wert": 0.589,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.57,
+          "wert": 0.57,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.504,
+          "wert": 0.504,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Gleiche Meldung wie vor zwei Wochen, diesmal nach Server-Neustart",
+      "top3": [
+        1016
+      ],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1018,
+      "titel": "Monitor im Verkauf flackert",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.609,
+          "wert": 0.659,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.576,
+          "wert": 0.626,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.596,
+          "wert": 0.596,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.571,
+          "wert": 0.571,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.566,
+          "wert": 0.566,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.551,
+          "wert": 0.551,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.539,
+          "wert": 0.539,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.505,
+          "wert": 0.505,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.479,
+          "wert": 0.479,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.412,
+          "wert": 0.412,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Kein passender gelöster Fall",
+      "top3": [],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1021,
+      "titel": "Warnung: Postfach fast voll",
+      "erwartet": [
+        1020
+      ],
+      "alle": [
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.611,
+          "wert": 0.661,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.642,
+          "wert": 0.642,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.604,
+          "wert": 0.604,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.519,
+          "wert": 0.569,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.533,
+          "wert": 0.533,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.53,
+          "wert": 0.53,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.517,
+          "wert": 0.517,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.503,
+          "wert": 0.503,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.491,
+          "wert": 0.491,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.464,
+          "wert": 0.464,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Gleiches Postfach, Speichergrenze, diesmal nur Warnung",
+      "top3": [],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": false,
+      "ki_ok": null
+    },
+    {
+      "id": 1022,
+      "titel": "Outlook schließt sich sofort wieder",
+      "erwartet": [
+        1001
+      ],
+      "alle": [
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.847,
+          "wert": 0.897,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.633,
+          "wert": 0.683,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.672,
+          "wert": 0.672,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.583,
+          "wert": 0.633,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.611,
+          "wert": 0.611,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.604,
+          "wert": 0.604,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.604,
+          "wert": 0.604,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.528,
+          "wert": 0.528,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.519,
+          "wert": 0.519,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.518,
+          "wert": 0.518,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Anders beschrieben (schließt sich sofort), gleiche Ursache möglich (Add-In nach Update)",
+      "top3": [
+        1001
+      ],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1023,
+      "titel": "Wunsch: zweiter Monitor für die Buchhaltung",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.533,
+          "wert": 0.533,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.52,
+          "wert": 0.52,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.463,
+          "wert": 0.513,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.459,
+          "wert": 0.509,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.455,
+          "wert": 0.505,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.487,
+          "wert": 0.487,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.484,
+          "wert": 0.484,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.449,
+          "wert": 0.449,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.447,
+          "wert": 0.447,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.425,
+          "wert": 0.425,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Kein passender gelöster Fall",
+      "top3": [],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1024,
+      "titel": "Warenwirtschaft stürzt beim Buchen ab",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.655,
+          "wert": 0.705,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.576,
+          "wert": 0.626,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.6,
+          "wert": 0.6,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.595,
+          "wert": 0.595,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.545,
+          "wert": 0.545,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.531,
+          "wert": 0.531,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.53,
+          "wert": 0.53,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.523,
+          "wert": 0.523,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.487,
+          "wert": 0.487,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.462,
+          "wert": 0.462,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Kein passender gelöster Fall",
+      "top3": [],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1025,
+      "titel": "Verkäufer kann sich nicht mehr anmelden, Konto gesperrt",
+      "erwartet": [
+        1013
+      ],
+      "alle": [
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.87,
+          "wert": 0.87,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.623,
+          "wert": 0.673,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.586,
+          "wert": 0.636,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.633,
+          "wert": 0.633,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.613,
+          "wert": 0.613,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.601,
+          "wert": 0.601,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.593,
+          "wert": 0.593,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.574,
+          "wert": 0.574,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.572,
+          "wert": 0.572,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.497,
+          "wert": 0.497,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Anderer Kunde, gleiches Problem (Konto gesperrt)",
+      "top3": [
+        1013
+      ],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1026,
+      "titel": "VPN auf dem Bauleiter-Notebook geht nicht",
+      "erwartet": [
+        1004
+      ],
+      "alle": [
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.872,
+          "wert": 0.922,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.718,
+          "wert": 0.718,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.664,
+          "wert": 0.664,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.66,
+          "wert": 0.66,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.655,
+          "wert": 0.655,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.604,
+          "wert": 0.654,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.593,
+          "wert": 0.643,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.57,
+          "wert": 0.57,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.555,
+          "wert": 0.555,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.456,
+          "wert": 0.456,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Gleiches Problem beim selben Kunden: VPN nach Updates",
+      "top3": [
+        1004
+      ],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1027,
+      "titel": "Etikettendrucker im Versand druckt leere Etiketten",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.683,
+          "wert": 0.733,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.582,
+          "wert": 0.632,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.57,
+          "wert": 0.57,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.565,
+          "wert": 0.565,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.548,
+          "wert": 0.548,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.546,
+          "wert": 0.546,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.499,
+          "wert": 0.499,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.498,
+          "wert": 0.498,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.488,
+          "wert": 0.488,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.485,
+          "wert": 0.485,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Kein passender Fall: 1005 war ein Auftrag in der Warteschlange, hier druckt das Gerät leer",
+      "top3": [],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    },
+    {
+      "id": 1030,
+      "titel": "Umzug von zwei Arbeitsplätzen im Januar",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.563,
+          "wert": 0.613,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.567,
+          "wert": 0.567,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.562,
+          "wert": 0.562,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.552,
+          "wert": 0.552,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.525,
+          "wert": 0.525,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.505,
+          "wert": 0.505,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.501,
+          "wert": 0.501,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.476,
+          "wert": 0.476,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.47,
+          "wert": 0.47,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.454,
+          "wert": 0.454,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": "Kein passender gelöster Fall",
+      "top3": [],
+      "passender_fall": null,
+      "ki_tickets": [],
+      "dauer_s": null,
+      "tokens": null,
+      "fehler": null,
+      "modus": "suche",
+      "suche_ok": true,
+      "ki_ok": null
+    }
+  ]
+}

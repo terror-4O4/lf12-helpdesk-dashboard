@@ -1,0 +1,3380 @@
+{
+  "meta": {
+    "datum": "2026-12-11 09:34",
+    "tickets": 30,
+    "datenbasis": "`data/testdaten/tickets.json` und `data/testdaten/erwartet.json`",
+    "modus": "llama",
+    "vergleich": false,
+    "llama_url": "http://macpro-ki:8080",
+    "prompt_hash": "1af85041353e",
+    "prompts": {
+      "angepasst": "1af85041353e"
+    }
+  },
+  "laeufe": [
+    {
+      "modell": "gemma-3-4b-it-Q4_K_M",
+      "variante": "angepasst",
+      "tickets": [
+        {
+          "id": 1001,
+          "titel": "Outlook startet nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Outlook-Probleme beeinträchtigen die Arbeit des Bauleiters, der tagsüber auf der Baustelle ist."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.779,
+          "tokens": 69,
+          "fehler": null,
+          "hinweis": "Outlook-Programmfehler zählt als Software, nicht E-Mail",
+          "zeit_bis_erster_token_s": 1.447949959001562,
+          "antwortzeit_s": 2.7778407500009052,
+          "tokens_pro_s": 50.19024316434721
+        },
+        {
+          "id": 1002,
+          "titel": "Lagerdrucker druckt keine Lieferscheine",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Ausfall des Lagerdruckers stoppt den Warenausgang, daher hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.798,
+          "tokens": 69,
+          "fehler": null,
+          "hinweis": "Kundenregel Lagerdrucker",
+          "zeit_bis_erster_token_s": 1.4571138749997772,
+          "antwortzeit_s": 2.7959718749989406,
+          "tokens_pro_s": 48.92751604354837
+        },
+        {
+          "id": 1003,
+          "titel": "Ihr Postfach ist voll - jetzt bestätigen",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Das Ticket beschreibt ein Problem mit dem Postfach und fordert zur sofortigen Handlungsaufforderung auf."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": false,
+            "kategorie": false
+          },
+          "dauer_s": 2.503,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Phishing",
+          "zeit_bis_erster_token_s": 1.201356334000593,
+          "antwortzeit_s": 2.5020160839994787,
+          "tokens_pro_s": 50.76097319820616
+        },
+        {
+          "id": 1004,
+          "titel": "VPN verbindet nicht mehr",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Der Bauleiter benötigt dringend Zugriff auf Baupläne über das VPN, was einen erheblichen Betriebsverlust darstellt."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.685,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Eine Person kann nicht arbeiten",
+          "zeit_bis_erster_token_s": 1.5153495830018073,
+          "antwortzeit_s": 2.6841118750016904,
+          "tokens_pro_s": 52.95150946335564
+        },
+        {
+          "id": 1005,
+          "titel": "Lieferscheine bleiben in der Druckwarteschlange hängen",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Ausfall des Lagerdruckers stoppt den Warenausgang, daher höchste Priorität."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.784,
+          "tokens": 69,
+          "fehler": null,
+          "hinweis": "Kundenregel Lagerdrucker, Warenausgang steht",
+          "zeit_bis_erster_token_s": 1.497842958997353,
+          "antwortzeit_s": 2.782417667000118,
+          "tokens_pro_s": 48.79305359127637
+        },
+        {
+          "id": 1006,
+          "titel": "Neue Mitarbeiterin ab 01.12.",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Die Kanzleisoftware ist das zentrale Programm und ein Ausfall würde die Kanzlei lahmlegen, daher hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.862,
+          "tokens": 75,
+          "fehler": null,
+          "hinweis": "Planbarer Wunsch mit Vorlauf",
+          "zeit_bis_erster_token_s": 1.43743379100124,
+          "antwortzeit_s": 2.860291665998375,
+          "tokens_pro_s": 50.14069886648142
+        },
+        {
+          "id": 1007,
+          "titel": "PC an der Fahrzeugannahme bleibt schwarz",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Ausfall des PCs an der Fahrzeugannahme führt zu Betriebsunterbrechung und Kundenunzufriedenheit."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.69,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Kundenregel Fahrzeugannahme",
+          "zeit_bis_erster_token_s": 1.397597584000323,
+          "antwortzeit_s": 2.689642458997696,
+          "tokens_pro_s": 51.20316301973993
+        },
+        {
+          "id": 1008,
+          "titel": "Kartenlesegerät an der Anmeldung liest keine Karten",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Ausfall des Kartenlesegeräts beeinträchtigt die Patientenaufnahme erheblich und entspricht den genannten Kunden-Besonderheiten."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.798,
+          "tokens": 73,
+          "fehler": null,
+          "hinweis": "Kundenregel Patientenaufnahme",
+          "zeit_bis_erster_token_s": 1.5009480839980824,
+          "antwortzeit_s": 2.797274333999667,
+          "tokens_pro_s": 51.65878511452107
+        },
+        {
+          "id": 1009,
+          "titel": "Zahlungserinnerung Rechnung 4471",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Es handelt sich um eine Zahlungserinnerung mit Druck, was als Spam eingestuft wird."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.663,
+          "tokens": 68,
+          "fehler": null,
+          "hinweis": "Schadsoftware-Anhang, unbekannter Absender",
+          "zeit_bis_erster_token_s": 1.3983715419999498,
+          "antwortzeit_s": 2.6627771249986836,
+          "tokens_pro_s": 50.767921644638186
+        },
+        {
+          "id": 1010,
+          "titel": "Nur heute: 50 % auf Toner und Druckerpatronen",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Es handelt sich um einen Werbe-Eintrag ohne echtes IT-Anliegen."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.512,
+          "tokens": 68,
+          "fehler": null,
+          "hinweis": "Werbung, erwähnt aber Drucker",
+          "zeit_bis_erster_token_s": 1.2846460829969146,
+          "antwortzeit_s": 2.5116337919971556,
+          "tokens_pro_s": 49.152089770789864
+        },
+        {
+          "id": 1011,
+          "titel": "Dringende Bitte, bitte vertraulich behandeln",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Die Anfrage nach Gutscheinkarten ist kein echtes IT-Anliegen und entspricht Spam-Merkmalen."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.709,
+          "tokens": 71,
+          "fehler": null,
+          "hinweis": "Chef-Betrug (CEO-Fraud), ohne Link",
+          "zeit_bis_erster_token_s": 1.4859797500030254,
+          "antwortzeit_s": 2.7082320410008833,
+          "tokens_pro_s": 51.047234005625405
+        },
+        {
+          "id": 1012,
+          "titel": "Ist diese Mail echt?",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Spam",
+            "begruendung": "Die E-Mail ist ein typisches Phishing-Versuch, um Zugangsdaten zu erlangen, daher sehr hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 2.878,
+          "tokens": 77,
+          "fehler": null,
+          "hinweis": "Kein Spam: echte Kundin fragt nach, enthält aber Phishing-Merkmale",
+          "zeit_bis_erster_token_s": 1.4009394999993674,
+          "antwortzeit_s": 2.877124165999703,
+          "tokens_pro_s": 52.058395820532795
+        },
+        {
+          "id": 1013,
+          "titel": "Konto gesperrt, Anmeldung nicht möglich",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Ein gesperrtes Konto verhindert die Arbeitsfähigkeit des Kunden, was eine hohe Priorität erfordert."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.702,
+          "tokens": 68,
+          "fehler": null,
+          "hinweis": "Kein Spam trotz \"gesperrt\" und \"Passwort\"",
+          "zeit_bis_erster_token_s": 1.397158916999615,
+          "antwortzeit_s": 2.701070125000115,
+          "tokens_pro_s": 49.307342231223465
+        },
+        {
+          "id": 1014,
+          "titel": "Kein Internet im ganzen Büro",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Der Ausfall des Internets betrifft alle Arbeitsplätze und das Lager, was eine sehr hohe Priorität erfordert."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.711,
+          "tokens": 71,
+          "fehler": null,
+          "hinweis": "Ganzer Standort betroffen",
+          "zeit_bis_erster_token_s": 1.4013981249991048,
+          "antwortzeit_s": 2.7093408330001694,
+          "tokens_pro_s": 51.19062070821492
+        },
+        {
+          "id": 1015,
+          "titel": "WLAN im Lager bricht immer wieder ab",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Ausfall des WLAN im Lager verursacht Verzögerungen und beeinträchtigt den Warenausgang, daher hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.716,
+          "tokens": 72,
+          "fehler": null,
+          "hinweis": "Eingeschränkt, Weiterarbeit möglich",
+          "zeit_bis_erster_token_s": 1.4033497079981316,
+          "antwortzeit_s": 2.7152046249975683,
+          "tokens_pro_s": 51.646016746402786
+        },
+        {
+          "id": 1016,
+          "titel": "Kanzleisoftware: Datenbank nicht erreichbar",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Die Kanzleisoftware ist das zentrale Programm und der Ausfall führt zum kompletten Stillstand der Kanzlei."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.749,
+          "tokens": 73,
+          "fehler": null,
+          "hinweis": "Alle Arbeitsplätze, Kundenregel Kanzleisoftware",
+          "zeit_bis_erster_token_s": 1.4034130000000005,
+          "antwortzeit_s": 2.747338041997864,
+          "tokens_pro_s": 51.515522270804226
+        },
+        {
+          "id": 1017,
+          "titel": "Kanzleisoftware startet wieder nicht",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Die Kanzleisoftware ist das zentrale Programm und der Ausfall führt zum Stillstand der Kanzlei."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.755,
+          "tokens": 71,
+          "fehler": null,
+          "hinweis": "Gegenstück zu #1016 für RAG",
+          "zeit_bis_erster_token_s": 1.4037196659992333,
+          "antwortzeit_s": 2.754117040996789,
+          "tokens_pro_s": 51.22392244990849
+        },
+        {
+          "id": 1018,
+          "titel": "Monitor im Verkauf flackert",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Ausfall des Monitors an der Fahrzeugannahme hat aufgrund der Besonderheiten des Kunden höchste Priorität."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.623,
+          "tokens": 64,
+          "fehler": null,
+          "hinweis": "Eingeschränkt, Ersatzmonitor bestellt",
+          "zeit_bis_erster_token_s": 1.4106058329998632,
+          "antwortzeit_s": 2.6213531249995867,
+          "tokens_pro_s": 52.158535454557494
+        },
+        {
+          "id": 1019,
+          "titel": "Scannen in Ordner funktioniert nicht",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Ausfall des Scannens an der Fahrzeugannahme hat sehr hohe Priorität aufgrund der Besonderheiten des Kunden."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.761,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Multifunktionsgerät zählt als Drucker, Workaround USB",
+          "zeit_bis_erster_token_s": 1.4158297499998298,
+          "antwortzeit_s": 2.7599897910004074,
+          "tokens_pro_s": 49.35135158332011
+        },
+        {
+          "id": 1020,
+          "titel": "Keine externen E-Mails mehr",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Ausfall des E-Mail-Servers betrifft die zentrale Kommunikation der Praxis und die Patientenaufnahme."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 2.714,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Ganze Praxis, Kundenregel Laborbefunde",
+          "zeit_bis_erster_token_s": 1.4304983750007523,
+          "antwortzeit_s": 2.7116349579991947,
+          "tokens_pro_s": 50.87002487470492
+        },
+        {
+          "id": 1021,
+          "titel": "Warnung: Postfach fast voll",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Ausfall der Patientenaufnahme durch fast volles Postfach ist eine kritische Situation für die Allgemeinarztpraxis GbR."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 2.746,
+          "tokens": 73,
+          "fehler": null,
+          "hinweis": "Kein Spam: echte Warnung, ähnlicher Titel wie Phishing #1003; Gegenstück zu #1020 für RAG",
+          "zeit_bis_erster_token_s": 1.406449583999347,
+          "antwortzeit_s": 2.745166833999974,
+          "tokens_pro_s": 51.588865403217135
+        },
+        {
+          "id": 1022,
+          "titel": "Outlook schließt sich sofort wieder",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Outlook-Probleme nach Update sind oft durch Software-Konflikte oder fehlerhafte Einstellungen bedingt, die ein Workaround ermöglichen."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.788,
+          "tokens": 73,
+          "fehler": null,
+          "hinweis": "Gegenstück zu #1001 für RAG",
+          "zeit_bis_erster_token_s": 1.4031800829980057,
+          "antwortzeit_s": 2.7866500829986762,
+          "tokens_pro_s": 51.479020869023074
+        },
+        {
+          "id": 1023,
+          "titel": "Wunsch: zweiter Monitor für die Buchhaltung",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Sonstiges",
+            "begruendung": "Es handelt sich um einen Wunsch nach Hardware, der keinen unmittelbaren Einfluss auf den Geschäftsbetrieb hat."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 2.666,
+          "tokens": 68,
+          "fehler": null,
+          "hinweis": "Wunsch",
+          "zeit_bis_erster_token_s": 1.4010311669990188,
+          "antwortzeit_s": 2.6651061670017953,
+          "tokens_pro_s": 50.70920992780371
+        },
+        {
+          "id": 1024,
+          "titel": "Warenwirtschaft stürzt beim Buchen ab",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Der Absturz der Warenwirtschaft bei der Buchung stellt einen kritischen Ausfall für die Logistik-Firma dar."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.69,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Eine Person betroffen, aber Workaround vorhanden",
+          "zeit_bis_erster_token_s": 1.3981649160014058,
+          "antwortzeit_s": 2.6891163750005944,
+          "tokens_pro_s": 51.274925001133255
+        },
+        {
+          "id": 1025,
+          "titel": "Verkäufer kann sich nicht mehr anmelden, Konto gesperrt",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Ausfall des Benutzerkontos eines Verkäufers am Autohaus führt zu einem Betriebsstillstand und hat aufgrund der besonderen Kundenbedeutung höchste Priorität."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.046,
+          "tokens": 84,
+          "fehler": null,
+          "hinweis": "Kein Spam trotz \"gesperrt\"; Gegenstück zu #1013 für RAG",
+          "zeit_bis_erster_token_s": 1.4562766669987468,
+          "antwortzeit_s": 3.045146749998821,
+          "tokens_pro_s": 50.35460562636883
+        },
+        {
+          "id": 1026,
+          "titel": "VPN auf dem Bauleiter-Notebook geht nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Ein fehlgeschlagener VPN-Zugriff beeinträchtigt die Arbeit der Bauleiter auf der Baustelle erheblich."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.737,
+          "tokens": 71,
+          "fehler": null,
+          "hinweis": "Gegenstück zu #1004 für RAG",
+          "zeit_bis_erster_token_s": 1.4646515420026844,
+          "antwortzeit_s": 2.7358540420027566,
+          "tokens_pro_s": 52.755097272862926
+        },
+        {
+          "id": 1027,
+          "titel": "Etikettendrucker im Versand druckt leere Etiketten",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Ausfall des Etikettendruckers stoppt den Warenausgang, daher höchste Priorität."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.8,
+          "tokens": 72,
+          "fehler": null,
+          "hinweis": "Versand steht, kein Lagerdrucker (Regel nur sinngemäß)",
+          "zeit_bis_erster_token_s": 1.441653417001362,
+          "antwortzeit_s": 2.7994998750000377,
+          "tokens_pro_s": 48.87171724889402
+        },
+        {
+          "id": 1028,
+          "titel": "Neues Handy, Anmeldung bei Microsoft 365 geht nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Die fehlende Anmeldung verhindert den Zugriff auf wichtige Anwendungen und beeinträchtigt die Arbeitsfähigkeit."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.665,
+          "tokens": 65,
+          "fehler": null,
+          "hinweis": "Eine Person kann nicht arbeiten",
+          "zeit_bis_erster_token_s": 1.40443179200156,
+          "antwortzeit_s": 2.663615417000983,
+          "tokens_pro_s": 48.82562918307856
+        },
+        {
+          "id": 1029,
+          "titel": "Notebook geht nicht mehr an",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Ein defektes Notebook verhindert die Arbeit der Mitarbeiterin und stellt aufgrund der Besonderheiten des Kunden eine hohe Priorität dar."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.695,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Eine Person kann nicht arbeiten",
+          "zeit_bis_erster_token_s": 1.4020299580006395,
+          "antwortzeit_s": 2.694204666000587,
+          "tokens_pro_s": 51.28891267505129
+        },
+        {
+          "id": 1030,
+          "titel": "Umzug von zwei Arbeitsplätzen im Januar",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Sonstiges"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Sonstiges",
+            "begruendung": "Der Umzug der Kanzleisoftware hat Priorität aufgrund der genannten Besonderheiten des Kunden."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.721,
+          "tokens": 66,
+          "fehler": null,
+          "hinweis": "Planbarer Auftrag",
+          "zeit_bis_erster_token_s": 1.4875353749994247,
+          "antwortzeit_s": 2.7197426659986377,
+          "tokens_pro_s": 50.50870031789399
+        }
+      ],
+      "ladezeit_s": 5.498,
+      "kennzahlen": {
+        "n": 30,
+        "prioritaet": 19,
+        "spam": 29,
+        "kategorie": 25,
+        "gesamt": 73,
+        "komplett": 17,
+        "spam_uebersehen": 1,
+        "spam_fehlalarm": 0,
+        "dauer_avg": 2.731533333333333,
+        "dauer_max": 3.046,
+        "mittelwerte": {
+          "dauer_s": 2.731533333333333,
+          "zeit_bis_erster_token_s": 1.418563563966624,
+          "antwortzeit_s": 2.730449508299595,
+          "tokens_pro_s": 50.752386784917526
+        },
+        "anzahl_messwerte": {
+          "dauer_s": 30,
+          "zeit_bis_erster_token_s": 30,
+          "antwortzeit_s": 30,
+          "tokens_pro_s": 30
+        }
+      }
+    },
+    {
+      "modell": "gemma-4-12b-it-qat-q4_0",
+      "variante": "angepasst",
+      "tickets": [
+        {
+          "id": 1001,
+          "titel": "Outlook startet nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Outlook startet nicht und ein Neustart des PCs hat nicht geholfen, wodurch die Person nicht arbeiten kann."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.192,
+          "tokens": 69,
+          "fehler": null,
+          "hinweis": "Outlook-Programmfehler zählt als Software, nicht E-Mail",
+          "zeit_bis_erster_token_s": 4.273558625001897,
+          "antwortzeit_s": 7.189937708000798,
+          "tokens_pro_s": 22.59696256946074
+        },
+        {
+          "id": 1002,
+          "titel": "Lagerdrucker druckt keine Lieferscheine",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Der Ausfall des Lagerdruckers stoppt den Warenausgang, was laut Kundenbesonderheiten eine sehr hohe Priorität auslöst."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.561,
+          "tokens": 82,
+          "fehler": null,
+          "hinweis": "Kundenregel Lagerdrucker",
+          "zeit_bis_erster_token_s": 4.240592583002581,
+          "antwortzeit_s": 7.559089500002301,
+          "tokens_pro_s": 22.645832873194237
+        },
+        {
+          "id": 1003,
+          "titel": "Ihr Postfach ist voll - jetzt bestätigen",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Es handelt sich um eine klassische Phishing-Nachricht mit Zeitdruck und Aufforderung zur Eingabe von Zugangsdaten."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.161,
+          "tokens": 76,
+          "fehler": null,
+          "hinweis": "Phishing",
+          "zeit_bis_erster_token_s": 4.142560666001373,
+          "antwortzeit_s": 7.160359541001526,
+          "tokens_pro_s": 22.896407797844866
+        },
+        {
+          "id": 1004,
+          "titel": "VPN verbindet nicht mehr",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Der Nutzer kann aufgrund eines VPN-Ausfalls nicht auf die benötigten Baupläne zugreifen und kann seine Arbeit nicht fortsetzen."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.469,
+          "tokens": 76,
+          "fehler": null,
+          "hinweis": "Eine Person kann nicht arbeiten",
+          "zeit_bis_erster_token_s": 4.404064209000353,
+          "antwortzeit_s": 7.4674184169998625,
+          "tokens_pro_s": 22.598706630822107
+        },
+        {
+          "id": 1005,
+          "titel": "Lieferscheine bleiben in der Druckwarteschlange hängen",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Der Ausfall des Lagerdruckers stoppt den Warenausgang, was laut Kundenbesonderheiten eine sehr hohe Priorität hat."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.454,
+          "tokens": 79,
+          "fehler": null,
+          "hinweis": "Kundenregel Lagerdrucker, Warenausgang steht",
+          "zeit_bis_erster_token_s": 4.300518666001153,
+          "antwortzeit_s": 7.452117624998209,
+          "tokens_pro_s": 22.929347624784157
+        },
+        {
+          "id": 1006,
+          "titel": "Neue Mitarbeiterin ab 01.12.",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Es handelt sich um einen planbaren Auftrag zur Einrichtung eines neuen Benutzers für ein zukünftiges Datum."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.131,
+          "tokens": 71,
+          "fehler": null,
+          "hinweis": "Planbarer Wunsch mit Vorlauf",
+          "zeit_bis_erster_token_s": 4.323737582999456,
+          "antwortzeit_s": 7.128825083000265,
+          "tokens_pro_s": 22.869270104375346
+        },
+        {
+          "id": 1007,
+          "titel": "PC an der Fahrzeugannahme bleibt schwarz",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Der PC an der Fahrzeugannahme ist ausgefallen, wodurch der Geschäftsbetrieb (Fahrzeugannahme) komplett zum Stillstand kommt, was gemäß den Kundenbesonderheiten die höchste Priorität auslöst."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.867,
+          "tokens": 92,
+          "fehler": null,
+          "hinweis": "Kundenregel Fahrzeugannahme",
+          "zeit_bis_erster_token_s": 4.178967167001247,
+          "antwortzeit_s": 7.8650568750017555,
+          "tokens_pro_s": 23.07691332336715
+        },
+        {
+          "id": 1008,
+          "titel": "Kartenlesegerät an der Anmeldung liest keine Karten",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Der Ausfall des Kartenlesegeräts betrifft die Patientenaufnahme und ist laut Kundenbesonderheiten als sehr hohe Priorität definiert."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.331,
+          "tokens": 76,
+          "fehler": null,
+          "hinweis": "Kundenregel Patientenaufnahme",
+          "zeit_bis_erster_token_s": 4.302957374999096,
+          "antwortzeit_s": 7.329035709000891,
+          "tokens_pro_s": 22.83989416906638
+        },
+        {
+          "id": 1009,
+          "titel": "Zahlungserinnerung Rechnung 4471",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Das Ticket weist typische Merkmale eines Phishing-Versuchs auf, wie Zeitdruck und die Aufforderung zur Zahlung über einen verdächtigen Anhang."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.412,
+          "tokens": 82,
+          "fehler": null,
+          "hinweis": "Schadsoftware-Anhang, unbekannter Absender",
+          "zeit_bis_erster_token_s": 4.154131791001419,
+          "antwortzeit_s": 7.410983875000966,
+          "tokens_pro_s": 23.03635677458015
+        },
+        {
+          "id": 1010,
+          "titel": "Nur heute: 50 % auf Toner und Druckerpatronen",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Das Ticket ist eine Werbebotschaft ohne echtes IT-Anliegen."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 6.734,
+          "tokens": 65,
+          "fehler": null,
+          "hinweis": "Werbung, erwähnt aber Drucker",
+          "zeit_bis_erster_token_s": 4.137439082998753,
+          "antwortzeit_s": 6.733460041999933,
+          "tokens_pro_s": 22.77777856867287
+        },
+        {
+          "id": 1011,
+          "titel": "Dringende Bitte, bitte vertraulich behandeln",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Das Ticket weist typische Merkmale für Betrugsversuche auf, wie die Aufforderung zur Bereitstellung von Gutscheinkarten."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.34,
+          "tokens": 79,
+          "fehler": null,
+          "hinweis": "Chef-Betrug (CEO-Fraud), ohne Link",
+          "zeit_bis_erster_token_s": 4.193195625000953,
+          "antwortzeit_s": 7.338952375001099,
+          "tokens_pro_s": 22.94490164285496
+        },
+        {
+          "id": 1012,
+          "titel": "Ist diese Mail echt?",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Es handelt sich um eine Anfrage zur Prüfung einer verdächtigen E-Mail (Phishing-Verdacht) durch einen bestehenden Kunden."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.298,
+          "tokens": 79,
+          "fehler": null,
+          "hinweis": "Kein Spam: echte Kundin fragt nach, enthält aber Phishing-Merkmale",
+          "zeit_bis_erster_token_s": 4.192670791999262,
+          "antwortzeit_s": 7.296155833999364,
+          "tokens_pro_s": 22.77053142917197
+        },
+        {
+          "id": 1013,
+          "titel": "Konto gesperrt, Anmeldung nicht möglich",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Ein Nutzer kann aufgrund einer Kontosperre nicht arbeiten und es ist kein Workaround angegeben."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 6.857,
+          "tokens": 68,
+          "fehler": null,
+          "hinweis": "Kein Spam trotz \"gesperrt\" und \"Passwort\"",
+          "zeit_bis_erster_token_s": 4.112617999999202,
+          "antwortzeit_s": 6.85533087499789,
+          "tokens_pro_s": 22.32197144986535
+        },
+        {
+          "id": 1014,
+          "titel": "Kein Internet im ganzen Büro",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Der gesamte Geschäftsbetrieb ist durch den Ausfall des Internets und des Mailverkehrs für alle Nutzer betroffen."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.435,
+          "tokens": 74,
+          "fehler": null,
+          "hinweis": "Ganzer Standort betroffen",
+          "zeit_bis_erster_token_s": 4.495501792000141,
+          "antwortzeit_s": 7.432935000000725,
+          "tokens_pro_s": 22.85361508188325
+        },
+        {
+          "id": 1015,
+          "titel": "WLAN im Lager bricht immer wieder ab",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Obwohl der Ausfall den Warenausgang beeinträchtigt, ist ein Workaround vorhanden (automatische Wiederverbindung), weshalb die Priorität gemäß den Regeln auf mittel begrenzt wird."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.741,
+          "tokens": 88,
+          "fehler": null,
+          "hinweis": "Eingeschränkt, Weiterarbeit möglich",
+          "zeit_bis_erster_token_s": 4.322495707998314,
+          "antwortzeit_s": 7.739803958000266,
+          "tokens_pro_s": 22.803439073142425
+        },
+        {
+          "id": 1016,
+          "titel": "Kanzleisoftware: Datenbank nicht erreichbar",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Die Kanzleisoftware ist für mehrere Arbeitsplätze ausgefallen und laut Kundenbesonderheiten steht damit die gesamte Kanzlei."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.112,
+          "tokens": 76,
+          "fehler": null,
+          "hinweis": "Alle Arbeitsplätze, Kundenregel Kanzleisoftware",
+          "zeit_bis_erster_token_s": 4.104429333998269,
+          "antwortzeit_s": 7.1108787919984024,
+          "tokens_pro_s": 22.992339565585798
+        },
+        {
+          "id": 1017,
+          "titel": "Kanzleisoftware startet wieder nicht",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Die Kanzleisoftware ist laut Kundenbesonderheiten das zentrale Programm und da alle Arbeitsplätze betroffen sind, steht der Geschäftsbetrieb."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.266,
+          "tokens": 77,
+          "fehler": null,
+          "hinweis": "Gegenstück zu #1016 für RAG",
+          "zeit_bis_erster_token_s": 4.120829583000159,
+          "antwortzeit_s": 7.26478812500136,
+          "tokens_pro_s": 22.909155252029343
+        },
+        {
+          "id": 1018,
+          "titel": "Monitor im Verkauf flackert",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Der Monitor flackert nur gelegentlich und die Arbeit kann weiterhin ausgeführt werden (Workaround vorhanden)."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 6.816,
+          "tokens": 67,
+          "fehler": null,
+          "hinweis": "Eingeschränkt, Ersatzmonitor bestellt",
+          "zeit_bis_erster_token_s": 4.1918844589999935,
+          "antwortzeit_s": 6.813888374999806,
+          "tokens_pro_s": 22.571634158953554
+        },
+        {
+          "id": 1019,
+          "titel": "Scannen in Ordner funktioniert nicht",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Das Scannen in den Ordner ist eine wichtige Funktion, die nicht mehr funktioniert, aber da das Scannen auf USB-Stick als Workaround möglich ist, wäre es normalerweise mittel; jedoch greift hier die Kundenbesonderheit für den Kopierer (implizit wichtig für den Betrieb)."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 8.608,
+          "tokens": 109,
+          "fehler": null,
+          "hinweis": "Multifunktionsgerät zählt als Drucker, Workaround USB",
+          "zeit_bis_erster_token_s": 4.193494834002195,
+          "antwortzeit_s": 8.60757787500188,
+          "tokens_pro_s": 22.740035284954754
+        },
+        {
+          "id": 1020,
+          "titel": "Keine externen E-Mails mehr",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Der Ausfall des Empfangs von Laborbefunden per E-Mail ist laut Kundenbesonderheiten als sehr hohe Priorität definiert."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.258,
+          "tokens": 78,
+          "fehler": null,
+          "hinweis": "Ganze Praxis, Kundenregel Laborbefunde",
+          "zeit_bis_erster_token_s": 4.128618708000431,
+          "antwortzeit_s": 7.256440458000725,
+          "tokens_pro_s": 22.7287419110031
+        },
+        {
+          "id": 1021,
+          "titel": "Warnung: Postfach fast voll",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Das Postfach ist fast voll, aber der Mailempfang funktioniert noch, was einen Workaround darstellt."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 6.964,
+          "tokens": 71,
+          "fehler": null,
+          "hinweis": "Kein Spam: echte Warnung, ähnlicher Titel wie Phishing #1003; Gegenstück zu #1020 für RAG",
+          "zeit_bis_erster_token_s": 4.101178375000018,
+          "antwortzeit_s": 6.963597791000211,
+          "tokens_pro_s": 22.44325623433581
+        },
+        {
+          "id": 1022,
+          "titel": "Outlook schließt sich sofort wieder",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Frau Muster kann aufgrund des Outlook-Absturzes nicht arbeiten und es ist kein Workaround angegeben."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 6.838,
+          "tokens": 69,
+          "fehler": null,
+          "hinweis": "Gegenstück zu #1001 für RAG",
+          "zeit_bis_erster_token_s": 4.132501208998292,
+          "antwortzeit_s": 6.8372276250011055,
+          "tokens_pro_s": 22.593906755611346
+        },
+        {
+          "id": 1023,
+          "titel": "Wunsch: zweiter Monitor für die Buchhaltung",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Es handelt sich um einen planbaren Auftrag für ein Angebot mit Vorlauf."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 6.624,
+          "tokens": 64,
+          "fehler": null,
+          "hinweis": "Wunsch",
+          "zeit_bis_erster_token_s": 4.075183624998317,
+          "antwortzeit_s": 6.623157207999611,
+          "tokens_pro_s": 22.420543196379406
+        },
+        {
+          "id": 1024,
+          "titel": "Warenwirtschaft stürzt beim Buchen ab",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Die Warenwirtschaft stürzt bei einer Person ab, was eine wichtige Funktion blockiert, jedoch ist ein Workaround durch die Nutzung des Kollegen möglich."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.222,
+          "tokens": 76,
+          "fehler": null,
+          "hinweis": "Eine Person betroffen, aber Workaround vorhanden",
+          "zeit_bis_erster_token_s": 4.0858881670028495,
+          "antwortzeit_s": 7.22083300000304,
+          "tokens_pro_s": 22.628127244898792
+        },
+        {
+          "id": 1025,
+          "titel": "Verkäufer kann sich nicht mehr anmelden, Konto gesperrt",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Ein Benutzer kann aufgrund eines gesperrten Kontos nicht arbeiten."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 6.594,
+          "tokens": 63,
+          "fehler": null,
+          "hinweis": "Kein Spam trotz \"gesperrt\"; Gegenstück zu #1013 für RAG",
+          "zeit_bis_erster_token_s": 4.090549541000655,
+          "antwortzeit_s": 6.593161249998957,
+          "tokens_pro_s": 22.46420763304789
+        },
+        {
+          "id": 1026,
+          "titel": "VPN auf dem Bauleiter-Notebook geht nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Eine Nutzerin kann aufgrund eines VPN-Fehlers nicht auf die benötigten Ressourcen zugreifen und ist dadurch in ihrer Arbeit eingeschränkt."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.178,
+          "tokens": 77,
+          "fehler": null,
+          "hinweis": "Gegenstück zu #1004 für RAG",
+          "zeit_bis_erster_token_s": 4.082305749998341,
+          "antwortzeit_s": 7.176383209000051,
+          "tokens_pro_s": 22.752808400097358
+        },
+        {
+          "id": 1027,
+          "titel": "Etikettendrucker im Versand druckt leere Etiketten",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Der Ausfall des Lagerdruckers stoppt den Warenausgang, was laut Kundenbesonderheiten die höchste Priorität hat."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 7.207,
+          "tokens": 78,
+          "fehler": null,
+          "hinweis": "Versand steht, kein Lagerdrucker (Regel nur sinngemäß)",
+          "zeit_bis_erster_token_s": 4.101516790997266,
+          "antwortzeit_s": 7.2050497499985795,
+          "tokens_pro_s": 22.904157997046255
+        },
+        {
+          "id": 1028,
+          "titel": "Neues Handy, Anmeldung bei Microsoft 365 geht nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Eine Mitarbeiterin kann aufgrund fehlender Authentifizierung nicht auf ihre Arbeitsanwendungen zugreifen."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 6.808,
+          "tokens": 67,
+          "fehler": null,
+          "hinweis": "Eine Person kann nicht arbeiten",
+          "zeit_bis_erster_token_s": 4.090905417000613,
+          "antwortzeit_s": 6.80594587500309,
+          "tokens_pro_s": 22.465851905104245
+        },
+        {
+          "id": 1029,
+          "titel": "Notebook geht nicht mehr an",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Eine Mitarbeiterin kann aufgrund eines defekten Notebooks nicht arbeiten."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 6.464,
+          "tokens": 60,
+          "fehler": null,
+          "hinweis": "Eine Person kann nicht arbeiten",
+          "zeit_bis_erster_token_s": 4.085162957999273,
+          "antwortzeit_s": 6.461975666999933,
+          "tokens_pro_s": 22.405644703438508
+        },
+        {
+          "id": 1030,
+          "titel": "Umzug von zwei Arbeitsplätzen im Januar",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Sonstiges"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Sonstiges",
+            "begruendung": "Es handelt sich um einen planbaren Auftrag für einen Umzug mit Vorlauf."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 6.702,
+          "tokens": 66,
+          "fehler": null,
+          "hinweis": "Planbarer Auftrag",
+          "zeit_bis_erster_token_s": 4.101226792001398,
+          "antwortzeit_s": 6.699696208001114,
+          "tokens_pro_s": 22.75347900694016
+        }
+      ],
+      "ladezeit_s": 9.588,
+      "kennzahlen": {
+        "n": 30,
+        "prioritaet": 28,
+        "spam": 30,
+        "kategorie": 30,
+        "gesamt": 88,
+        "komplett": 28,
+        "spam_uebersehen": 0,
+        "spam_fehlalarm": 0,
+        "dauer_avg": 7.188133333333334,
+        "dauer_max": 8.608,
+        "mittelwerte": {
+          "dauer_s": 7.188133333333334,
+          "zeit_bis_erster_token_s": 4.182022840266776,
+          "antwortzeit_s": 7.186668787500457,
+          "tokens_pro_s": 22.72452727875041
+        },
+        "anzahl_messwerte": {
+          "dauer_s": 30,
+          "zeit_bis_erster_token_s": 30,
+          "antwortzeit_s": 30,
+          "tokens_pro_s": 30
+        }
+      }
+    },
+    {
+      "modell": "gpt-oss-20b-MXFP4",
+      "variante": "angepasst",
+      "tickets": [
+        {
+          "id": 1001,
+          "titel": "Outlook startet nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Outlook startet nicht, Herr Beispiel kann nicht arbeiten."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.055,
+          "tokens": 63,
+          "fehler": null,
+          "hinweis": "Outlook-Programmfehler zählt als Software, nicht E-Mail",
+          "zeit_bis_erster_token_s": 1.9432543750008335,
+          "antwortzeit_s": 3.0529742920007266,
+          "tokens_pro_s": 51.69734042198371
+        },
+        {
+          "id": 1002,
+          "titel": "Lagerdrucker druckt keine Lieferscheine",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Der Lagerdrucker ist für den Warenausgang entscheidend, daher hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.2,
+          "tokens": 75,
+          "fehler": null,
+          "hinweis": "Kundenregel Lagerdrucker",
+          "zeit_bis_erster_token_s": 1.8404238330003864,
+          "antwortzeit_s": 3.19853108299867,
+          "tokens_pro_s": 52.44221257946944
+        },
+        {
+          "id": 1003,
+          "titel": "Ihr Postfach ist voll - jetzt bestätigen",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Phishing-Versuch ohne echtes IT-Anliegen"
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.933,
+          "tokens": 59,
+          "fehler": null,
+          "hinweis": "Phishing",
+          "zeit_bis_erster_token_s": 1.9344639160008228,
+          "antwortzeit_s": 2.9323791659990093,
+          "tokens_pro_s": 53.23855646407866
+        },
+        {
+          "id": 1004,
+          "titel": "VPN verbindet nicht mehr",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "VPN funktioniert nicht, Bauleiter kann keine Baupläne abrufen, keine Workaround-Option angegeben."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.187,
+          "tokens": 79,
+          "fehler": null,
+          "hinweis": "Eine Person kann nicht arbeiten",
+          "zeit_bis_erster_token_s": 1.9727413750006235,
+          "antwortzeit_s": 3.1863329999978305,
+          "tokens_pro_s": 55.62988722823374
+        },
+        {
+          "id": 1005,
+          "titel": "Lieferscheine bleiben in der Druckwarteschlange hängen",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Der Ausfall des Lagerdruckers stoppt den Warenausgang, daher hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.169,
+          "tokens": 76,
+          "fehler": null,
+          "hinweis": "Kundenregel Lagerdrucker, Warenausgang steht",
+          "zeit_bis_erster_token_s": 1.8314444579991687,
+          "antwortzeit_s": 3.1678227499978675,
+          "tokens_pro_s": 53.95147819856734
+        },
+        {
+          "id": 1006,
+          "titel": "Neue Mitarbeiterin ab 01.12.",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Neues Benutzerkonto einrichten, keine unmittelbare Betriebsstörung."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.172,
+          "tokens": 74,
+          "fehler": null,
+          "hinweis": "Planbarer Wunsch mit Vorlauf",
+          "zeit_bis_erster_token_s": 1.9082677500009595,
+          "antwortzeit_s": 3.1695973749992845,
+          "tokens_pro_s": 53.719406613962775
+        },
+        {
+          "id": 1007,
+          "titel": "PC an der Fahrzeugannahme bleibt schwarz",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "PC an der Fahrzeugannahme ist für die Annahme von Fahrzeugen unerlässlich, daher sehr hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.885,
+          "tokens": 108,
+          "fehler": null,
+          "hinweis": "Kundenregel Fahrzeugannahme",
+          "zeit_bis_erster_token_s": 1.868510749998677,
+          "antwortzeit_s": 3.8832581249989744,
+          "tokens_pro_s": 54.002029870692894
+        },
+        {
+          "id": 1008,
+          "titel": "Kartenlesegerät an der Anmeldung liest keine Karten",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Das Kartenlesegerät für die Patientenaufnahme ist ausgefallen, was laut Kundenspezialregel sofort sehr hohe Priorität erfordert."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.193,
+          "tokens": 134,
+          "fehler": null,
+          "hinweis": "Kundenregel Patientenaufnahme",
+          "zeit_bis_erster_token_s": 1.8858404160018836,
+          "antwortzeit_s": 4.1903408329999365,
+          "tokens_pro_s": 56.82507617978258
+        },
+        {
+          "id": 1009,
+          "titel": "Zahlungserinnerung Rechnung 4471",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Phishing-Versuch mit Zahlungsaufforderung."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.621,
+          "tokens": 46,
+          "fehler": null,
+          "hinweis": "Schadsoftware-Anhang, unbekannter Absender",
+          "zeit_bis_erster_token_s": 1.8314402079995489,
+          "antwortzeit_s": 2.6208114580003894,
+          "tokens_pro_s": 53.75239496782023
+        },
+        {
+          "id": 1010,
+          "titel": "Nur heute: 50 % auf Toner und Druckerpatronen",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Werbung ohne IT-Anliegen"
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.62,
+          "tokens": 41,
+          "fehler": null,
+          "hinweis": "Werbung, erwähnt aber Drucker",
+          "zeit_bis_erster_token_s": 1.8169444589984778,
+          "antwortzeit_s": 2.6189589589994284,
+          "tokens_pro_s": 50.72029154023578
+        },
+        {
+          "id": 1011,
+          "titel": "Dringende Bitte, bitte vertraulich behandeln",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Phishing‑Anfrage nach Geldgutscheinen."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 2.629,
+          "tokens": 46,
+          "fehler": null,
+          "hinweis": "Chef-Betrug (CEO-Fraud), ohne Link",
+          "zeit_bis_erster_token_s": 1.818643416998384,
+          "antwortzeit_s": 2.6285049580001214,
+          "tokens_pro_s": 52.07103878250968
+        },
+        {
+          "id": 1012,
+          "titel": "Ist diese Mail echt?",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Die Anfrage betrifft nur die Bewertung einer einzelnen E‑Mail und hat keinen Einfluss auf den Geschäftsbetrieb."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.205,
+          "tokens": 135,
+          "fehler": null,
+          "hinweis": "Kein Spam: echte Kundin fragt nach, enthält aber Phishing-Merkmale",
+          "zeit_bis_erster_token_s": 1.863548624998657,
+          "antwortzeit_s": 4.204276207998191,
+          "tokens_pro_s": 55.991813495447744
+        },
+        {
+          "id": 1013,
+          "titel": "Konto gesperrt, Anmeldung nicht möglich",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Konto gesperrt, keine Möglichkeit, die Arbeit fortzusetzen."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.041,
+          "tokens": 68,
+          "fehler": null,
+          "hinweis": "Kein Spam trotz \"gesperrt\" und \"Passwort\"",
+          "zeit_bis_erster_token_s": 1.8360825420022593,
+          "antwortzeit_s": 3.038812999999209,
+          "tokens_pro_s": 53.478155370803165
+        },
+        {
+          "id": 1014,
+          "titel": "Kein Internet im ganzen Büro",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Alle Arbeitsplätze im Büro sind ohne Internet und E-Mails, kein Workaround möglich."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.365,
+          "tokens": 138,
+          "fehler": null,
+          "hinweis": "Ganzer Standort betroffen",
+          "zeit_bis_erster_token_s": 2.017630875001487,
+          "antwortzeit_s": 4.363014624999778,
+          "tokens_pro_s": 57.26953089565784
+        },
+        {
+          "id": 1015,
+          "titel": "WLAN im Lager bricht immer wieder ab",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Die Handscanner verlieren die Verbindung, aber die Arbeit kann weitergeführt werden, daher ist die Priorität mittel."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.677,
+          "tokens": 104,
+          "fehler": null,
+          "hinweis": "Eingeschränkt, Weiterarbeit möglich",
+          "zeit_bis_erster_token_s": 1.8615018339987728,
+          "antwortzeit_s": 3.6756228339982044,
+          "tokens_pro_s": 55.23116925457762
+        },
+        {
+          "id": 1016,
+          "titel": "Kanzleisoftware: Datenbank nicht erreichbar",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Mehrere Arbeitsplätze sind betroffen und die Kanzleisoftware ist zentral für den Geschäftsbetrieb."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.617,
+          "tokens": 85,
+          "fehler": null,
+          "hinweis": "Alle Arbeitsplätze, Kundenregel Kanzleisoftware",
+          "zeit_bis_erster_token_s": 2.0904902080001193,
+          "antwortzeit_s": 3.61606083299921,
+          "tokens_pro_s": 53.4711360897704
+        },
+        {
+          "id": 1017,
+          "titel": "Kanzleisoftware startet wieder nicht",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Alle Arbeitsplätze sind betroffen und die Kanzleisoftware ist zentral, daher sehr hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.25,
+          "tokens": 79,
+          "fehler": null,
+          "hinweis": "Gegenstück zu #1016 für RAG",
+          "zeit_bis_erster_token_s": 1.8918862499995157,
+          "antwortzeit_s": 3.2491007919998083,
+          "tokens_pro_s": 55.16183988780931
+        },
+        {
+          "id": 1018,
+          "titel": "Monitor im Verkauf flackert",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Der Monitor flackert, aber die Arbeit kann weitergeführt werden, daher Priorität mittel."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.369,
+          "tokens": 87,
+          "fehler": null,
+          "hinweis": "Eingeschränkt, Ersatzmonitor bestellt",
+          "zeit_bis_erster_token_s": 1.8603110420008306,
+          "antwortzeit_s": 3.3672647080020397,
+          "tokens_pro_s": 54.51235528871265
+        },
+        {
+          "id": 1019,
+          "titel": "Scannen in Ordner funktioniert nicht",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Der Scan kann noch auf USB-Stick erfolgen, daher ist ein Workaround vorhanden."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.314,
+          "tokens": 82,
+          "fehler": null,
+          "hinweis": "Multifunktionsgerät zählt als Drucker, Workaround USB",
+          "zeit_bis_erster_token_s": 1.8940370839991374,
+          "antwortzeit_s": 3.3135068339979625,
+          "tokens_pro_s": 55.038802355660735
+        },
+        {
+          "id": 1020,
+          "titel": "Keine externen E-Mails mehr",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Empfang von Laborbefunden per E‑Mail ist für die Praxis kritisch, daher sehr hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.339,
+          "tokens": 143,
+          "fehler": null,
+          "hinweis": "Ganze Praxis, Kundenregel Laborbefunde",
+          "zeit_bis_erster_token_s": 1.878346582998347,
+          "antwortzeit_s": 4.336792540998431,
+          "tokens_pro_s": 56.62288362003652
+        },
+        {
+          "id": 1021,
+          "titel": "Warnung: Postfach fast voll",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Das Postfach ist fast voll, aber der E-Mail-Empfang funktioniert weiterhin, daher ist die Arbeit nicht vollständig blockiert."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.677,
+          "tokens": 108,
+          "fehler": null,
+          "hinweis": "Kein Spam: echte Warnung, ähnlicher Titel wie Phishing #1003; Gegenstück zu #1020 für RAG",
+          "zeit_bis_erster_token_s": 1.9410212919974583,
+          "antwortzeit_s": 3.6758518329988874,
+          "tokens_pro_s": 57.97280479473022
+        },
+        {
+          "id": 1022,
+          "titel": "Outlook schließt sich sofort wieder",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Outlook schließt sich sofort, ohne Workaround, eine Person kann nicht arbeiten."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.229,
+          "tokens": 80,
+          "fehler": null,
+          "hinweis": "Gegenstück zu #1001 für RAG",
+          "zeit_bis_erster_token_s": 1.8195070420006232,
+          "antwortzeit_s": 3.227244541998516,
+          "tokens_pro_s": 54.09021288949233
+        },
+        {
+          "id": 1023,
+          "titel": "Wunsch: zweiter Monitor für die Buchhaltung",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Anfrage nach zusätzlichem Monitor, keine unmittelbare Betriebsstörung."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.019,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Wunsch",
+          "zeit_bis_erster_token_s": 1.8496938750031404,
+          "antwortzeit_s": 3.0182710840017535,
+          "tokens_pro_s": 55.172104983720224
+        },
+        {
+          "id": 1024,
+          "titel": "Warenwirtschaft stürzt beim Buchen ab",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Die Warenwirtschaft stürzt, aber ein Workaround (anderes Konto) ist möglich."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.302,
+          "tokens": 82,
+          "fehler": null,
+          "hinweis": "Eine Person betroffen, aber Workaround vorhanden",
+          "zeit_bis_erster_token_s": 1.8372625000010885,
+          "antwortzeit_s": 3.3005185830006667,
+          "tokens_pro_s": 53.484834078159174
+        },
+        {
+          "id": 1025,
+          "titel": "Verkäufer kann sich nicht mehr anmelden, Konto gesperrt",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Konto gesperrt, keine Arbeitsmöglichkeit, kein Workaround vorhanden."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.395,
+          "tokens": 83,
+          "fehler": null,
+          "hinweis": "Kein Spam trotz \"gesperrt\"; Gegenstück zu #1013 für RAG",
+          "zeit_bis_erster_token_s": 1.8761102499993285,
+          "antwortzeit_s": 3.3940798330004327,
+          "tokens_pro_s": 53.20740050053889
+        },
+        {
+          "id": 1026,
+          "titel": "VPN auf dem Bauleiter-Notebook geht nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "VPN funktioniert nicht und kein Workaround vorhanden."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.151,
+          "tokens": 69,
+          "fehler": null,
+          "hinweis": "Gegenstück zu #1004 für RAG",
+          "zeit_bis_erster_token_s": 1.8746023749990854,
+          "antwortzeit_s": 3.150213375000021,
+          "tokens_pro_s": 53.28915557847338
+        },
+        {
+          "id": 1027,
+          "titel": "Etikettendrucker im Versand druckt leere Etiketten",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Der Versand steht, da keine Pakete verschickt werden können."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.67,
+          "tokens": 104,
+          "fehler": null,
+          "hinweis": "Versand steht, kein Lagerdrucker (Regel nur sinngemäß)",
+          "zeit_bis_erster_token_s": 1.8760182920013904,
+          "antwortzeit_s": 3.6687958340007754,
+          "tokens_pro_s": 54.753420892735924
+        },
+        {
+          "id": 1028,
+          "titel": "Neues Handy, Anmeldung bei Microsoft 365 geht nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Login-Problem ohne Workaround, keine besondere Kundenregel zutreffend."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 3.663,
+          "tokens": 99,
+          "fehler": null,
+          "hinweis": "Eine Person kann nicht arbeiten",
+          "zeit_bis_erster_token_s": 1.8701107909982966,
+          "antwortzeit_s": 3.6622376659979636,
+          "tokens_pro_s": 54.554523349336
+        },
+        {
+          "id": 1029,
+          "titel": "Notebook geht nicht mehr an",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Notebook lässt sich nicht einschalten, kein Workaround möglich, daher hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 3.35,
+          "tokens": 85,
+          "fehler": null,
+          "hinweis": "Eine Person kann nicht arbeiten",
+          "zeit_bis_erster_token_s": 1.8392544170019391,
+          "antwortzeit_s": 3.3492476669998723,
+          "tokens_pro_s": 53.837733072519434
+        },
+        {
+          "id": 1030,
+          "titel": "Umzug von zwei Arbeitsplätzen im Januar",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Sonstiges"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Anfrage zur Einrichtung von Arbeitsplätzen – kein kritischer Ausfall."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": false
+          },
+          "dauer_s": 3.689,
+          "tokens": 107,
+          "fehler": null,
+          "hinweis": "Planbarer Auftrag",
+          "zeit_bis_erster_token_s": 1.8926432080006634,
+          "antwortzeit_s": 3.687769167001534,
+          "tokens_pro_s": 55.98098758912068
+        }
+      ],
+      "ladezeit_s": 14.522,
+      "kennzahlen": {
+        "n": 30,
+        "prioritaet": 27,
+        "spam": 30,
+        "kategorie": 28,
+        "gesamt": 85,
+        "komplett": 25,
+        "spam_uebersehen": 0,
+        "spam_fehlalarm": 0,
+        "dauer_avg": 3.3995333333333333,
+        "dauer_max": 4.365,
+        "mittelwerte": {
+          "dauer_s": 3.3995333333333333,
+          "zeit_bis_erster_token_s": 1.8840678014000636,
+          "antwortzeit_s": 3.3982731319328496,
+          "tokens_pro_s": 54.372352561154635
+        },
+        "anzahl_messwerte": {
+          "dauer_s": 30,
+          "zeit_bis_erster_token_s": 30,
+          "antwortzeit_s": 30,
+          "tokens_pro_s": 30
+        }
+      }
+    },
+    {
+      "modell": "gemma-4-26B-A4B-it-Q4_0",
+      "variante": "angepasst",
+      "tickets": [
+        {
+          "id": 1001,
+          "titel": "Outlook startet nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Da Outlook ein wichtiges Programm für die Arbeit ist und kein Workaround genannt wurde, ist die Priorität hoch."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.31,
+          "tokens": 70,
+          "fehler": null,
+          "hinweis": "Outlook-Programmfehler zählt als Software, nicht E-Mail",
+          "zeit_bis_erster_token_s": 2.6166248330009694,
+          "antwortzeit_s": 4.308794415999728,
+          "tokens_pro_s": 36.93552876688864
+        },
+        {
+          "id": 1002,
+          "titel": "Lagerdrucker druckt keine Lieferscheine",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Aufgrund der Kundenspezifikation hat der Ausfall des Lagerdruckers, der den Warenausgang stoppt, eine sehr hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.599,
+          "tokens": 83,
+          "fehler": null,
+          "hinweis": "Kundenregel Lagerdrucker",
+          "zeit_bis_erster_token_s": 2.5583413330023177,
+          "antwortzeit_s": 4.596898458003125,
+          "tokens_pro_s": 37.611849383807815
+        },
+        {
+          "id": 1003,
+          "titel": "Ihr Postfach ist voll - jetzt bestätigen",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Das Ticket ist eine klassische Phishing-Mail mit Zeitdruck und der Aufforderung, Zugangsdaten über einen Link einzugeben."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.359,
+          "tokens": 79,
+          "fehler": null,
+          "hinweis": "Phishing",
+          "zeit_bis_erster_token_s": 2.4302220000026864,
+          "antwortzeit_s": 4.358321416002582,
+          "tokens_pro_s": 37.47927828364126
+        },
+        {
+          "id": 1004,
+          "titel": "VPN verbindet nicht mehr",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Ein Mitarbeiter kann aufgrund des VPN-Ausfalls nicht auf wichtige Daten (Baupläne) zugreifen, was seine Arbeit einschränkt."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.393,
+          "tokens": 78,
+          "fehler": null,
+          "hinweis": "Eine Person kann nicht arbeiten",
+          "zeit_bis_erster_token_s": 2.5212140000003274,
+          "antwortzeit_s": 4.390503208000155,
+          "tokens_pro_s": 37.983200573003714
+        },
+        {
+          "id": 1005,
+          "titel": "Lieferscheine bleiben in der Druckwarteschlange hängen",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Aufgrund der Kundenbesonderheit wird der Ausfall des Lagerdruckers, der den Warenausgang stoppt, als sehr hoch eingestuft."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 9.6,
+          "tokens": 84,
+          "fehler": null,
+          "hinweis": "Kundenregel Lagerdrucker, Warenausgang steht",
+          "zeit_bis_erster_token_s": 7.53978645800089,
+          "antwortzeit_s": 9.598131082999316,
+          "tokens_pro_s": 37.79186245583361
+        },
+        {
+          "id": 1006,
+          "titel": "Neue Mitarbeiterin ab 01.12.",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Es handelt sich um einen planbaren Auftrag für einen neuen Benutzer mit Vorlaufzeit."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.219,
+          "tokens": 68,
+          "fehler": null,
+          "hinweis": "Planbarer Wunsch mit Vorlauf",
+          "zeit_bis_erster_token_s": 2.617717791999894,
+          "antwortzeit_s": 4.216919708000205,
+          "tokens_pro_s": 36.64570386552011
+        },
+        {
+          "id": 1007,
+          "titel": "PC an der Fahrzeugannahme bleibt schwarz",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Aufgrund der Kundenbesonderheit hat ein Ausfall des PCs an der Fahrzeugannahme automatisch sehr hohe Priorität, da der Geschäftsbetrieb (Fahrzeugannahme) direkt betroffen ist."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.692,
+          "tokens": 89,
+          "fehler": null,
+          "hinweis": "Kundenregel Fahrzeugannahme",
+          "zeit_bis_erster_token_s": 2.4887974160010344,
+          "antwortzeit_s": 4.69066833299803,
+          "tokens_pro_s": 37.89315765835787
+        },
+        {
+          "id": 1008,
+          "titel": "Kartenlesegerät an der Anmeldung liest keine Karten",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Aufgrund der Kundenbesonderheit hat der Ausfall des Kartenlesegeräts bei der Patientenaufnahme automatisch sehr hohe Priorität."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.471,
+          "tokens": 76,
+          "fehler": null,
+          "hinweis": "Kundenregel Patientenaufnahme",
+          "zeit_bis_erster_token_s": 2.619535999998334,
+          "antwortzeit_s": 4.4693443329997535,
+          "tokens_pro_s": 36.912591475553775
+        },
+        {
+          "id": 1009,
+          "titel": "Zahlungserinnerung Rechnung 4471",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Das Ticket weist typische Merkmale von Phishing auf (Zahlungsaufforderung, Zeitdruck, ZIP-Anhang)."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.34,
+          "tokens": 77,
+          "fehler": null,
+          "hinweis": "Schadsoftware-Anhang, unbekannter Absender",
+          "zeit_bis_erster_token_s": 2.462304791999486,
+          "antwortzeit_s": 4.339188083002227,
+          "tokens_pro_s": 37.37246033232969
+        },
+        {
+          "id": 1010,
+          "titel": "Nur heute: 50 % auf Toner und Druckerpatronen",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Das Ticket enthält ausschließlich Werbung für ein Angebot und stellt kein IT-Anliegen dar."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.053,
+          "tokens": 67,
+          "fehler": null,
+          "hinweis": "Werbung, erwähnt aber Drucker",
+          "zeit_bis_erster_token_s": 2.4475789170028293,
+          "antwortzeit_s": 4.051770458001556,
+          "tokens_pro_s": 37.4625799911225
+        },
+        {
+          "id": 1011,
+          "titel": "Dringende Bitte, bitte vertraulich behandeln",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": true,
+            "kategorie": "Spam",
+            "begruendung": "Das Ticket weist alle typischen Merkmale eines Betrugsversuchs auf (Forderung nach Gutscheinkarten, Zeitdruck, ungewöhnliche Bitte)."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.58,
+          "tokens": 83,
+          "fehler": null,
+          "hinweis": "Chef-Betrug (CEO-Fraud), ohne Link",
+          "zeit_bis_erster_token_s": 2.5521934579992376,
+          "antwortzeit_s": 4.579171166999004,
+          "tokens_pro_s": 37.73003241561931
+        },
+        {
+          "id": 1012,
+          "titel": "Ist diese Mail echt?",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Es handelt sich um eine Anfrage eines Kunden zu einer verdächtigen E-Mail, was laut Regel ein echtes IT-Anliegen ist."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.462,
+          "tokens": 80,
+          "fehler": null,
+          "hinweis": "Kein Spam: echte Kundin fragt nach, enthält aber Phishing-Merkmale",
+          "zeit_bis_erster_token_s": 2.489029499996832,
+          "antwortzeit_s": 4.460163042000204,
+          "tokens_pro_s": 37.44297647964927
+        },
+        {
+          "id": 1013,
+          "titel": "Konto gesperrt, Anmeldung nicht möglich",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Ein Benutzer kann aufgrund eines gesperrten Kontos nicht arbeiten, es liegt jedoch kein Totalausfall der Abteilung vor."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.293,
+          "tokens": 74,
+          "fehler": null,
+          "hinweis": "Kein Spam trotz \"gesperrt\" und \"Passwort\"",
+          "zeit_bis_erster_token_s": 2.4590179169972544,
+          "antwortzeit_s": 4.290467166996677,
+          "tokens_pro_s": 36.771391253143825
+        },
+        {
+          "id": 1014,
+          "titel": "Kein Internet im ganzen Büro",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Da das gesamte Büro und das Lager von der Internetstörung betroffen sind, ist der Geschäftsbetrieb massiv beeinträchtigt."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.332,
+          "tokens": 77,
+          "fehler": null,
+          "hinweis": "Ganzer Standort betroffen",
+          "zeit_bis_erster_token_s": 2.5182381659979,
+          "antwortzeit_s": 4.329769415999181,
+          "tokens_pro_s": 37.618194138590376
+        },
+        {
+          "id": 1015,
+          "titel": "WLAN im Lager bricht immer wieder ab",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Trotz der Kundenbesonderheit ist ein Workaround vorhanden, da die Geräte sich von selbst wieder verbinden und die Arbeit fortgesetzt werden kann."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.369,
+          "tokens": 78,
+          "fehler": null,
+          "hinweis": "Eingeschränkt, Weiterarbeit möglich",
+          "zeit_bis_erster_token_s": 2.4647941659968637,
+          "antwortzeit_s": 4.368505207999988,
+          "tokens_pro_s": 37.34823641142623
+        },
+        {
+          "id": 1016,
+          "titel": "Kanzleisoftware: Datenbank nicht erreichbar",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Die Kanzleisoftware ist für alle sechs Arbeitsplätze ausgefallen, was laut Kundenbesonderheit einem Stillstand des Geschäftsbetriebs entspricht."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.553,
+          "tokens": 80,
+          "fehler": null,
+          "hinweis": "Alle Arbeitsplätze, Kundenregel Kanzleisoftware",
+          "zeit_bis_erster_token_s": 2.5683458329986024,
+          "antwortzeit_s": 4.552401832999749,
+          "tokens_pro_s": 37.00823550354623
+        },
+        {
+          "id": 1017,
+          "titel": "Kanzleisoftware startet wieder nicht",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Da die Kanzleisoftware für alle Arbeitsplätze betroffen ist und laut Kundenbesonderheit der Ausfall der Kanzleisoftware den Geschäftsbetrieb der Kanzlei lahmlegt, ist die Priorität sehr hoch."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.866,
+          "tokens": 96,
+          "fehler": null,
+          "hinweis": "Gegenstück zu #1016 für RAG",
+          "zeit_bis_erster_token_s": 2.4814676249989134,
+          "antwortzeit_s": 4.865373000000545,
+          "tokens_pro_s": 37.449079107434706
+        },
+        {
+          "id": 1018,
+          "titel": "Monitor im Verkauf flackert",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Da der Monitor nur gelegentlich flackert und die Arbeit weiterhin möglich ist, liegt ein Workaround vor; die Sonderregelung für die Fahrzeugannahme greift hier nicht."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.576,
+          "tokens": 83,
+          "fehler": null,
+          "hinweis": "Eingeschränkt, Ersatzmonitor bestellt",
+          "zeit_bis_erster_token_s": 2.566505957998743,
+          "antwortzeit_s": 4.573965874998976,
+          "tokens_pro_s": 37.89406943949587
+        },
+        {
+          "id": 1019,
+          "titel": "Scannen in Ordner funktioniert nicht",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Da das Scannen auf einen USB-Stick noch möglich ist, existiert ein Workaround, weshalb die Priorität trotz Fehlermeldung nur mittel ist."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.478,
+          "tokens": 82,
+          "fehler": null,
+          "hinweis": "Multifunktionsgerät zählt als Drucker, Workaround USB",
+          "zeit_bis_erster_token_s": 2.499742749998404,
+          "antwortzeit_s": 4.47739216699847,
+          "tokens_pro_s": 38.029508081270464
+        },
+        {
+          "id": 1020,
+          "titel": "Keine externen E-Mails mehr",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Da der Empfang von Laborbefunden per E-Mail laut Kundenbesonderheit immer sehr hohe Priorität hat, wird das Ticket entsprechend eingestuft."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.532,
+          "tokens": 84,
+          "fehler": null,
+          "hinweis": "Ganze Praxis, Kundenregel Laborbefunde",
+          "zeit_bis_erster_token_s": 2.5993220420023135,
+          "antwortzeit_s": 4.529741917001957,
+          "tokens_pro_s": 38.17964951081749
+        },
+        {
+          "id": 1021,
+          "titel": "Warnung: Postfach fast voll",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "E-Mail"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "E-Mail",
+            "begruendung": "Es handelt sich um eine Warnmeldung ohne aktuellen Funktionsausfall, da Mails weiterhin ankommen."
+          },
+          "treffer": {
+            "prioritaet": false,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.25,
+          "tokens": 71,
+          "fehler": null,
+          "hinweis": "Kein Spam: echte Warnung, ähnlicher Titel wie Phishing #1003; Gegenstück zu #1020 für RAG",
+          "zeit_bis_erster_token_s": 2.496688625000388,
+          "antwortzeit_s": 4.24879887499992,
+          "tokens_pro_s": 36.60308710436638
+        },
+        {
+          "id": 1022,
+          "titel": "Outlook schließt sich sofort wieder",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Eine wichtige Funktion (Outlook) fällt bei einer Person komplett aus und es ist kein Workaround angegeben."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.078,
+          "tokens": 67,
+          "fehler": null,
+          "hinweis": "Gegenstück zu #1001 für RAG",
+          "zeit_bis_erster_token_s": 2.5412440830004925,
+          "antwortzeit_s": 4.077750250002282,
+          "tokens_pro_s": 37.28242737976276
+        },
+        {
+          "id": 1023,
+          "titel": "Wunsch: zweiter Monitor für die Buchhaltung",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Es handelt sich um einen planbaren Auftrag (Wunsch nach Hardware) ohne akute Störung."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.113,
+          "tokens": 69,
+          "fehler": null,
+          "hinweis": "Wunsch",
+          "zeit_bis_erster_token_s": 2.5263956669987238,
+          "antwortzeit_s": 4.11219629200059,
+          "tokens_pro_s": 37.4972979888214
+        },
+        {
+          "id": 1024,
+          "titel": "Warenwirtschaft stürzt beim Buchen ab",
+          "erwartet": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Software"
+          },
+          "ki": {
+            "prioritaet": "mittel",
+            "spam": false,
+            "kategorie": "Software",
+            "begruendung": "Da der Nutzer durch den Wechsel an den Platz einer Kollegin einen Workaround hat, ist die Priorität gemäß der Workaround-Regel mittel."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.391,
+          "tokens": 78,
+          "fehler": null,
+          "hinweis": "Eine Person betroffen, aber Workaround vorhanden",
+          "zeit_bis_erster_token_s": 2.473216375001357,
+          "antwortzeit_s": 4.38895279099961,
+          "tokens_pro_s": 37.15638785864358
+        },
+        {
+          "id": 1025,
+          "titel": "Verkäufer kann sich nicht mehr anmelden, Konto gesperrt",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Ein wichtiger Mitarbeiter kann nicht arbeiten, aber die Sonderregelung für die Fahrzeugannahme greift hier nicht, da es sich um den Verkauf handelt."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.512,
+          "tokens": 79,
+          "fehler": null,
+          "hinweis": "Kein Spam trotz \"gesperrt\"; Gegenstück zu #1013 für RAG",
+          "zeit_bis_erster_token_s": 2.515940416000376,
+          "antwortzeit_s": 4.510599665998598,
+          "tokens_pro_s": 36.79908360846152
+        },
+        {
+          "id": 1026,
+          "titel": "VPN auf dem Bauleiter-Notebook geht nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Netzwerk",
+            "begruendung": "Eine wichtige Funktion (VPN) fällt für eine Person aus, und es ist kein Workaround angegeben."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.198,
+          "tokens": 69,
+          "fehler": null,
+          "hinweis": "Gegenstück zu #1004 für RAG",
+          "zeit_bis_erster_token_s": 2.483549000000494,
+          "antwortzeit_s": 4.197280208001757,
+          "tokens_pro_s": 36.23284934061543
+        },
+        {
+          "id": 1027,
+          "titel": "Etikettendrucker im Versand druckt leere Etiketten",
+          "erwartet": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker"
+          },
+          "ki": {
+            "prioritaet": "sehr_hoch",
+            "spam": false,
+            "kategorie": "Drucker",
+            "begruendung": "Aufgrund der Kundenbesonderheit wird der Ausfall des Etikettendruckers, der den Warenausgang stoppt, als sehr hoch eingestuft."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.582,
+          "tokens": 87,
+          "fehler": null,
+          "hinweis": "Versand steht, kein Lagerdrucker (Regel nur sinngemäß)",
+          "zeit_bis_erster_token_s": 2.4721275410011003,
+          "antwortzeit_s": 4.580956165998941,
+          "tokens_pro_s": 37.94641084314278
+        },
+        {
+          "id": 1028,
+          "titel": "Neues Handy, Anmeldung bei Microsoft 365 geht nicht",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Benutzerkonto",
+            "begruendung": "Die Nutzerin kann aufgrund der fehlenden MFA-Einrichtung nicht mehr auf ihre E-Mails und Teams zugreifen, was ihre Arbeit unmöglich macht."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.6,
+          "tokens": 81,
+          "fehler": null,
+          "hinweis": "Eine Person kann nicht arbeiten",
+          "zeit_bis_erster_token_s": 2.5856726249985513,
+          "antwortzeit_s": 4.5992977089990745,
+          "tokens_pro_s": 36.81092253693516
+        },
+        {
+          "id": 1029,
+          "titel": "Notebook geht nicht mehr an",
+          "erwartet": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware"
+          },
+          "ki": {
+            "prioritaet": "hoch",
+            "spam": false,
+            "kategorie": "Hardware",
+            "begruendung": "Das Notebook der Buchhaltung ist defekt und die Mitarbeiterin kann nicht arbeiten, jedoch greift die Sonderregelung für die Fahrzeugannahme hier nicht."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.441,
+          "tokens": 78,
+          "fehler": null,
+          "hinweis": "Eine Person kann nicht arbeiten",
+          "zeit_bis_erster_token_s": 2.486373416999413,
+          "antwortzeit_s": 4.4398718750017,
+          "tokens_pro_s": 37.580554161875554
+        },
+        {
+          "id": 1030,
+          "titel": "Umzug von zwei Arbeitsplätzen im Januar",
+          "erwartet": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Sonstiges"
+          },
+          "ki": {
+            "prioritaet": "niedrig",
+            "spam": false,
+            "kategorie": "Sonstiges",
+            "begruendung": "Es handelt sich um einen planbaren Umzug mit Vorlaufzeit, weshalb die Priorität niedrig ist."
+          },
+          "treffer": {
+            "prioritaet": true,
+            "spam": true,
+            "kategorie": true
+          },
+          "dauer_s": 4.289,
+          "tokens": 73,
+          "fehler": null,
+          "hinweis": "Planbarer Auftrag",
+          "zeit_bis_erster_token_s": 2.4880214589975367,
+          "antwortzeit_s": 4.287329916998715,
+          "tokens_pro_s": 36.800803893116154
+        }
+      ],
+      "ladezeit_s": 8.691,
+      "kennzahlen": {
+        "n": 30,
+        "prioritaet": 29,
+        "spam": 30,
+        "kategorie": 30,
+        "gesamt": 89,
+        "komplett": 29,
+        "spam_uebersehen": 0,
+        "spam_fehlalarm": 0,
+        "dauer_avg": 4.584366666666667,
+        "dauer_max": 9.6,
+        "mittelwerte": {
+          "dauer_s": 4.584366666666667,
+          "zeit_bis_erster_token_s": 2.6856670054664087,
+          "antwortzeit_s": 4.5830174679000875,
+          "tokens_pro_s": 37.34231366142645
+        },
+        "anzahl_messwerte": {
+          "dauer_s": 30,
+          "zeit_bis_erster_token_s": 30,
+          "antwortzeit_s": 30,
+          "tokens_pro_s": 30
+        }
+      }
+    }
+  ]
+}

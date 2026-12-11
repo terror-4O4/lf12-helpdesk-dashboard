@@ -99,9 +99,9 @@ python scripts/auswertung_datenschutz.py --modell   # zusätzlich Teil C mit Gem
 
 | Teil | Prüft | Ergebnis |
 |---|---|---|
-| A | Beleidigung und Arten richtig erkannt, nach dem Schwärzen kein Wert mehr im Text, Kontrollfälle ohne Fehlalarm | 12/12 (09.12.2026) |
-| B | Fall eines anderen Kunden: kein Wert durchgerutscht, als Fremdkunde markiert; eigener Kunde unverändert | 3/3 (09.12.2026) |
-| C | Mit Gemma: kein Spam trotz Beleidigung, Begründung wiederholt weder Beleidigung noch Werte | [offen, Messung Marlon] |
+| A | Beleidigung und Arten richtig erkannt, nach dem Schwärzen kein Wert mehr im Text, Kontrollfälle ohne Fehlalarm | 12/12 (09.12.2026, bestätigt 11.12.2026) |
+| B | Fall eines anderen Kunden: kein Wert durchgerutscht, als Fremdkunde markiert; eigener Kunde unverändert | 3/3 (09.12.2026, bestätigt 11.12.2026) |
+| C | Mit Gemma: kein Spam trotz Beleidigung, Begründung wiederholt weder Beleidigung noch Werte | 12/12 (11.12.2026, Gemma 4 26B-A4B, [Messbericht T26](messung-2026-12-11.md)) |
 
 Einordnung: Die Prüffälle für Teil A und B sind Entwicklungsfälle, die Muster wurden daran abgestimmt. Ein fairer Nachweis braucht zusätzlich Mails, die das Team ohne Kenntnis der Muster schreibt (wie beim Gegentest der KI-Bewertung). Automatische Tests: `tests/test_datenschutz.py`.
 

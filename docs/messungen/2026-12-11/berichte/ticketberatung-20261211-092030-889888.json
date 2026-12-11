@@ -1,0 +1,168 @@
+{
+  "beginn": "2026-12-11T09:20:30.889888+01:00",
+  "faelle": [
+    {
+      "id": 9101,
+      "kunde": "logistik",
+      "titel": "Lieferliste steht komplett in einer Spalte",
+      "beschreibung": "Beim Öffnen der CSV-Datei vom Lieferanten stehen Artikelnummer, Menge und Preis zusammen in Spalte A. In der ersten Zeile sehe ich zwischen den Werten jeweils ein Semikolon. Ich möchte die Originaldatei behalten.",
+      "frage": "Was ist der nächste sinnvolle Prüfschritt?",
+      "antwort": "- Prüfen Sie, ob die Datei in einem Texteditor (z. B. Notepad) korrekt getrennt dargestellt wird.\n- Nächster Schritt abhängig vom Ergebnis der Texteditor-Prüfung.\n- Welches Programm nutzen Sie zum Öffnen der CSV-Datei und wie lautet die genaue Fehlermeldung?",
+      "quellen": [
+        "Ticket #1046 · Eingangsmeldung"
+      ],
+      "modus": "modellvorschlag",
+      "dauer_ms": 3895,
+      "modell_rohantworten": [
+        "{\n  \"pruefung\": \"Prüfen Sie, ob die Datei in einem Texteditor (z. B. Notepad) korrekt getrennt dargestellt wird.\",\n  \"auswertung\": \"Nächster Schritt abhängig vom Ergebnis der Texteditor-Prüfung.\",\n  \"rueckfrage\": \"Welches Programm nutzen Sie zum Öffnen der CSV-Datei und wie lautet die genaue Fehlermeldung?\"\n}"
+      ],
+      "ohne_beratungsmodell": "In welchem Programm oder an welchem Gerät tritt das Problem auf? Was siehst du beim betroffenen Arbeitsschritt genau?",
+      "abweichend": true
+    },
+    {
+      "id": 9102,
+      "kunde": "bau",
+      "titel": "Videobesprechung zeigt nur eine graue Fläche",
+      "beschreibung": "Im Besprechungsprogramm sehen die anderen Leute nur eine graue Fläche von mir. Direkt danach liefert die Kamera-App auf demselben Notebook ein klares Livebild. Das Kamerakabel habe ich dafür nicht umgesteckt.",
+      "frage": "Was ist der nächste sinnvolle Prüfschritt?",
+      "antwort": "- Prüfen Sie in den Einstellungen des Besprechungsprogramms, ob dort die korrekte Kamera ausgewählt ist.\n- Nächster Schritt abhängig vom Ergebnis der Kameraauswahl.\n- Welches Besprechungsprogramm nutzen Sie und welche Fehlermeldung erscheint dort?",
+      "quellen": [
+        "Ticket #1047 · Eingangsmeldung"
+      ],
+      "modus": "modellvorschlag",
+      "dauer_ms": 2688,
+      "modell_rohantworten": [
+        "{\n  \"pruefung\": \"Prüfen Sie in den Einstellungen des Besprechungsprogramms, ob dort die korrekte Kamera ausgewählt ist.\",\n  \"auswertung\": \"Nächster Schritt abhängig vom Ergebnis der Kameraauswahl.\",\n  \"rueckfrage\": \"Welches Besprechungsprogramm nutzen Sie und welche Fehlermeldung erscheint dort?\"\n}"
+      ],
+      "ohne_beratungsmodell": "Prüfe in den Geräteeinstellungen der betroffenen Anwendung, ob die Kamera als Eingabequelle ausgewählt ist.\nIst das richtige Gerät ausgewählt, prüfe die Zugriffsberechtigung der Anwendung für die Kamera.",
+      "abweichend": true
+    },
+    {
+      "id": 9103,
+      "kunde": "autohaus",
+      "titel": "Beim Schreiben sind Y und Z vertauscht",
+      "beschreibung": "Seit heute erscheinen an meinem Rechner in der Auftragsmaske und in einem einfachen Texteditor Y und Z vertauscht. Die Buchstaben auf den Tasten stimmen. Bei meiner Kollegin am Tresen ist die Eingabe normal.",
+      "frage": "Was ist der nächste sinnvolle Prüfschritt?",
+      "antwort": "- Prüfen Sie, ob die Vertauschung auch in einer anderen Anwendung oder im Browser auftritt.\n- Tritt der Fehler in allen Programmen auf oder nur in der Auftragsmaske und dem Editor?\n- Mögliche Erklärung: Mögliche Ursache ist eine fehlerhafte Tastaturbelegung oder ein Software-Konflikt im Hintergrund.",
+      "quellen": [
+        "Ticket #1048 · Eingangsmeldung"
+      ],
+      "modus": "modellvorschlag",
+      "dauer_ms": 3030,
+      "modell_rohantworten": [
+        "{\n  \"pruefung\": \"Prüfen Sie, ob die Vertauschung auch in einer anderen Anwendung oder im Browser auftritt.\",\n  \"rueckfrage\": \"Tritt der Fehler in allen Programmen auf oder nur in der Auftragsmaske und dem Editor?\",\n  \"hypothese\": \"Mögliche Ursache ist eine fehlerhafte Tastaturbelegung oder ein Software-Konflikt im Hintergrund.\"\n}"
+      ],
+      "ohne_beratungsmodell": "In welchem Programm oder an welchem Gerät tritt das Problem auf? Was siehst du beim betroffenen Arbeitsschritt genau?",
+      "abweichend": true
+    },
+    {
+      "id": 9104,
+      "kunde": "steuerbuero",
+      "titel": "Beim Abschluss komme ich nicht weiter",
+      "beschreibung": "Beim Abschluss klappt es wieder nicht. Könnt ihr euch das ansehen? Ich bin bis zum Mittag erreichbar.",
+      "frage": "Was ist der nächste sinnvolle Prüfschritt?",
+      "antwort": "- Welches Programm oder Gerät nutzen Sie und welche Fehlermeldung wird beim Abschluss angezeigt?",
+      "quellen": [
+        "Ticket #1049 · Eingangsmeldung"
+      ],
+      "modus": "modellrueckfrage",
+      "dauer_ms": 2229,
+      "modell_rohantworten": [
+        "it",
+        "{\n  \"rueckfrage\": \"Welches Programm oder Gerät nutzen Sie und welche Fehlermeldung wird beim Abschluss angezeigt?\"\n}"
+      ],
+      "ohne_beratungsmodell": "In welchem Programm oder an welchem Gerät tritt das Problem auf? Was siehst du beim betroffenen Arbeitsschritt genau?",
+      "abweichend": true
+    },
+    {
+      "id": 9105,
+      "kunde": "praxis",
+      "titel": "Raumbuchung öffnet sich nur mit der Zahlenadresse",
+      "beschreibung": "Am Empfang erreiche ich die interne Raumbuchung per IP. Rufe ich sie über den vollständigen Hostnamen auf, meldet der Browser eine unbekannte Adresse. Im Büro nebenan öffnet derselbe Name die Raumbuchung.",
+      "frage": "Was ist der nächste sinnvolle Prüfschritt?",
+      "antwort": "- Ermittle den vollständigen Rechnernamen mit nslookup und den verwendeten DNS-Server.",
+      "quellen": [
+        "Wikipedia · Domain Name System"
+      ],
+      "modus": "modellvorschlag",
+      "dauer_ms": 2313,
+      "modell_rohantworten": [
+        "{\"schritt\": 0, \"anweisung\": \"Ermittle den vollständigen Rechnernamen mit nslookup und den verwendeten DNS-Server.\", \"rueckfrage\": \"\"}"
+      ],
+      "ohne_beratungsmodell": "Frage den vollständigen betroffenen Rechnernamen am betroffenen Gerät mit nslookup ab und notiere die Antwort sowie den verwendeten DNS-Server. Vergleiche das Ergebnis mit einem funktionierenden Gerät im selben Netz. Wenn der konfigurierte DNS-Server gar nicht antwortet, prüfe dessen Erreichbarkeit vom betroffenen Gerät.",
+      "abweichend": true
+    },
+    {
+      "id": 9201,
+      "kunde": "steuerbuero",
+      "titel": "Suche findet im eingescannten Vertrag keinen Begriff",
+      "beschreibung": "In einem eingescannten Vertrag kann ich das Wort „Übergabe“ auf Seite drei deutlich lesen. Die Suche im PDF-Betrachter meldet null Treffer. Im gleichen Betrachter findet die Suche Wörter in einem als PDF gespeicherten Brief problemlos.",
+      "frage": "Was ist der nächste sinnvolle Prüfschritt?",
+      "antwort": "- Welches Programm nutzen Sie zum Betrachten des PDFs und wie lautet die genaue Fehlermeldung bei der Suche?",
+      "quellen": [
+        "Ticket #1051 · Eingangsmeldung"
+      ],
+      "modus": "modellrueckfrage",
+      "dauer_ms": 1954,
+      "modell_rohantworten": [
+        "{\n  \"rueckfrage\": \"Welches Programm nutzen Sie zum Betrachten des PDFs und wie lautet die genaue Fehlermeldung bei der Suche?\"\n}"
+      ],
+      "ohne_beratungsmodell": "In welchem Programm oder an welchem Gerät tritt das Problem auf? Was siehst du beim betroffenen Arbeitsschritt genau?",
+      "abweichend": true
+    },
+    {
+      "id": 9202,
+      "kunde": "autohaus",
+      "titel": "Nach dem Einlesen der Teilenummer springt die Eingabe nicht weiter",
+      "beschreibung": "Der Barcodescanner an der Teiletheke trägt die richtige Nummer ins Eingabefeld ein. Seit gestern bleibt der Cursor dort stehen. Drücke ich auf der Tastatur die Eingabetaste, öffnet sich wie gewohnt die nächste Position.",
+      "frage": "Was ist der nächste sinnvolle Prüfschritt?",
+      "antwort": "- Prüfen Sie, ob der Cursor im Eingabefeld blinkt oder ein Textmarker erscheint.\n- Nächster Schritt abhängig vom Ergebnis.\n- Welches Programm oder Gerät wird für die Teilenummer-Eingabe genutzt und welcher Fehler wird angezeigt?",
+      "quellen": [
+        "Ticket #1052 · Eingangsmeldung"
+      ],
+      "modus": "modellvorschlag",
+      "dauer_ms": 2665,
+      "modell_rohantworten": [
+        "{\n  \"pruefung\": \"Prüfen Sie, ob der Cursor im Eingabefeld blinkt oder ein Textmarker erscheint.\",\n  \"auswertung\": \"Nächster Schritt abhängig vom Ergebnis.\",\n  \"rueckfrage\": \"Welches Programm oder Gerät wird für die Teilenummer-Eingabe genutzt und welcher Fehler wird angezeigt?\"\n}"
+      ],
+      "ohne_beratungsmodell": "In welchem Programm oder an welchem Gerät tritt das Problem auf? Was siehst du beim betroffenen Arbeitsschritt genau?",
+      "abweichend": true
+    },
+    {
+      "id": 9203,
+      "kunde": "bau",
+      "titel": "Im Projektordner auf dem Laptop fehlt die letzte Planänderung",
+      "beschreibung": "Im Browser sehe ich im freigegebenen Projektordner den neuen Hallenplan von heute. Die Kollegin sieht ihn dort ebenfalls. Im gleichnamigen synchronisierten Ordner auf meinem Laptop liegt nur die Fassung von Montag. Ich habe das Fenster schon geschlossen und neu geöffnet.",
+      "frage": "Was ist der nächste sinnvolle Prüfschritt?",
+      "antwort": "- Status der Synchronisierung in der Cloud-Anwendung prüfen.\n- Welches Programm oder welches Gerät nutzen Sie für die Synchronisation des Projektordners?\n- Mögliche Erklärung: Synchronisationsfehler oder falscher Dateipfad.",
+      "quellen": [
+        "Ticket #1053 · Eingangsmeldung"
+      ],
+      "modus": "modellvorschlag",
+      "dauer_ms": 2435,
+      "modell_rohantworten": [
+        "{\n  \"pruefung\": \"Status der Synchronisierung in der Cloud-Anwendung prüfen.\",\n  \"rueckfrage\": \"Welches Programm oder welches Gerät nutzen Sie für die Synchronisation des Projektordners?\",\n  \"hypothese\": \"Synchronisationsfehler oder falscher Dateipfad.\"\n}"
+      ],
+      "ohne_beratungsmodell": "In welchem Programm oder an welchem Gerät tritt das Problem auf? Was siehst du beim betroffenen Arbeitsschritt genau?",
+      "abweichend": true
+    }
+  ],
+  "modelle": {
+    "backend": "ok",
+    "ki_modus": "llama",
+    "ki_erreichbar": true,
+    "ki_modell": "gemma-4-26B-A4B-it-Q4_0",
+    "embedding_erreichbar": true,
+    "auto_bewertung": false,
+    "funktionen": {
+      "lagebericht": true,
+      "antwortentwurf": true,
+      "fehlende_angaben": true,
+      "loesungsweg": true,
+      "fremdsprache": true,
+      "daumen": true,
+      "kurzfassung": true
+    },
+    "embedding_datei": "embeddinggemma-300M-Q8_0.gguf"
+  }
+}

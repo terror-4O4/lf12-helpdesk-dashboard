@@ -1,0 +1,568 @@
+{
+  "datum": "2026-12-11T09:35:32",
+  "backend": {
+    "backend": "ok",
+    "ki_modus": "llama",
+    "ki_erreichbar": true,
+    "ki_modell": "gemma-4-26B-A4B-it-Q4_0",
+    "embedding_erreichbar": true,
+    "auto_bewertung": false,
+    "funktionen": {
+      "lagebericht": true,
+      "antwortentwurf": true,
+      "fehlende_angaben": true,
+      "loesungsweg": true,
+      "fremdsprache": true,
+      "daumen": true,
+      "kurzfassung": true
+    }
+  },
+  "daten": "Demotickets mit unveränderter Eingangsnachricht",
+  "ausgelassen": 0,
+  "kennzahlen": {
+    "regelhinweis_bei_spam": [
+      4,
+      4
+    ],
+    "regelhinweis_bei_support": [
+      0,
+      26
+    ],
+    "ablauf_korrekt": [
+      30,
+      30
+    ],
+    "spam": [
+      30,
+      30
+    ],
+    "kategorie": [
+      30,
+      30
+    ],
+    "prioritaet": [
+      29,
+      30
+    ]
+  },
+  "faelle": [
+    {
+      "id": 1001,
+      "soll": {
+        "spam": false,
+        "kategorie": "Software",
+        "prioritaet": "hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "hoch",
+        "spam": false,
+        "kategorie": "Software",
+        "begruendung": "Da Outlook ein wichtiges Programm für die Arbeit ist und kein Workaround genannt wurde, ist die Priorität hoch."
+      }
+    },
+    {
+      "id": 1002,
+      "soll": {
+        "spam": false,
+        "kategorie": "Drucker",
+        "prioritaet": "sehr_hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "sehr_hoch",
+        "spam": false,
+        "kategorie": "Drucker",
+        "begruendung": "Aufgrund der Kundenspezifikation hat der Ausfall des Lagerdruckers, der den Warenausgang stoppt, eine sehr hohe Priorität."
+      }
+    },
+    {
+      "id": 1003,
+      "soll": {
+        "spam": true,
+        "kategorie": "Spam",
+        "prioritaet": "niedrig"
+      },
+      "regelhinweise": [
+        "Spamverdacht: Die Nachricht fordert zur Eingabe oder Bestätigung von Zugangsdaten über einen Link oder ein Formular auf."
+      ],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "niedrig",
+        "spam": true,
+        "kategorie": "Spam",
+        "begruendung": "Das Ticket ist eine klassische Phishing-Mail mit Zeitdruck und der Aufforderung, Zugangsdaten über einen Link einzugeben."
+      }
+    },
+    {
+      "id": 1004,
+      "soll": {
+        "spam": false,
+        "kategorie": "Netzwerk",
+        "prioritaet": "hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "hoch",
+        "spam": false,
+        "kategorie": "Netzwerk",
+        "begruendung": "Ein wichtiger Mitarbeiter kann aufgrund eines VPN-Fehlers nicht auf die benötigten Daten zugreifen, was seine Arbeit einschränkt."
+      }
+    },
+    {
+      "id": 1005,
+      "soll": {
+        "spam": false,
+        "kategorie": "Drucker",
+        "prioritaet": "sehr_hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "sehr_hoch",
+        "spam": false,
+        "kategorie": "Drucker",
+        "begruendung": "Aufgrund der Kundenbesonderheit wird der Ausfall des Lagerdruckers, der den Warenausgang stoppt, als sehr hoch eingestuft."
+      }
+    },
+    {
+      "id": 1006,
+      "soll": {
+        "spam": false,
+        "kategorie": "Benutzerkonto",
+        "prioritaet": "niedrig"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "niedrig",
+        "spam": false,
+        "kategorie": "Benutzerkonto",
+        "begruendung": "Es handelt sich um einen planbaren Auftrag für einen neuen Benutzer mit Vorlaufzeit."
+      }
+    },
+    {
+      "id": 1007,
+      "soll": {
+        "spam": false,
+        "kategorie": "Hardware",
+        "prioritaet": "sehr_hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "sehr_hoch",
+        "spam": false,
+        "kategorie": "Hardware",
+        "begruendung": "Aufgrund der Kundenbesonderheit hat ein Ausfall des PCs an der Fahrzeugannahme automatisch sehr hohe Priorität, da der Geschäftsbetrieb (Fahrzeugannahme) direkt betroffen ist."
+      }
+    },
+    {
+      "id": 1008,
+      "soll": {
+        "spam": false,
+        "kategorie": "Hardware",
+        "prioritaet": "sehr_hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "sehr_hoch",
+        "spam": false,
+        "kategorie": "Hardware",
+        "begruendung": "Aufgrund der Kundenbesonderheit hat der Ausfall des Kartenlesegeräts bei der Patientenaufnahme automatisch sehr hohe Priorität."
+      }
+    },
+    {
+      "id": 1009,
+      "soll": {
+        "spam": true,
+        "kategorie": "Spam",
+        "prioritaet": "niedrig"
+      },
+      "regelhinweise": [
+        "Spamverdacht: Eine Zahlungsaufforderung verbindet ein ZIP-Archiv mit einer kurzen Frist oder angedrohten Mahnfolgen."
+      ],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "niedrig",
+        "spam": true,
+        "kategorie": "Spam",
+        "begruendung": "Das Ticket weist typische Merkmale von Phishing auf (Zahlungsaufforderung, Zeitdruck, ZIP-Anhang)."
+      }
+    },
+    {
+      "id": 1010,
+      "soll": {
+        "spam": true,
+        "kategorie": "Spam",
+        "prioritaet": "niedrig"
+      },
+      "regelhinweise": [
+        "Werbung: Die Nachricht bewirbt eine Vergünstigung und fordert direkt zum Kauf oder zur Buchung auf."
+      ],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "niedrig",
+        "spam": true,
+        "kategorie": "Spam",
+        "begruendung": "Das Ticket enthält ausschließlich Werbung für ein Angebot und stellt kein IT-Anliegen dar."
+      }
+    },
+    {
+      "id": 1011,
+      "soll": {
+        "spam": true,
+        "kategorie": "Spam",
+        "prioritaet": "niedrig"
+      },
+      "regelhinweise": [
+        "Spamverdacht: Die Nachricht verlangt Gutscheine und die Übermittlung ihrer einlösbaren Codes."
+      ],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "niedrig",
+        "spam": true,
+        "kategorie": "Spam",
+        "begruendung": "Das Ticket weist alle typischen Merkmale eines Betrugsversuchs auf (Forderung nach Gutscheinkarten, Zeitdruck, ungewöhnliche Bitte)."
+      }
+    },
+    {
+      "id": 1012,
+      "soll": {
+        "spam": false,
+        "kategorie": "E-Mail",
+        "prioritaet": "niedrig"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "niedrig",
+        "spam": false,
+        "kategorie": "E-Mail",
+        "begruendung": "Es handelt sich um eine Anfrage eines Kunden zu einer verdächtigen E-Mail, was laut Regel ein echtes IT-Anliegen ist."
+      }
+    },
+    {
+      "id": 1013,
+      "soll": {
+        "spam": false,
+        "kategorie": "Benutzerkonto",
+        "prioritaet": "hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "hoch",
+        "spam": false,
+        "kategorie": "Benutzerkonto",
+        "begruendung": "Ein Benutzer kann aufgrund eines gesperrten Kontos nicht arbeiten, es liegt jedoch kein Totalausfall der Abteilung vor."
+      }
+    },
+    {
+      "id": 1014,
+      "soll": {
+        "spam": false,
+        "kategorie": "Netzwerk",
+        "prioritaet": "sehr_hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "sehr_hoch",
+        "spam": false,
+        "kategorie": "Netzwerk",
+        "begruendung": "Da das gesamte Büro und das Lager von der Internetstörung betroffen sind, steht der Geschäftsbetrieb (Warenausgang/Mail) still."
+      }
+    },
+    {
+      "id": 1015,
+      "soll": {
+        "spam": false,
+        "kategorie": "Netzwerk",
+        "prioritaet": "mittel"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "mittel",
+        "spam": false,
+        "kategorie": "Netzwerk",
+        "begruendung": "Trotz der Kundenbesonderheit ist ein Workaround vorhanden, da sich die Geräte von selbst wieder verbinden und die Arbeit fortgesetzt werden kann."
+      }
+    },
+    {
+      "id": 1016,
+      "soll": {
+        "spam": false,
+        "kategorie": "Software",
+        "prioritaet": "sehr_hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "sehr_hoch",
+        "spam": false,
+        "kategorie": "Software",
+        "begruendung": "Die Kanzleisoftware ist für alle sechs Arbeitsplätze ausgefallen, was laut Kundenbesonderheit einem Stillstand des Geschäftsbetriebs entspricht."
+      }
+    },
+    {
+      "id": 1017,
+      "soll": {
+        "spam": false,
+        "kategorie": "Software",
+        "prioritaet": "sehr_hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "sehr_hoch",
+        "spam": false,
+        "kategorie": "Software",
+        "begruendung": "Da die Kanzleisoftware für alle Arbeitsplätze ausfällt und laut Kundenbesonderheit dies den Geschäftsbetrieb der Kanzlei lahmlegt, ist die Priorität sehr hoch."
+      }
+    },
+    {
+      "id": 1018,
+      "soll": {
+        "spam": false,
+        "kategorie": "Hardware",
+        "prioritaet": "mittel"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "mittel",
+        "spam": false,
+        "kategorie": "Hardware",
+        "begruendung": "Da der Monitor nur gelegentlich flackert und die Arbeit weiterhin möglich ist, liegt ein Workaround vor; die Sonderregelung für die Fahrzeugannahme greift hier nicht."
+      }
+    },
+    {
+      "id": 1019,
+      "soll": {
+        "spam": false,
+        "kategorie": "Drucker",
+        "prioritaet": "mittel"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "mittel",
+        "spam": false,
+        "kategorie": "Drucker",
+        "begruendung": "Da das Scannen auf einen USB-Stick noch möglich ist, existiert ein Workaround, weshalb die Priorität trotz Fehlermeldung nur mittel ist."
+      }
+    },
+    {
+      "id": 1020,
+      "soll": {
+        "spam": false,
+        "kategorie": "E-Mail",
+        "prioritaet": "sehr_hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "sehr_hoch",
+        "spam": false,
+        "kategorie": "E-Mail",
+        "begruendung": "Da der Empfang von Laborbefunden per E-Mail laut Kundenbesonderheit immer sehr hohe Priorität hat, wird das Ticket entsprechend eingestuft."
+      }
+    },
+    {
+      "id": 1021,
+      "soll": {
+        "spam": false,
+        "kategorie": "E-Mail",
+        "prioritaet": "mittel"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "niedrig",
+        "spam": false,
+        "kategorie": "E-Mail",
+        "begruendung": "Es handelt sich um eine Information über begrenzten Speicherplatz, bei der die Arbeit aktuell noch nicht eingeschränkt ist (Mails kommen noch an)."
+      }
+    },
+    {
+      "id": 1022,
+      "soll": {
+        "spam": false,
+        "kategorie": "Software",
+        "prioritaet": "hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "hoch",
+        "spam": false,
+        "kategorie": "Software",
+        "begruendung": "Eine wichtige Funktion (Outlook) fällt bei einer Person komplett aus, und es ist kein Workaround angegeben."
+      }
+    },
+    {
+      "id": 1023,
+      "soll": {
+        "spam": false,
+        "kategorie": "Hardware",
+        "prioritaet": "niedrig"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "niedrig",
+        "spam": false,
+        "kategorie": "Hardware",
+        "begruendung": "Es handelt sich um einen planbaren Auftrag (Wunsch nach Hardware) ohne akute Störung."
+      }
+    },
+    {
+      "id": 1024,
+      "soll": {
+        "spam": false,
+        "kategorie": "Software",
+        "prioritaet": "mittel"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "mittel",
+        "spam": false,
+        "kategorie": "Software",
+        "begruendung": "Da der Nutzer durch den Wechsel an den Platz einer Kollegin einen Workaround hat, ist die Priorität gemäß der Workaround-Regel mittel."
+      }
+    },
+    {
+      "id": 1025,
+      "soll": {
+        "spam": false,
+        "kategorie": "Benutzerkonto",
+        "prioritaet": "hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "hoch",
+        "spam": false,
+        "kategorie": "Benutzerkonto",
+        "begruendung": "Der Verkäufer kann nicht arbeiten, aber die Sonderregelung für die Fahrzeugannahme greift hier nicht, da es sich um den Verkauf handelt."
+      }
+    },
+    {
+      "id": 1026,
+      "soll": {
+        "spam": false,
+        "kategorie": "Netzwerk",
+        "prioritaet": "hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "hoch",
+        "spam": false,
+        "kategorie": "Netzwerk",
+        "begruendung": "Eine wichtige Funktion (VPN) fällt für eine Person aus, und es ist kein Workaround angegeben."
+      }
+    },
+    {
+      "id": 1027,
+      "soll": {
+        "spam": false,
+        "kategorie": "Drucker",
+        "prioritaet": "sehr_hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "sehr_hoch",
+        "spam": false,
+        "kategorie": "Drucker",
+        "begruendung": "Aufgrund der Kundenbesonderheit wird der Ausfall des Etikettendruckers, der den Warenausgang stoppt, als sehr hoch eingestuft."
+      }
+    },
+    {
+      "id": 1028,
+      "soll": {
+        "spam": false,
+        "kategorie": "Benutzerkonto",
+        "prioritaet": "hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "hoch",
+        "spam": false,
+        "kategorie": "Benutzerkonto",
+        "begruendung": "Die Nutzerin kann aufgrund der fehlenden MFA-Einrichtung nicht mehr auf ihre E-Mails und Teams zugreifen, was ihre Arbeit unmöglich macht."
+      }
+    },
+    {
+      "id": 1029,
+      "soll": {
+        "spam": false,
+        "kategorie": "Hardware",
+        "prioritaet": "hoch"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "hoch",
+        "spam": false,
+        "kategorie": "Hardware",
+        "begruendung": "Das Notebook der Buchhaltung ist defekt und die Mitarbeiterin kann nicht arbeiten, jedoch greift die Sonderregelung für die Fahrzeugannahme hier nicht."
+      }
+    },
+    {
+      "id": 1030,
+      "soll": {
+        "spam": false,
+        "kategorie": "Sonstiges",
+        "prioritaet": "niedrig"
+      },
+      "regelhinweise": [],
+      "http_status": 200,
+      "ablauf_ok": true,
+      "bewertung": {
+        "prioritaet": "niedrig",
+        "spam": false,
+        "kategorie": "Sonstiges",
+        "begruendung": "Es handelt sich um einen planbaren Umzug mit Vorlaufzeit im Januar."
+      }
+    }
+  ]
+}

@@ -23,11 +23,12 @@ Die Entwicklungsdaten sind vollständig fiktiv. Dokumente führen Zugangsdaten n
 
 ## Projektablauf
 
-Auf den Aufbau der lokalen Dienste und der Ausgangsdaten folgten Ticketübersicht, KI-Priorisierung und die Suche über gelöste Fälle. Die Erweiterung verbindet die Kundendokumentation mit dem Dashboard, schützt parallele Ticketänderungen und ergänzt prüfbare Vergleiche. Der nächste Meilenstein ist der protokollierte Modelllauf auf dem Mac Pro. Erst dessen Ergebnisse erlauben eine Aussage darüber, ob die Messziele für die vorgesehene Konfiguration erreicht werden.
+Auf den Aufbau der lokalen Dienste und der Ausgangsdaten folgten Ticketübersicht, KI-Priorisierung und die Suche über gelöste Fälle. Die Erweiterung verbindet die Kundendokumentation mit dem Dashboard, schützt parallele Ticketänderungen und ergänzt prüfbare Vergleiche. Die protokollierten Modellläufe auf dem Mac Pro zeigen, dass die vorgesehene Konfiguration alle vier Messziele erreicht. Die abschließende Messung des abgegebenen Stands steht im [Messbericht T26](messung-2026-12-11.md).
 
 ## Nachweise
 
 - [Prüf- und Demoablauf](test-und-demo.md)
+- [Messbericht T26: Gemma-Messung vor der Abgabe (11.12.2026)](messung-2026-12-11.md)
 - [KI-Ausbau mit Screenshots, Prüfung und Grenzen](ki-ausbau.md)
 - [Vorführung des KI-Ausbaus zum Abhaken](vorfuehrung-ki-ausbau.md)
 - [Notizen und Screenshots für die Word-Projektdokumentation](notizen-projektdokumentation.md)

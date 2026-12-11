@@ -1,0 +1,29 @@
+Modus: llama | Embeddings: http://macpro-ki:8081 | Chat: http://macpro-ki:8080 gemma-4-26B-A4B-it-Q4_0
+Wissensbasis: 10 gelöste Tickets | Schwelle 0.75 | Kundenbonus 0.05
+Datensatz entwicklung: 16 Testtickets (6 mit passendem Fall)
+
+Wissensbasis aufgebaut in 0.2 s
+
+  [ 1/16] #1002 ok     erwartet #1005     Suche #1005              (bester #1005 0.94)  Lagerdrucker druckt keine Lieferscheine
+  [ 2/16] #1006 ok     erwartet kein Fall Suche kein Fall          (bester #1016 0.57)  Neue Mitarbeiterin ab 01.12.
+  [ 3/16] #1007 FEHLER erwartet kein Fall Suche #1029              (bester #1029 0.76)  PC an der Fahrzeugannahme bleibt schwarz
+  [ 4/16] #1008 ok     erwartet kein Fall Suche kein Fall          (bester #1028 0.67)  Kartenlesegerät an der Anmeldung liest k
+  [ 5/16] #1012 ok     erwartet kein Fall Suche kein Fall          (bester #1028 0.63)  Ist diese Mail echt?
+  [ 6/16] #1015 ok     erwartet kein Fall Suche kein Fall          (bester #1005 0.69)  WLAN im Lager bricht immer wieder ab
+  [ 7/16] #1017 ok     erwartet #1016     Suche #1016              (bester #1016 0.88)  Kanzleisoftware startet wieder nicht
+  [ 8/16] #1018 ok     erwartet kein Fall Suche kein Fall          (bester #1029 0.66)  Monitor im Verkauf flackert
+  [ 9/16] #1021 FEHLER erwartet #1020     Suche kein Fall          (bester #1020 0.66)  Warnung: Postfach fast voll
+  [10/16] #1022 ok     erwartet #1001     Suche #1001              (bester #1001 0.90)  Outlook schließt sich sofort wieder
+  [11/16] #1023 ok     erwartet kein Fall Suche kein Fall          (bester #1005 0.53)  Wunsch: zweiter Monitor für die Buchhalt
+  [12/16] #1024 ok     erwartet kein Fall Suche kein Fall          (bester #1005 0.70)  Warenwirtschaft stürzt beim Buchen ab
+  [13/16] #1025 ok     erwartet #1013     Suche #1013              (bester #1013 0.87)  Verkäufer kann sich nicht mehr anmelden,
+  [14/16] #1026 ok     erwartet #1004     Suche #1004              (bester #1004 0.92)  VPN auf dem Bauleiter-Notebook geht nich
+  [15/16] #1027 ok     erwartet kein Fall Suche kein Fall          (bester #1005 0.73)  Etikettendrucker im Versand druckt leere
+  [16/16] #1030 ok     erwartet kein Fall Suche kein Fall          (bester #1016 0.61)  Umzug von zwei Arbeitsplätzen im Januar
+
+Messziel 1, passender Fall unter den Top 3 (Suche): 5/6 = 83%
+Wissensbasis wächst (#1022 nach Schließen gefunden):   ja
+Trefferlos bei Fällen ohne Referenz (Suche): 9/10 = 90%
+Schwellenempfehlung aus den Entwicklungsdaten: 0.77 (15/16 richtig)
+
+Gespeichert: data/laufzeit/auswertung/rag_2026-12-11_092030.md und .json

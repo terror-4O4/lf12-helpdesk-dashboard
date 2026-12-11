@@ -1,0 +1,1226 @@
+{
+  "zeit": "2026-12-11_092026",
+  "datensatz": "abnahme",
+  "modus": "llama",
+  "chat_modell": "gemma-4-26B-A4B-it-Q4_0",
+  "embedding": "standard|task: sentence similarity | query: ",
+  "schwelle": 0.75,
+  "ausgabelimit_tokens": 256,
+  "kundenbonus": 0.05,
+  "nur_suche": false,
+  "aufbau_s": 1.05,
+  "zusammenfassung": [
+    "Messziel 1, passender Fall unter den Top 3 (Suche): 6/6 = 100%",
+    "Wissensbasis wächst (#1022 nach Schließen gefunden):   ja",
+    "Messziel 1, Lösung mit Referenz: 6/6 = 100% (erreicht)",
+    "Messziel 2, kein Vorschlag ohne Referenz: 6/6 = 100% (erreicht)",
+    "Dauer je Ticket: Ø 2.4 s, max. 5.2 s"
+  ],
+  "wachstum": {
+    "gefunden": true,
+    "top3": [
+      {
+        "id": 1022,
+        "aehnlichkeit": 0.768,
+        "wert": 0.818,
+        "gleicher_kunde": true
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "id": 3001,
+      "titel": "Mailprogramm schließt sich sofort",
+      "erwartet": [
+        1001
+      ],
+      "alle": [
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.737,
+          "wert": 0.787,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.571,
+          "wert": 0.621,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.611,
+          "wert": 0.611,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.582,
+          "wert": 0.582,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.563,
+          "wert": 0.563,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.555,
+          "wert": 0.555,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.502,
+          "wert": 0.552,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.52,
+          "wert": 0.52,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.506,
+          "wert": 0.506,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.5,
+          "wert": 0.5,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": null,
+      "top3": [
+        1001
+      ],
+      "passender_fall": true,
+      "ki_tickets": [
+        1001
+      ],
+      "vorschlaege": [
+        {
+          "ursache": "Outlook-Add-In des Bauzeiten-Programms nach einem Update fehlerhaft",
+          "loesungsweg": "Outlook mit outlook.exe /safe gestartet, das funktionierte. Ursache war das Add-In des Bauzeiten-Programms nach einem Update. Add-In unter Datei > Optionen > Add-Ins deaktiviert, Outlook startet wieder normal. Hersteller-Update für das Add-In beim Kunden angefragt.",
+          "tickets": [
+            1001
+          ],
+          "fremdkunde": false
+        }
+      ],
+      "ki_hinweis": "Ursache und Lösungsweg stammen aus den genannten Tickets.",
+      "modus": "llama",
+      "dauer_s": 2.23,
+      "dauer_suche_ms": 205,
+      "tokens": 27,
+      "modellmessung": {
+        "zeit_bis_erster_token_s": 1.6665331659969524,
+        "antwortzeit_s": 2.020490625000093,
+        "tokens_pro_s": 33.56012231373809,
+        "tokens": 27,
+        "abschlussgrund": "stop"
+      },
+      "fehler": null,
+      "suche_ok": true,
+      "ki_ok": true,
+      "ohne_historie": {
+        "antwort": "Hier sind die möglichen Ursachen und Lösungsweg für das Ticket:\n\n1. **Defektes oder inkompatibles Termin-Add-In:** Deinstallieren und neu installieren Sie das Add-In oder prüfen Sie die Kompatibilität mit der neuen Softwareversion.\n2. **Konflikt zwischen Bauzeiten-Software und Outlook-Add-In:** Deaktivieren Sie das Add-In testweise dauerhaft, um die Kompatibilität der Software-Updates zu prüfen.\n3. **Beschädigte Outlook-Profil- oder Programmdateien:** Führen Sie eine Reparatur von Office oder erstellen Sie ein neues Outlook-Profil (Vermutung).\n\n*Fehlende Information: Genaue Versionen von Outlook und der Bauzeiten-Software.*",
+        "zeit_bis_erster_token_s": 0.8139689580020786,
+        "antwortzeit_s": 3.8375347910005075,
+        "tokens_pro_s": 53.45597916820491,
+        "tokens": 161,
+        "abschlussgrund": "stop"
+      }
+    },
+    {
+      "id": 3002,
+      "titel": "Einwahl aus dem Homeoffice schlägt fehl",
+      "erwartet": [
+        1004
+      ],
+      "alle": [
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.809,
+          "wert": 0.859,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.649,
+          "wert": 0.699,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.681,
+          "wert": 0.681,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.672,
+          "wert": 0.672,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.666,
+          "wert": 0.666,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.651,
+          "wert": 0.651,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.632,
+          "wert": 0.632,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.572,
+          "wert": 0.622,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.538,
+          "wert": 0.538,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.524,
+          "wert": 0.524,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": null,
+      "top3": [
+        1004
+      ],
+      "passender_fall": true,
+      "ki_tickets": [
+        1004
+      ],
+      "vorschlaege": [
+        {
+          "ursache": "VPN-Profil im Sophos-Client nach dem Windows-Update leer",
+          "loesungsweg": "Per Fernwartung geprüft: Nach dem Windows-Update war das Verbindungsprofil im VPN-Client der Sophos-Firewall leer. Client in der aktuellen Version neu installiert und das Profil aus dem Benutzerportal der Firewall neu importiert. VPN verbindet wieder.",
+          "tickets": [
+            1004
+          ],
+          "fremdkunde": false
+        }
+      ],
+      "ki_hinweis": "Ursache und Lösungsweg stammen aus den genannten Tickets.",
+      "modus": "llama",
+      "dauer_s": 1.91,
+      "dauer_suche_ms": 187,
+      "tokens": 27,
+      "modellmessung": {
+        "zeit_bis_erster_token_s": 1.2567108750008629,
+        "antwortzeit_s": 1.7245025830015948,
+        "tokens_pro_s": 49.32332196367527,
+        "tokens": 27,
+        "abschlussgrund": "stop"
+      },
+      "fehler": null,
+      "suche_ok": true,
+      "ki_ok": true,
+      "ohne_historie": {
+        "antwort": "Hier sind die möglichen Ursachen und Lösungsweg für das Ticket:\n\n1. **Profilverlust durch Update:** Das VPN-Profil wurde durch das Windows-Update gelöscht; das Profil muss neu angelegt werden.\n2. **Fehlende Berechtigungen:** Der Benutzer hat nach dem Update keine Rechte mehr für den Client; eine Neuinstallation des Sophos-Clients ist nötig.\n3. **Treiberkonflikt (Vermutung):** Der virtuelle Netzwerkadapter wurde durch das Update deaktiviert; der Adapter muss im Gerätemanager geprüft/reaktiviert werden.\n\n**Fehlende Informationen:** Version des Sophos-Clients und genaue Fehlermeldung bei dem Versuch, ein neues Profil anzulegen.",
+        "zeit_bis_erster_token_s": 0.8290376250006375,
+        "antwortzeit_s": 3.667769125000632,
+        "tokens_pro_s": 53.73369442375986,
+        "tokens": 156,
+        "abschlussgrund": "stop"
+      }
+    },
+    {
+      "id": 3003,
+      "titel": "Versandpapiere kommen nicht am Drucker an",
+      "erwartet": [
+        1005
+      ],
+      "alle": [
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.868,
+          "wert": 0.918,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.588,
+          "wert": 0.638,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.634,
+          "wert": 0.634,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.615,
+          "wert": 0.615,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.56,
+          "wert": 0.56,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.558,
+          "wert": 0.558,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.54,
+          "wert": 0.54,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.533,
+          "wert": 0.533,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.523,
+          "wert": 0.523,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.521,
+          "wert": 0.521,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": null,
+      "top3": [
+        1005
+      ],
+      "passender_fall": true,
+      "ki_tickets": [
+        1005
+      ],
+      "vorschlaege": [
+        {
+          "ursache": "Beschädigter Druckauftrag blockiert die Druckwarteschlange auf dem Druckserver",
+          "loesungsweg": "Auf LOG-DC01 (Druckserver) den fehlerhaften ersten Auftrag gelöscht, danach den Dienst Druckwarteschlange (Spooler) neu gestartet. Die übrigen Aufträge liefen sofort durch. Drucker war unter 10.20.0.51 erreichbar, Ursache war ein beschädigter Druckauftrag.",
+          "tickets": [
+            1005
+          ],
+          "fremdkunde": false
+        }
+      ],
+      "ki_hinweis": "Ursache und Lösungsweg stammen aus den genannten Tickets.",
+      "modus": "llama",
+      "dauer_s": 2.0,
+      "dauer_suche_ms": 218,
+      "tokens": 27,
+      "modellmessung": {
+        "zeit_bis_erster_token_s": 1.3769582080021792,
+        "antwortzeit_s": 1.781121208001423,
+        "tokens_pro_s": 49.280784853361226,
+        "tokens": 27,
+        "abschlussgrund": "stop"
+      },
+      "fehler": null,
+      "suche_ok": true,
+      "ki_ok": true,
+      "ohne_historie": {
+        "antwort": "Hier sind die möglichen Ursachen und Lösungsweg für das Ticket:\n\n1. **Hängender Druckauftrag blockiert die Warteschlange:** Den fehlerhaften Auftrag in der Warteschlange löschen.\n2. **Fehlerhafter Druckertreiber oder Kommunikationsfehler:** Den Druckertreiber neu installieren oder den Druckspooler am Client neu starten.\n3. **Speicherüberlauf oder Hardware-Stau am Drucker:** Den Drucker einmal kurz stromlos machen und den internen Speicher leeren.\n\n**Vermutung:** Der erste Auftrag enthält ein Format oder eine Datenmenge, die der Drucker nicht verarbeiten kann.\n**Fehlende Information:** Es ist unklar, ob der Fehler nur an diesem einen Client oder an allen Clients im Lager auftritt.",
+        "zeit_bis_erster_token_s": 0.8685745000002498,
+        "antwortzeit_s": 3.938702374998684,
+        "tokens_pro_s": 53.27558727562046,
+        "tokens": 168,
+        "abschlussgrund": "stop"
+      }
+    },
+    {
+      "id": 3004,
+      "titel": "Scan kann nicht auf den Server geschrieben werden",
+      "erwartet": [
+        1019
+      ],
+      "alle": [
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.898,
+          "wert": 0.948,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.594,
+          "wert": 0.644,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.641,
+          "wert": 0.641,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.64,
+          "wert": 0.64,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.626,
+          "wert": 0.626,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.608,
+          "wert": 0.608,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.575,
+          "wert": 0.575,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.574,
+          "wert": 0.574,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.536,
+          "wert": 0.536,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.46,
+          "wert": 0.46,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": null,
+      "top3": [
+        1019
+      ],
+      "passender_fall": true,
+      "ki_tickets": [
+        1019
+      ],
+      "vorschlaege": [
+        {
+          "ursache": "Altes Passwort des Scan-Benutzers im Adressbuch des Multifunktionsgeräts",
+          "loesungsweg": "Das Passwort des Scan-Benutzers war nach Ablauf geändert worden, im Adressbuch des Multifunktionsgeräts stand noch das alte. Passwort im Adressbuch aktualisiert (Weboberfläche des Geräts, Adressbuch, Ziel \"Scans\"). Scannen in Ordner geht wieder.",
+          "tickets": [
+            1019
+          ],
+          "fremdkunde": false
+        }
+      ],
+      "ki_hinweis": "Ursache und Lösungsweg stammen aus den genannten Tickets.",
+      "modus": "llama",
+      "dauer_s": 1.88,
+      "dauer_suche_ms": 200,
+      "tokens": 27,
+      "modellmessung": {
+        "zeit_bis_erster_token_s": 1.350162791000912,
+        "antwortzeit_s": 1.67679520800084,
+        "tokens_pro_s": 49.304989285646556,
+        "tokens": 27,
+        "abschlussgrund": "stop"
+      },
+      "fehler": null,
+      "suche_ok": true,
+      "ki_ok": true,
+      "ohne_historie": {
+        "antwort": "Hier sind die möglichen Ursachen und Lösungsweg für das Ticket:\n\n1. **Falsche Anmeldedaten im Kopierer:** Das neue Passwort muss im Webinterface des Kopierers für den Scan-Benutzer hinterlegt werden.\n2. **Passwort-Ablauf/Synchronisation:** Das neue Passwort wurde eventuell nicht im Active Directory synchronisiert oder der Kopierer nutzt noch alte Cache-Daten.\n3. **Berechtigungsänderung (Vermutung):** Der Scan-Benutzer hat nach der Passwortänderung eventuell die Schreibrechte auf das Zielverzeichnis verloren.\n\n*Fehlende Information: Wurde das Passwort auch für andere Dienste des Benutzers erfolgreich geändert?*",
+        "zeit_bis_erster_token_s": 0.8477407499995024,
+        "antwortzeit_s": 3.622177332999854,
+        "tokens_pro_s": 53.321581398042426,
+        "tokens": 152,
+        "abschlussgrund": "stop"
+      }
+    },
+    {
+      "id": 3005,
+      "titel": "Kanzleisoftware kann keine Daten laden",
+      "erwartet": [
+        1016
+      ],
+      "alle": [
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.843,
+          "wert": 0.893,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.671,
+          "wert": 0.671,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.669,
+          "wert": 0.669,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.656,
+          "wert": 0.656,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.654,
+          "wert": 0.654,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.623,
+          "wert": 0.623,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.593,
+          "wert": 0.593,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.592,
+          "wert": 0.592,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.588,
+          "wert": 0.588,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.503,
+          "wert": 0.503,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": null,
+      "top3": [
+        1016
+      ],
+      "passender_fall": true,
+      "ki_tickets": [
+        1016
+      ],
+      "vorschlaege": [
+        {
+          "ursache": "SQL-Server-Dienst der Kanzleisoftware nach dem Windows-Update nicht gestartet (Starttyp Manuell)",
+          "loesungsweg": "Auf STB-SRV01 war nach dem nächtlichen Windows-Update der SQL-Server-Dienst der Kanzleisoftware nicht gestartet. Dienst gestartet und den Starttyp von \"Manuell\" auf \"Automatisch (verzögerter Start)\" gestellt. Alle Arbeitsplätze können wieder arbeiten.",
+          "tickets": [
+            1016
+          ],
+          "fremdkunde": false
+        }
+      ],
+      "ki_hinweis": "Ursache und Lösungsweg stammen aus den genannten Tickets.",
+      "modus": "llama",
+      "dauer_s": 2.07,
+      "dauer_suche_ms": 238,
+      "tokens": 27,
+      "modellmessung": {
+        "zeit_bis_erster_token_s": 1.3786221250011295,
+        "antwortzeit_s": 1.8298777919990243,
+        "tokens_pro_s": 49.574422648646994,
+        "tokens": 27,
+        "abschlussgrund": "stop"
+      },
+      "fehler": null,
+      "suche_ok": true,
+      "ki_ok": true,
+      "ohne_historie": {
+        "antwort": "Hier sind die möglichen Ursachen und Lösungsweg für das Ticket:\n\n1. **Datenbankdienst ist nicht gestartet:** Dienst manuell über die Dienstverwaltung starten.\n2. **Netzwerkverbindung zur Datenbank gestört:** Netzwerkverbindung zwischen Client und Datenbankserver prüfen.\n3. **IP-Adresse des Servers hat sich geändert:** Verbindungseinstellungen in der Kanzleisoftware prüfen (Vermutung).\n\n*Fehlende Information: Welcher Datenbanktyp wird verwendet?*",
+        "zeit_bis_erster_token_s": 0.8302107499985141,
+        "antwortzeit_s": 2.6963290839994443,
+        "tokens_pro_s": 54.71782279346471,
+        "tokens": 106,
+        "abschlussgrund": "stop"
+      }
+    },
+    {
+      "id": 3006,
+      "titel": "Bestätigung landet auf dem ausgemusterten Diensthandy",
+      "erwartet": [
+        1028
+      ],
+      "alle": [
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.865,
+          "wert": 0.915,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.641,
+          "wert": 0.641,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.558,
+          "wert": 0.608,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.605,
+          "wert": 0.605,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.599,
+          "wert": 0.599,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.59,
+          "wert": 0.59,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.583,
+          "wert": 0.583,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.558,
+          "wert": 0.558,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.533,
+          "wert": 0.533,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.515,
+          "wert": 0.515,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": null,
+      "top3": [
+        1028
+      ],
+      "passender_fall": true,
+      "ki_tickets": [
+        1028
+      ],
+      "vorschlaege": [
+        {
+          "ursache": "MFA-Methode nur auf dem alten Handy registriert",
+          "loesungsweg": "Im Microsoft-365-Admincenter die Authentifizierungsmethoden der Benutzerin zurückgesetzt (\"Erneute Registrierung für MFA anfordern\"). Mit ihr am Telefon die Authenticator-App auf dem neuen Handy eingerichtet. Altes Gerät aus der Liste entfernt.",
+          "tickets": [
+            1028
+          ],
+          "fremdkunde": false
+        }
+      ],
+      "ki_hinweis": "Ursache und Lösungsweg stammen aus den genannten Tickets.",
+      "modus": "llama",
+      "dauer_s": 1.92,
+      "dauer_suche_ms": 244,
+      "tokens": 27,
+      "modellmessung": {
+        "zeit_bis_erster_token_s": 1.2631968750029046,
+        "antwortzeit_s": 1.67290179200063,
+        "tokens_pro_s": 49.234777932215074,
+        "tokens": 27,
+        "abschlussgrund": "stop"
+      },
+      "fehler": null,
+      "suche_ok": true,
+      "ki_ok": true,
+      "ohne_historie": {
+        "antwort": "Hier sind die möglichen Ursachen und Lösungsweg für das Ticket:\n\n1. **Ursache:** Die Multi-Faktor-Authentifizierung (MFA) ist noch auf das alte Gerät konfiguriert.\n   **Lösungsweg:** Ein Administrator muss die MFA-Einstellungen im Entra ID (Azure AD) des Nutzers zurücksetzen.\n\n2. **Ursache:** Es wurde kein neues Ersatzgerät für die Authenticator-App registriert.\n   **Lösungsweg:** Die Ärztin muss sich über eine alternative Methode (z. B. SMS oder Code) anmelden und das neue Gerät registrieren.\n\n3. **Ursache:** [Vermutung] Die Anmeldung scheitert an fehlenden Backup-Methoden (z. B. SMS-Nummer).\n   **Lösungsweg:** [Fehlende Info: Sind alternative Anmeldemethoden hinterlegt?] Falls nein, muss der Administrator die MFA-Registrierung erzwingen.",
+        "zeit_bis_erster_token_s": 5.957737042001099,
+        "antwortzeit_s": 9.835009833001095,
+        "tokens_pro_s": 52.39550993482765,
+        "tokens": 206,
+        "abschlussgrund": "stop"
+      }
+    },
+    {
+      "id": 3007,
+      "titel": "Termine werden in Outlook mit falscher Uhrzeit angezeigt",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.655,
+          "wert": 0.705,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.492,
+          "wert": 0.492,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.492,
+          "wert": 0.492,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.441,
+          "wert": 0.491,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.484,
+          "wert": 0.484,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.483,
+          "wert": 0.483,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.424,
+          "wert": 0.474,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.462,
+          "wert": 0.462,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.436,
+          "wert": 0.436,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.418,
+          "wert": 0.418,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": null,
+      "top3": [],
+      "passender_fall": false,
+      "ki_tickets": [],
+      "vorschlaege": [],
+      "ki_hinweis": "Kein gelöstes Ticket ist ähnlich genug.",
+      "modus": "ohne_ki",
+      "dauer_s": 0.18,
+      "dauer_suche_ms": 179,
+      "tokens": null,
+      "modellmessung": null,
+      "fehler": null,
+      "suche_ok": true,
+      "ki_ok": true,
+      "ohne_historie": {
+        "antwort": "Hier sind die möglichen Ursachen und Lösungsweg für das Ticket:\n\n1. **Falsche Zeitzoneneinstellung in Outlook/Windows:** Zeitzone in den Windows-Einstellungen oder Outlook-Optionen prüfen und korrigieren.\n2. **Fehlerhafte Zeitzoneneinstellung auf dem Server/Exchange:** Synchronisation der Zeitzonen zwischen Client und Exchange-Server prüfen.\n3. **Falsche Zeitzoneneinstellung beim Absender (Vermutung):** Absender nutzt eine abweichende Zeitzone oder falsche Sommerzeit-Einstellungen.\n\n*Fehlende Information: Es ist unklar, ob das Problem auch in Outlook Web App (OWA) oder auf Mobilgeräten auftritt.*",
+        "zeit_bis_erster_token_s": 0.819362333000754,
+        "antwortzeit_s": 3.6463734170029056,
+        "tokens_pro_s": 53.74628977225443,
+        "tokens": 156,
+        "abschlussgrund": "stop"
+      }
+    },
+    {
+      "id": 3008,
+      "titel": "Externer Bildschirm bleibt dunkel",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.67,
+          "wert": 0.72,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.549,
+          "wert": 0.599,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.59,
+          "wert": 0.59,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.567,
+          "wert": 0.567,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.534,
+          "wert": 0.534,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.518,
+          "wert": 0.518,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.512,
+          "wert": 0.512,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.511,
+          "wert": 0.511,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.499,
+          "wert": 0.499,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.487,
+          "wert": 0.487,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": null,
+      "top3": [],
+      "passender_fall": false,
+      "ki_tickets": [],
+      "vorschlaege": [],
+      "ki_hinweis": "Kein gelöstes Ticket ist ähnlich genug.",
+      "modus": "ohne_ki",
+      "dauer_s": 0.19,
+      "dauer_suche_ms": 188,
+      "tokens": null,
+      "modellmessung": null,
+      "fehler": null,
+      "suche_ok": true,
+      "ki_ok": true,
+      "ohne_historie": {
+        "antwort": "Hier sind die möglichen Ursachen und Lösungsweg für das Ticket:\n\n1. **Defektes oder loses HDMI-Kabel:** Kabel prüfen oder gegen ein funktionierendes Kabel austauschen.\n2. **Falsche Bildeingangsquelle am Monitor:** Monitor über die Tastenmenüs auf den korrekten HDMI-Eingang umstellen.\n3. **Falsche Anzeigeeinstellungen am Notebook:** Tastenkombination `Win + P` nutzen, um die Projektion auf \"Erweitern\" zu stellen.\n\n**Vermutung:** Das Kabel oder der Monitoranschluss ist defekt (ungesichert).\n**Fehlende Information:** Wurde der Monitor bereits an einem anderen Gerät getestet?",
+        "zeit_bis_erster_token_s": 0.8134473749996687,
+        "antwortzeit_s": 3.6510797499977343,
+        "tokens_pro_s": 53.97179097309764,
+        "tokens": 158,
+        "abschlussgrund": "stop"
+      }
+    },
+    {
+      "id": 3009,
+      "titel": "Versandetiketten haben einen weißen Streifen",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.682,
+          "wert": 0.732,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.528,
+          "wert": 0.578,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.531,
+          "wert": 0.531,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.509,
+          "wert": 0.509,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.5,
+          "wert": 0.5,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.484,
+          "wert": 0.484,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.477,
+          "wert": 0.477,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.469,
+          "wert": 0.469,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.462,
+          "wert": 0.462,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.451,
+          "wert": 0.451,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": null,
+      "top3": [],
+      "passender_fall": false,
+      "ki_tickets": [],
+      "vorschlaege": [],
+      "ki_hinweis": "Kein gelöstes Ticket ist ähnlich genug.",
+      "modus": "ohne_ki",
+      "dauer_s": 0.19,
+      "dauer_suche_ms": 187,
+      "tokens": null,
+      "modellmessung": null,
+      "fehler": null,
+      "suche_ok": true,
+      "ki_ok": true,
+      "ohne_historie": {
+        "antwort": "Hier sind die möglichen Ursachen und Lösungsweg für das Ticket:\n\n1. **Verschmutzter Druckkopf oder Sensor:** Druckkopf reinigen oder Sensor prüfen.\n2. **Falsche Etiketten-Einstellungen im Treiber:** Druckereinstellungen/Medienformat prüfen.\n3. **Mechanischer Defekt oder falsche Etikettenrolle (Vermutung):** Etikettenrolle prüfen oder Hardware-Service anfordern.\n\n*Fehlende Information: Modell des Druckers und Art der Etiketten (Papier/Thermal).*",
+        "zeit_bis_erster_token_s": 5.820537584000704,
+        "antwortzeit_s": 7.896220874998107,
+        "tokens_pro_s": 54.81986053265226,
+        "tokens": 118,
+        "abschlussgrund": "stop"
+      }
+    },
+    {
+      "id": 3010,
+      "titel": "Kein Mikrofon im Besprechungsraum",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.618,
+          "wert": 0.668,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.582,
+          "wert": 0.582,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.575,
+          "wert": 0.575,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.553,
+          "wert": 0.553,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.539,
+          "wert": 0.539,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.521,
+          "wert": 0.521,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.458,
+          "wert": 0.508,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.5,
+          "wert": 0.5,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.498,
+          "wert": 0.498,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.498,
+          "wert": 0.498,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": null,
+      "top3": [],
+      "passender_fall": false,
+      "ki_tickets": [],
+      "vorschlaege": [],
+      "ki_hinweis": "Kein gelöstes Ticket ist ähnlich genug.",
+      "modus": "ohne_ki",
+      "dauer_s": 5.2,
+      "dauer_suche_ms": 5199,
+      "tokens": null,
+      "modellmessung": null,
+      "fehler": null,
+      "suche_ok": true,
+      "ki_ok": true,
+      "ohne_historie": {
+        "antwort": "Hier sind die möglichen Ursachen und Lösungsweg für das Ticket:\n\n1. **Hardware-Defekt oder falscher USB-Port:** Headset an einem anderen Port testen oder Kabel prüfen.\n2. **Datenschutz-Einstellungen in Windows:** Zugriff auf das Mikrofon in den Datenschutzeinstellungen erlauben.\n3. **Fehlender oder veralteter Treiber:** Treiber im Geräte-Manager aktualisieren oder neu installieren.\n\n*Vermutung: Das Problem liegt an den Windows-Datenschutzeinstellungen. Fehlende Information: Welches Betriebssystem wird genutzt?*",
+        "zeit_bis_erster_token_s": 5.805685833998723,
+        "antwortzeit_s": 7.968267000000196,
+        "tokens_pro_s": 54.69787494272415,
+        "tokens": 123,
+        "abschlussgrund": "stop"
+      }
+    },
+    {
+      "id": 3011,
+      "titel": "Neue Unterschriftenkarte als Zertifikat einrichten",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.556,
+          "wert": 0.556,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.552,
+          "wert": 0.552,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.446,
+          "wert": 0.496,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.482,
+          "wert": 0.482,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.464,
+          "wert": 0.464,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.461,
+          "wert": 0.461,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.453,
+          "wert": 0.453,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.443,
+          "wert": 0.443,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.379,
+          "wert": 0.379,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.366,
+          "wert": 0.366,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": null,
+      "top3": [],
+      "passender_fall": false,
+      "ki_tickets": [],
+      "vorschlaege": [],
+      "ki_hinweis": "Kein gelöstes Ticket ist ähnlich genug.",
+      "modus": "ohne_ki",
+      "dauer_s": 5.2,
+      "dauer_suche_ms": 5202,
+      "tokens": null,
+      "modellmessung": null,
+      "fehler": null,
+      "suche_ok": true,
+      "ki_ok": true,
+      "ohne_historie": {
+        "antwort": "Hier sind die möglichen Ursachen und Lösungsweg für das Ticket:\n\n1. **Falsche Zuordnung im Zertifikatsassistenten:** Den Benutzer im Assistenten manuell auswählen oder das Zertifikat dem korrekten Profil zuweisen.\n2. **Fehlende Berechtigungen des Benutzers:** Dem Benutzer die nötigen Rechte für die Zertifikatsverwaltung/Smartcard-Treiber zuweisen.\n3. **Unvollständige Installation der Middleware (Vermutung):** Sicherstellen, dass die spezifische Software des Kartenherstellers korrekt installiert ist.\n\n*Fehlende Information: Welches Modell der Signaturkarte und welche Software wird verwendet?*",
+        "zeit_bis_erster_token_s": 5.791281208999862,
+        "antwortzeit_s": 8.390524959002505,
+        "tokens_pro_s": 54.3063011148631,
+        "tokens": 145,
+        "abschlussgrund": "stop"
+      }
+    },
+    {
+      "id": 3012,
+      "titel": "Lageruhr geht regelmäßig nach",
+      "erwartet": [],
+      "alle": [
+        {
+          "id": 1005,
+          "aehnlichkeit": 0.66,
+          "wert": 0.71,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1014,
+          "aehnlichkeit": 0.564,
+          "wert": 0.614,
+          "gleicher_kunde": true
+        },
+        {
+          "id": 1029,
+          "aehnlichkeit": 0.536,
+          "wert": 0.536,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1019,
+          "aehnlichkeit": 0.53,
+          "wert": 0.53,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1001,
+          "aehnlichkeit": 0.524,
+          "wert": 0.524,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1016,
+          "aehnlichkeit": 0.514,
+          "wert": 0.514,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1004,
+          "aehnlichkeit": 0.512,
+          "wert": 0.512,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1013,
+          "aehnlichkeit": 0.501,
+          "wert": 0.501,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1020,
+          "aehnlichkeit": 0.483,
+          "wert": 0.483,
+          "gleicher_kunde": false
+        },
+        {
+          "id": 1028,
+          "aehnlichkeit": 0.439,
+          "wert": 0.439,
+          "gleicher_kunde": false
+        }
+      ],
+      "hinweis": null,
+      "top3": [],
+      "passender_fall": false,
+      "ki_tickets": [],
+      "vorschlaege": [],
+      "ki_hinweis": "Kein gelöstes Ticket ist ähnlich genug.",
+      "modus": "ohne_ki",
+      "dauer_s": 5.23,
+      "dauer_suche_ms": 5227,
+      "tokens": null,
+      "modellmessung": null,
+      "fehler": null,
+      "suche_ok": true,
+      "ki_ok": true,
+      "ohne_historie": {
+        "antwort": "Hier sind die möglichen Ursachen für das Ticket:\n\n1. **Synchronisationsfehler des NTP-Servers:** Die Lageruhr synchronisiert sich nicht korrekt mit der Zeitquelle; Lösung: NTP-Einstellungen an der Uhr prüfen und Serveradresse validieren.\n2. **Fehlerhafte Zeitzoneneinstellung am Display:** Die Uhr nutzt eine falsche Zeitzone oder Sommerzeit-Logik; Lösung: Zeitzoneneinstellungen am Display-Controller kontrollieren.\n3. **Hardware-Defekt oder Batterieversagen (Vermutung):** Die interne Pufferbatterie der Uhr ist defekt; Lösung: Batterie prüfen oder austauschen.\n\n*Fehlende Information: Es ist unklar, ob die Uhr über das Netzwerk (NTP) oder über ein lokales Zeitsignal synchronisiert wird.*",
+        "zeit_bis_erster_token_s": 5.826477916998556,
+        "antwortzeit_s": 8.907492791997356,
+        "tokens_pro_s": 53.82938759675355,
+        "tokens": 170,
+        "abschlussgrund": "stop"
+      }
+    }
+  ]
+}

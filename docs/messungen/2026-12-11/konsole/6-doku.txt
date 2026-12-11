@@ -1,0 +1,22 @@
+Kundendoku-Suche | Backend-Modus: llama
+  D01  OK
+  D02  OK
+  D03  OK
+  D04  OK
+  D05  OK
+  D06  OK
+  D07  OK
+  D08  OK
+  D09  OK
+  D10  OK
+  D11  OK
+  D12  OK
+  D13  OK
+  D14  OK
+  D15  OK
+  T01  OK
+  T02  OK
+Fundstelle: 11/11 (100%), Ziel 80%
+Kein Treffer: 4/4 (100%), Ziel 100%
+Ticketbezug: 2/2 (100%), Ziel 100%
+Testprotokoll: data/laufzeit/auswertung/doku-2026-12-11_09-23-17.json

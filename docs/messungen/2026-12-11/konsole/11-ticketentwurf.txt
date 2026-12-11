@@ -1,0 +1,19 @@
+Ticketentwurf: 12 Fälle, Modus llama gemma-4-26B-A4B-it-Q4_0
+
+E01  Kunde ✓ logistik     Betreff ✓ Drucker im Lager druckt keine Lieferscheine mehr
+E02  Kunde ✓ bau          Betreff ✓ Outlook startet nicht
+E03  Kunde ✓ autohaus     Betreff ✓ Kartenleser an der Kasse funktioniert nicht
+E04  Kunde ✓ praxis       Betreff ✓ Empfangs-PC bootet nicht mehr
+E05  Kunde ✓ steuerbuero  Betreff ✓ VPN-Verbindung bricht im Homeoffice ständig ab
+E06  Kunde ✓ bau          Betreff ✓ WLAN-Ausfall auf der Baustelle und Synchronisationsprobleme 
+E07  Kunde ✓ None         Betreff ✓ Monitor flackert bei Kabelbewegung
+E08  Kunde ✓ None         Betreff ✓ 
+E09  Kunde ✓ logistik     Betreff ✓ Scanner am Wareneingang liest keine Barcodes
+E10  Kunde ✓ steuerbuero  Betreff ✓ DATEV friert seit Update beim Start ein
+E11  Kunde ✓ None         Betreff ✓ Kassensystem startet nicht
+E12  Kunde ✓ autohaus     Betreff ✓ Werkstattdrucker zieht kein Papier ein
+
+Mit Modell: Kunde 12/12, Betreff 12/12
+Nur Regeln:        Kunde 12/12, Betreff 11/12
+
+Bericht: data/laufzeit/auswertung/ticketentwurf-llama-2026-12-11_09-36-55.json

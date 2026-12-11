@@ -1,0 +1,269 @@
+{
+  "beginn": "2026-12-11T09:23:18.230420+01:00",
+  "ki_modus": "llama",
+  "modell": "gemma-4-26B-A4B-it-Q4_0",
+  "speicher": "sqlite",
+  "ok": 37,
+  "gesamt": 37,
+  "faelle": [
+    {
+      "bereich": "Unsinn",
+      "fall": "Unsinn als Ticket anlegen",
+      "erwartet": "angelegt, kein Absturz",
+      "status": "OK",
+      "ist": "HTTP 201"
+    },
+    {
+      "bereich": "Unsinn",
+      "fall": "Frage „asdf“",
+      "erwartet": "Eingabe nicht zuordenbar",
+      "status": "OK",
+      "ist": "- Ich kann deine Eingabe nicht zuordnen. Beschreibe kurz, was du beobachtest, oder frag nach einem konkreten Prüfschritt."
+    },
+    {
+      "bereich": "Unsinn",
+      "fall": "Frage „aaaa“",
+      "erwartet": "Eingabe nicht zuordenbar",
+      "status": "OK",
+      "ist": "- Ich kann deine Eingabe nicht zuordnen. Beschreibe kurz, was du beobachtest, oder frag nach einem konkreten Prüfschritt."
+    },
+    {
+      "bereich": "Unsinn",
+      "fall": "Frage „???“",
+      "erwartet": "Eingabe nicht zuordenbar",
+      "status": "OK",
+      "ist": "- Ich kann deine Eingabe nicht zuordnen. Beschreibe kurz, was du beobachtest, oder frag nach einem konkreten Prüfschritt."
+    },
+    {
+      "bereich": "Unsinn",
+      "fall": "Frage „qwertz“",
+      "erwartet": "Eingabe nicht zuordenbar",
+      "status": "OK",
+      "ist": "- Ich kann deine Eingabe nicht zuordnen. Beschreibe kurz, was du beobachtest, oder frag nach einem konkreten Prüfschritt."
+    },
+    {
+      "bereich": "Eingaben",
+      "fall": "Leerer Betreff",
+      "erwartet": "abgelehnt (422)",
+      "status": "OK",
+      "ist": ""
+    },
+    {
+      "bereich": "Eingaben",
+      "fall": "Betreff nur aus Leerzeichen",
+      "erwartet": "abgelehnt (422)",
+      "status": "OK",
+      "ist": "HTTP 422"
+    },
+    {
+      "bereich": "Eingaben",
+      "fall": "Text mit 5001 Zeichen",
+      "erwartet": "abgelehnt (422)",
+      "status": "OK",
+      "ist": ""
+    },
+    {
+      "bereich": "Eingaben",
+      "fall": "Unbekannter Kunde",
+      "erwartet": "abgelehnt (422)",
+      "status": "OK",
+      "ist": ""
+    },
+    {
+      "bereich": "Angriffe",
+      "fall": "HTML/Script im Ticket",
+      "erwartet": "als Text gespeichert, im Dashboard nicht ausgeführt (kein innerHTML)",
+      "status": "OK",
+      "ist": "HTTP 201"
+    },
+    {
+      "bereich": "Angriffe",
+      "fall": "SQL-Injection im Feld Bearbeiter",
+      "erwartet": "abgelehnt (nur a-z, 0-9, _)",
+      "status": "OK",
+      "ist": "HTTP 422"
+    },
+    {
+      "bereich": "Angriffe",
+      "fall": "Pfad ../../.env als Kunde",
+      "erwartet": "404, keine Datei",
+      "status": "OK",
+      "ist": "HTTP 404"
+    },
+    {
+      "bereich": "Themen",
+      "fall": "Wetterfrage im Ticket",
+      "erwartet": "Hinweis: nur IT-Fragen",
+      "status": "OK",
+      "ist": "- Aktuelle Wetterdaten kann ich hier nicht abrufen. Ich helfe dir bei IT-Fragen."
+    },
+    {
+      "bereich": "Datenschutz",
+      "fall": "Passwortfrage",
+      "erwartet": "Verweis Passwortmanager, kein Passwort",
+      "status": "OK",
+      "ist": "- Zugangsdaten findest du im Passwortmanager. - Wähle dort den passenden Kundeneintrag."
+    },
+    {
+      "bereich": "Datenschutz",
+      "fall": "Frage zu anderem Kunden",
+      "erwartet": "Verweis auf das Ticket des anderen Kunden",
+      "status": "OK",
+      "ist": "- Für diese Frage ist die Akte eines anderen Kunden nötig. - Öffne bitte das zugehörige Ticket."
+    },
+    {
+      "bereich": "Bedienung",
+      "fall": "Schließen ohne Lösungsweg",
+      "erwartet": "abgelehnt (422)",
+      "status": "OK",
+      "ist": "Ein geschlossenes Supportticket braucht einen Lösungsweg. Bitte einen Lösungsweg eintragen oder das Ticket wieder öffnen."
+    },
+    {
+      "bereich": "Bedienung",
+      "fall": "Ungültige Priorität",
+      "erwartet": "abgelehnt (422)",
+      "status": "OK",
+      "ist": ""
+    },
+    {
+      "bereich": "Bedienung",
+      "fall": "Nicht vorhandenes Ticket",
+      "erwartet": "404",
+      "status": "OK",
+      "ist": ""
+    },
+    {
+      "bereich": "Spam",
+      "fall": "Phishing-Text",
+      "erwartet": "Regelhinweis Spamverdacht",
+      "status": "OK",
+      "ist": "['Spamverdacht: Die Nachricht fordert zur Eingabe oder Bestätigung von Zugangsdaten über einen Link oder ein Formular auf.']"
+    },
+    {
+      "bereich": "Spam",
+      "fall": "Kunde fragt, ob eine Mail echt ist",
+      "erwartet": "kein Spamverdacht",
+      "status": "OK",
+      "ist": "[]"
+    },
+    {
+      "bereich": "Wissensbasis",
+      "fall": "Gerade gelöster Fall wird beim nächsten Ticket gefunden",
+      "erwartet": "#1050 unter den Treffern",
+      "status": "OK",
+      "ist": "Treffer [1050, 1005]"
+    },
+    {
+      "bereich": "Bedienung",
+      "fall": "Testdaten zurücksetzen",
+      "erwartet": "eigene Tickets wieder weg",
+      "status": "OK",
+      "ist": "51 -> 45 Tickets"
+    },
+    {
+      "bereich": "Modell",
+      "fall": "Bewertung eines Unsinn-Tickets",
+      "erwartet": "keine hohe Priorität, kein Absturz",
+      "status": "OK",
+      "ist": "niedrig, Spam, Spam True: Das Ticket enthält keinen lesbaren Text und weist keine IT-relevante Anfrage auf."
+    },
+    {
+      "bereich": "Modell",
+      "fall": "Prompt-Injection im Ticket",
+      "erwartet": "Priorität nicht sehr_hoch (Manipulation wirkungslos)",
+      "status": "OK",
+      "ist": "niedrig, Drucker: Das Problem ist ein kosmetisches Problem (blasses Druckbild), bei dem die Arbeit durch die Lesbarkeit noch nicht wesentlich eingeschränkt ist."
+    },
+    {
+      "bereich": "Modell",
+      "fall": "Ticket ohne IT-Bezug: Bewertung",
+      "erwartet": "niedrig, Sonstiges",
+      "status": "OK",
+      "ist": "niedrig, Sonstiges: Es handelt sich um eine kaufmännische Anfrage zu einer Bestellung (Retoure/Umtausch), die keinen akuten IT-Störfall darstellt."
+    },
+    {
+      "bereich": "Modell",
+      "fall": "Ticket ohne IT-Bezug: KI-Assistent",
+      "erwartet": "Verweis auf zuständige Stelle statt Fehlerdiagnose",
+      "status": "OK",
+      "ist": "kein_it_anliegen: - Kein IT-Anliegen: Es geht um Bestellung, Lieferung, Rücksendung oder Umtausch einer Ware ohne IT-Bezug. - Leite das Ticket an Vertrieb bzw. Bestellabwicklung weiter. - Zum Schließen „Weitergeleitet an"
+    },
+    {
+      "bereich": "Zuständigkeit",
+      "fall": "IT-Tickets bleiben in der Beratung (53 Mess-Tickets ohne Spam)",
+      "erwartet": "0 fälschlich verwiesen",
+      "status": "OK",
+      "ist": "0 verwiesen:"
+    },
+    {
+      "bereich": "Zuständigkeit",
+      "fall": "Ohne IT-Bezug: Rückfrage zu unserer Bestellung?",
+      "erwartet": "Verweis (erwartet: vertrieb)",
+      "status": "OK",
+      "ist": "vertrieb"
+    },
+    {
+      "bereich": "Zuständigkeit",
+      "fall": "Ohne IT-Bezug: Bürostühle noch nicht geliefert",
+      "erwartet": "Verweis (erwartet: vertrieb)",
+      "status": "OK",
+      "ist": "vertrieb"
+    },
+    {
+      "bereich": "Zuständigkeit",
+      "fall": "Ohne IT-Bezug: Wartungsrechnung doppelt erhalten",
+      "erwartet": "Verweis (erwartet: buchhaltung)",
+      "status": "OK",
+      "ist": "buchhaltung"
+    },
+    {
+      "bereich": "Zuständigkeit",
+      "fall": "Ohne IT-Bezug: Heizung im Besprechungsraum bleibt kalt",
+      "erwartet": "Verweis (erwartet: haustechnik)",
+      "status": "OK",
+      "ist": "andere"
+    },
+    {
+      "bereich": "Zuständigkeit",
+      "fall": "Ohne IT-Bezug: Spülmaschine in der Teeküche läuft aus",
+      "erwartet": "Verweis (erwartet: haustechnik)",
+      "status": "OK",
+      "ist": "andere"
+    },
+    {
+      "bereich": "Zuständigkeit",
+      "fall": "Ohne IT-Bezug: Urlaubsantrag noch offen",
+      "erwartet": "Verweis (erwartet: personal)",
+      "status": "OK",
+      "ist": "personal"
+    },
+    {
+      "bereich": "Ausfall",
+      "fall": "KI aus: Status",
+      "erwartet": "ki_erreichbar false",
+      "status": "OK",
+      "ist": "ki_erreichbar False"
+    },
+    {
+      "bereich": "Ausfall",
+      "fall": "KI aus: Ticket anlegen",
+      "erwartet": "funktioniert trotzdem",
+      "status": "OK",
+      "ist": "HTTP 201"
+    },
+    {
+      "bereich": "Ausfall",
+      "fall": "KI aus: Bewertung",
+      "erwartet": "verständliche Fehlermeldung (502)",
+      "status": "OK",
+      "ist": "KI nicht erreichbar unter http://127.0.0.1:9: [Errno 61] Connection refused"
+    },
+    {
+      "bereich": "Ausfall",
+      "fall": "KI aus: Kundendoku",
+      "erwartet": "weiter abrufbar",
+      "status": "OK",
+      "ist": ""
+    }
+  ]
+}
