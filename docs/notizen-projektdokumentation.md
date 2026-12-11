@@ -17,7 +17,7 @@ Alle liegen in `docs/bilder/ki-ausbau/`. Aufgenommen am 11.12.2026 mit Gemma auf
 | `07-ohne-ki-vorlage.jpg` | KI absichtlich nicht erreichbar: Antwortentwurf ohne KI, Hinweis „KI nicht erreichbar“ | Abbildung 10 · Antwortentwurf ohne erreichbare KI | Anhang C, verwiesen aus 6 (Risiken) |
 | `08-ticketansicht-neu-mockup.jpg` | Entwurf der neuen Ticketansicht „Reiter“ mit Umschalter Bisherig und Neu | Abbildung 11 · Entwurf der neuen Ticketansicht mit Phasenleiste und Reitern | 8.3 Ausblick oder Anhang C |
 
-Bildquelle im Stil der vorhandenen Abbildungen: „Bildquelle Projektgruppe 12BE15, lokaler Test am 11. Dezember 2026, Softwarestand v1.2-ki-ausbau.“
+Bildquelle im Stil der vorhandenen Abbildungen: „Bildquelle Projektgruppe 12BE15, lokaler Test am 11. Dezember 2026, Softwarestand vom 11.12.2026 (main).“
 
 ## Screenshots, die du selbst machen solltest (optional)
 

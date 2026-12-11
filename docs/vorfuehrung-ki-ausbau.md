@@ -2,11 +2,12 @@
 
 Ausführliche Beschreibung der Funktionen mit Screenshots: [KI-Ausbau](ki-ausbau.md).
 
-Stand 10.12.2026, Branch `experiment/ki-ausbau`. Beschriftungen in Anführungszeichen stehen genau so im Dashboard.
+Stand 11.12.2026, alles in `main` auf GitHub. Beschriftungen in Anführungszeichen stehen genau so im Dashboard.
 
 ## Vorbereitung (5 Minuten vorher)
 
-- [ ] http://localhost:8010/?jetzt=2026-11-19T11:30&mitarbeiter=marlon öffnen
+- [ ] Tailscale einschalten, sonst ist der Mac Pro nicht erreichbar
+- [ ] Backend starten (`scripts/start-backend.sh`, Port 8000) und http://localhost:8000/?jetzt=2026-11-19T11:30&mitarbeiter=marlon öffnen. Läuft es auf einem anderen Port, diesen nehmen.
 - [ ] Oben rechts steht „KI online“. Wenn nicht: Mac Pro nicht erreichbar.
 - [ ] Tickets #1007, #1043 und #1044 einmal kurz öffnen, damit beim Vorführen niemand auf den ersten KI-Aufruf wartet
 - [ ] Nie die `.env` zeigen (API-Key). Für die Schalter `.env.example` nehmen.
@@ -64,6 +65,7 @@ Stand 10.12.2026, Branch `experiment/ki-ausbau`. Beschriftungen in Anführungsze
 - [ ] Karte „Rückmeldungen aus dem Alltag“ mit hoch und runter je Funktion zeigen.
 - [ ] Sagen: Gespeichert werden nur Funktion, Daumen, Modus und Ticketnummer. Kein Text und kein Name. Das steht auch im Datenschutzkonzept.
 - [ ] Die Einträge, die schon da stehen, sind Testklicks.
+- [ ] Daneben die Karte „Gemessen in den Tests“ zeigen: Werte der Messung T26 vom 11.12., alle Messziele erreicht, Datenschutz 12/12. Details im [Messbericht](messung-2026-12-11.md).
 
 ## Optional: Entwurf der neuen Ticketansicht
 
@@ -75,7 +77,7 @@ Stand 10.12.2026, Branch `experiment/ki-ausbau`. Beschriftungen in Anführungsze
 ## Abschluss (für Fragen)
 
 - Jede Funktion lässt sich einzeln in der `.env` abschalten (zeigen mit `.env.example`).
-- Alles liegt auf dem Branch `experiment/ki-ausbau`. Auf `main` ist nichts geändert, gepusht ist nichts.
+- Alles liegt in `main` auf GitHub. Der Abgabestand ist mit Gemma gemessen (Messbericht T26): alle vier Messziele erreicht, gleiche Werte wie vor dem KI-Ausbau.
 - Offen sind noch Q (Demo-Modus) und eine einfachere Installation.
 - Bekannte Schwächen, falls jemand fragt:
   - Die Anrede im Entwurf nimmt immer den hinterlegten Ansprechpartner, auch wenn jemand anderes geschrieben hat (#1042).
@@ -83,6 +85,6 @@ Stand 10.12.2026, Branch `experiment/ki-ausbau`. Beschriftungen in Anführungsze
 
 ## Falls etwas klemmt
 
-- **Eine Seite lädt nicht:** Testserver neu starten lassen.
+- **Eine Seite lädt nicht:** Backend im Terminal mit Strg+C stoppen und `scripts/start-backend.sh` neu starten.
 - **Status nicht ändern, wenn es nicht sein muss:** Mit der Demo-Uhrzeit speichert das Backend bei einer Statusänderung die echte Uhrzeit, danach zeigt das Ticket „Wartezeit 0 Min.“. Zum Zeigen lieber nur ansehen und entwerfen, nicht speichern.
 - **„KI nicht erreichbar“ erscheint:** Gute Demo, denn dann sieht man, dass die Anwendung auf Vorlagen zurückfällt und trotzdem funktioniert.

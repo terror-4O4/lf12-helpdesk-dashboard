@@ -1,6 +1,6 @@
 # Datenschutzkonzept
 
-Stand 09.12.2026. Ergänzt [Datenschutz und Projektrisiken](datenschutz-und-risiken.md) um die konkreten Schutzmaßnahmen der Anwendung. Anlass war die Rückmeldung im Projektgespräch: Wie geht die Anwendung mit sensiblen personenbezogenen Daten um, und was passiert bei kundenübergreifenden Lösungsvorschlägen?
+Stand 11.12.2026. Ergänzt [Datenschutz und Projektrisiken](datenschutz-und-risiken.md) um die konkreten Schutzmaßnahmen der Anwendung. Anlass war die Rückmeldung im Projektgespräch: Wie geht die Anwendung mit sensiblen personenbezogenen Daten um, und was passiert bei kundenübergreifenden Lösungsvorschlägen?
 
 ## 1. Welche Daten verarbeitet die Anwendung?
 

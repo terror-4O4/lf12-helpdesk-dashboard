@@ -94,7 +94,7 @@ Die Zeit bis zum ersten Token bezeichnet die Zeit vom Absenden der Anfrage an ll
 
 ## KI-Ausbau (10. bis 11.12.2026)
 
-Sechs neue Funktionen, beschrieben in [KI-Ausbau](ki-ausbau.md). Geprüft mit Gemma an Einzelfällen, nicht mit einer Messreihe. Messprompts und Messskripte sind unverändert.
+Sechs neue Funktionen, beschrieben in [KI-Ausbau](ki-ausbau.md). Geprüft mit Gemma an Einzelfällen, nicht mit einer Messreihe. Messprompts und Messskripte sind unverändert. Dass der Ausbau die gemessene Qualität nicht verschlechtert hat, zeigt die anschließende Messung T26.
 
 | Prüfung | Ergebnis |
 |---|---|

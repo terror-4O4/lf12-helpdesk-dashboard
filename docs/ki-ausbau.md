@@ -1,6 +1,6 @@
 # KI-Ausbau: Lagebericht, Antwortentwurf, Lösungsweg, Fremdsprachen, Daumen, Kurzfassung
 
-Stand 11.12.2026. Entwickelt auf dem Branch `experiment/ki-ausbau` vom 10. bis 11.12.2026, aufbauend auf dem Frontend-Stand `v1.1-frontend`.
+Stand 11.12.2026. Entwickelt auf dem Branch `experiment/ki-ausbau` vom 10. bis 11.12.2026, aufbauend auf dem Frontend-Stand `v1.1-frontend`, seit 11.12. in `main`. Messung des Gesamtstands: [Messbericht T26](messung-2026-12-11.md).
 
 Der KI-Ausbau ergänzt das Dashboard um sechs Funktionen, die den Support im Alltag entlasten. Alle laufen mit demselben lokalen Modell (Gemma 4 26B-A4B über llama.cpp auf dem Mac Pro) wie Analyse und Fallsuche. Kein Ticket verlässt das lokale Netz.
 
@@ -127,7 +127,7 @@ Gespeichert wird erst mit „Speichern“ im Ticketkopf, danach greift wie bishe
 
 ## N: Daumen zu KI-Vorschlägen
 
-![Seite KI-Qualität mit Rückmeldungen](bilder/ki-ausbau/06-ki-qualitaet-rueckmeldungen.jpg)
+![Seite KI-Qualität mit Messwerten und Rückmeldungen](bilder/ki-ausbau/06-ki-qualitaet-rueckmeldungen.jpg)
 
 **Was:** An sechs Stellen stehen zwei kleine Daumen (hilfreich, nicht hilfreich): KI-Einschätzung, ähnliche Fälle, Antwortentwurf, Lösungsweg-Vorschlag, Lagebericht und Kurzfassung. Ein Klick markiert, ein zweiter Klick nimmt zurück. Die Seite „KI-Qualität“ zeigt in der Karte „Rückmeldungen aus dem Alltag“ je Funktion, wie oft hoch und runter gedrückt wurde.
 
