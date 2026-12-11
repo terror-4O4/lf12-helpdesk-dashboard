@@ -16,7 +16,7 @@ const systemDunkel = window.matchMedia("(prefers-color-scheme: dark)");
 const wenigBewegung = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 export function aktuellesTheme() {
-  return { farbe: html.dataset.farbe || "kohle", modus: html.dataset.modusWahl || "auto" };
+  return { farbe: html.dataset.farbe || "aqua", modus: html.dataset.modusWahl || "hell" };
 }
 
 function anwenden({ farbe, modus }) {

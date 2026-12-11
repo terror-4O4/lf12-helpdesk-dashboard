@@ -3,7 +3,8 @@
 // Auswahl aus dem Browser (lf12.theme) oder für Demo und Screenshots per Adresse: ?farbe=aqua&modus=dunkel
 (function () {
   var FARBEN = ["kohle", "galaxie", "aqua"], MODI = ["hell", "dunkel", "auto"];
-  var wahl = { farbe: "kohle", modus: "auto" };
+  // Standard für alle ohne eigene Wahl: Aqua hell (Teamentscheidung 11.12.2026)
+  var wahl = { farbe: "aqua", modus: "hell" };
   try {
     var gespeichert = JSON.parse(localStorage.getItem("lf12.theme") || "null");
     if (gespeichert && FARBEN.indexOf(gespeichert.farbe) >= 0) wahl.farbe = gespeichert.farbe;
