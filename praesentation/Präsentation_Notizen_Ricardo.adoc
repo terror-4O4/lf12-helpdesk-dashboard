@@ -1,0 +1,20 @@
+= Präsentationsnotizen
+
+== Ablauf als First-Level-Support
+
+. Ich werde durch einen Ping über das vom Kunden neu erstellte Ticket informiert
+. Nach dem Erstellen wurde bereits automatisch das Ticket durch die KI ausgewertet
+. als ITFLS sehe ich mir jetzt das Ticket sowie die KI Auswertung an
+. Mach die KI Auswertung sinn, muss ich an dem Ticket nichts mehr ändern
+. Wenn ich das Problem selbst lösen kann, kann ich das Ticket jetzt selber bearbeiten, sonst gebe ich das Ticket an die entsprechende Anlaufstelle weiter, dazu kann mir die KI einen Vorschlag machen, wenn konkrete Fallzuweisungen in der Doku vorhanden sind
+. Zur Bearbeitung hilft die KI zunächst mit einem Vorschlag für die nächsten Schritte, wenn gefunden in ähnlichen Tickets oder in der Dokuementation auch direkt mit einem Lösungsvorschlag
+. Sollte das nicht reichen, kann die KI auch direkt gefragt werden und durchsucht die Dokumentation für uns
+
+== Spamfilter
+
+* Tickets werden von der KI auch als Spam eingestuft
+* Spam Tickets kommen zunächst in einen separaten Spam-Bereich
+* In diesem Spam Bereich können sich Mitarbeiter diese Tickets nun ansehen und entweder die Spammarkierung bestätigen und die Tickets Löschen, oder die Spammarkierung Aufheben und das Ticket wieder freigeben
+
+
+
