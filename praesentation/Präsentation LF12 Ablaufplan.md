@@ -129,7 +129,7 @@ Backend: Python mit FastAPI, Port 8000 (auf dem Laptop)
 
 ---
 
-## P3: Live-Demo (ca. 9 Min.)
+## P3: Live-Demo (ca. 9 Min.) (Ricardo)
 
 P3 klickt und erzählt aus Sicht des Supports. Fachbegriffe sind hier nicht nötig, das erklärt P4 danach.
 
